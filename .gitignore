@@ -1,0 +1,51 @@
+﻿# ONTEK - .gitignore
+# Dependencias (no versionar)
+node_modules/
+vendor/
+
+# Builds / artefactos
+dist/
+build/
+.vite/
+
+# Entorno y secretos (NUNCA versionar)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+storage/logs/*
+!storage/logs/.gitkeep
+
+# Caché / sesiones / temporales
+storage/cache/*
+!storage/cache/.gitkeep
+storage/sessions/*
+!storage/sessions/.gitkeep
+tmp/
+temp/
+*.tmp
+
+# Uploads privados de usuarios
+storage/uploads/*
+!storage/uploads/.gitkeep
+
+# Pruebas / reportes
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Sistema / IDE (mantener .vscode/ del proyecto, ignorar ruido OS)
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+
+# Backups / dumps (no almacenar en repo)
+*.bak
+*.backup
+*.sql.dump
+*.dump

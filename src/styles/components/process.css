@@ -1,0 +1,55 @@
+/* Process timeline */
+
+.process {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.process-step {
+  position: relative;
+  padding-top: 0.5rem;
+}
+
+.process-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--color-electric-blue);
+  box-shadow: 0 0 0 6px rgb(10 108 244 / 16%);
+  color: var(--color-white);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.process-title {
+  margin-bottom: 0.4rem;
+  color: var(--color-white);
+  font-size: 1.0625rem;
+}
+
+.process-text {
+  color: rgb(255 255 255 / 66%);
+  font-size: 0.9375rem;
+}
+
+@media (width >= 900px) {
+  .process {
+    position: relative;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .process::before {
+    content: "";
+    position: absolute;
+    top: 1.6rem;
+    right: 0;
+    left: 0;
+    height: 1px;
+    background: linear-gradient(90deg, rgb(0 175 225 / 40%), rgb(7 204 186 / 20%));
+  }
+}

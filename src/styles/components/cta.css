@@ -1,0 +1,45 @@
+/* Final call to action */
+
+.section-cta {
+  position: relative;
+  padding-block: clamp(5rem, 10vw, 8rem);
+  overflow: hidden;
+  background: var(--gradient-dark);
+  color: var(--color-white);
+}
+
+.cta-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgb(10 108 244 / 35%), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgb(7 204 186 / 25%), transparent 45%);
+  pointer-events: none;
+}
+
+.cta {
+  position: relative;
+  max-width: 52rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.cta-title {
+  margin-top: 1rem;
+  color: var(--color-white);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  line-height: 1.05;
+}
+
+.cta-lead {
+  max-width: 52ch;
+  margin: 1rem auto 2rem;
+  color: rgb(255 255 255 / 76%);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+}
+
+.cta-note {
+  margin-top: 1.25rem;
+  color: rgb(255 255 255 / 55%);
+  font-size: 0.8125rem;
+}

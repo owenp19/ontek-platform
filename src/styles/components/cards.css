@@ -1,0 +1,213 @@
+/* Service and value cards */
+
+.services-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: var(--radius-lg);
+  background: rgb(255 255 255 / 4%);
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(140deg, rgb(10 108 244 / 18%), transparent 45%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+
+.service-card:hover {
+  border-color: rgb(0 175 225 / 35%);
+  box-shadow: 0 24px 48px rgb(3 21 61 / 30%);
+  transform: translateY(-4px);
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+.service-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgb(0 175 225 / 24%);
+  border-radius: 0.9rem;
+  background: rgb(10 108 244 / 16%);
+  color: var(--color-cyan);
+  font-size: 1.5rem;
+  transition:
+    transform var(--transition),
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
+.service-card:hover .service-icon {
+  border-color: rgb(0 175 225 / 45%);
+  background: rgb(10 108 244 / 26%);
+  transform: translateY(-2px) scale(1.04);
+}
+
+.service-visual {
+  position: relative;
+  margin: -0.35rem -0.35rem 0.35rem;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 0.9rem;
+  background:
+    radial-gradient(130% 130% at 18% 0%, rgb(10 108 244 / 24%), transparent 58%),
+    linear-gradient(160deg, rgb(255 255 255 / 7%), rgb(3 21 61 / 34%));
+  transition:
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+.service-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(255 255 255 / 6%), transparent 42%);
+  pointer-events: none;
+}
+
+.service-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.service-card:hover .service-visual {
+  border-color: rgb(0 175 225 / 30%);
+}
+
+.service-card:hover .service-art {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.service-title {
+  color: var(--color-white);
+  font-size: 1.125rem;
+}
+
+.service-text {
+  flex: 1;
+  color: rgb(255 255 255 / 70%);
+  font-size: 0.9375rem;
+}
+
+.service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+  color: var(--color-cyan);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.service-link .icon {
+  transition: transform var(--transition);
+}
+
+.service-link:hover .icon {
+  transform: translateX(4px);
+}
+
+.value-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.value-card {
+  padding: 1.75rem;
+  border: 1px solid var(--color-light-gray);
+  border-radius: var(--radius-lg);
+  background: var(--color-snow);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.value-card:hover {
+  border-color: rgb(13 82 226 / 25%);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+.value-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1rem;
+  border-radius: 0.9rem;
+  background: rgb(13 82 226 / 10%);
+  color: var(--color-royal-blue);
+  font-size: 1.5rem;
+  transition:
+    transform var(--transition),
+    background-color var(--transition);
+}
+
+.value-card:hover .value-icon {
+  background: rgb(13 82 226 / 16%);
+  transform: translateY(-2px) scale(1.04);
+}
+
+.value-title {
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+}
+
+.value-text {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+@media (width >= 640px) {
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 768px) {
+  .value-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1100px) {
+  .services-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-art {
+    transition: none;
+  }
+
+  .service-card:hover .service-art {
+    transform: none;
+  }
+}

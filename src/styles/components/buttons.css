@@ -1,0 +1,70 @@
+/* Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.btn-primary {
+  background: var(--color-electric-blue);
+  color: var(--color-white);
+  box-shadow: 0 10px 24px rgb(10 108 244 / 28%);
+}
+
+.btn-primary:hover {
+  background: var(--color-royal-blue);
+  box-shadow: 0 14px 30px rgb(10 108 244 / 34%);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.btn-ghost {
+  border-color: rgb(255 255 255 / 28%);
+  background: rgb(255 255 255 / 6%);
+  color: var(--color-white);
+  backdrop-filter: blur(8px);
+}
+
+.btn-ghost:hover {
+  border-color: rgb(255 255 255 / 45%);
+  background: rgb(255 255 255 / 12%);
+}
+
+.btn-secondary {
+  border-color: var(--color-royal-blue);
+  background: transparent;
+  color: var(--color-royal-blue);
+}
+
+.btn-secondary:hover {
+  background: var(--color-royal-blue);
+  color: var(--color-white);
+}
+
+.btn-lg {
+  min-height: 3.5rem;
+  padding: 0.95rem 1.9rem;
+  font-size: 1rem;
+}

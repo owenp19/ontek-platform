@@ -1,0 +1,114 @@
+/* Section rhythm and shared section headings */
+
+.section {
+  position: relative;
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+
+.section-light {
+  background: var(--color-white);
+  color: var(--color-charcoal);
+}
+
+.section-dark {
+  background: var(--color-midnight-navy);
+  color: var(--color-white);
+}
+
+.section-head {
+  max-width: 46rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.section-title {
+  color: var(--color-midnight-navy);
+  font-size: clamp(1.875rem, 3.6vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.section-title-light {
+  color: var(--color-white);
+}
+
+.section-lead {
+  max-width: 60ch;
+  margin-top: 1rem;
+  color: var(--color-text-muted);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+}
+
+.section-lead-light {
+  color: rgb(255 255 255 / 72%);
+}
+
+.presentation {
+  display: grid;
+  gap: 2rem;
+}
+
+.presentation-head .section-title {
+  max-width: 16ch;
+}
+
+.presentation-body {
+  display: grid;
+  gap: 1.25rem;
+  color: var(--color-text-muted);
+  font-size: 1.0625rem;
+}
+
+.presentation-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  grid-column: 1 / -1;
+}
+
+.pillar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--color-light-gray);
+  border-radius: var(--radius-pill);
+  background: var(--color-snow);
+  color: var(--color-midnight-navy);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.pillar .icon {
+  color: var(--color-royal-blue);
+  font-size: 1rem;
+}
+
+.portfolio-teaser {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: flex-start;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--color-light-gray);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(120deg, var(--color-snow), var(--color-white));
+}
+
+@media (width >= 900px) {
+  .presentation {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .portfolio-teaser {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+
+  .portfolio-teaser .section-lead {
+    margin-top: 0.75rem;
+  }
+}

@@ -1,0 +1,5 @@
+﻿User-agent: *
+Allow: /
+
+# Actualizar con el dominio real al desplegar
+Sitemap: https://example.com/sitemap.xml

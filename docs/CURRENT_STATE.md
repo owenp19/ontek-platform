@@ -1,0 +1,21 @@
+﻿# CURRENT_STATE.md — Estado actual
+
+- **Fecha:** 2026-12-05.
+- **Fase actual:** FASE 3.2 completada (hero 3D original e ilustraciones de servicios). FASE 1, 2, 3 y 3.1 completadas.
+- **Entorno local:** PHP 8.4.28 NTS (`C:\php84`) + Composer 2.11.3; Node/pnpm, Vite 8.4.1, ESLint, Prettier, Stylelint, html-validate, Playwright + Chromium; auditorías previas sin vulnerabilidades reportadas.
+- **MySQL 8.4.9 (ONTEK):** sigue **pendiente** de instalación (servicio `MySQL84`, puerto 3307). XAMPP/MariaDB en 3306 permanece intacto.
+- **Repositorio Git:** no existe repositorio en el proyecto; no hay commits.
+- **Home FASE 3:** `index.html` con cabecera fija, menú móvil accesible, hero de dos columnas, presentación, 4 servicios, propuesta de valor, proceso, CTA y footer.
+- **Home FASE 3.1:**
+  - Franja de indicadores con contadores animados (4 años de experiencia del equipo fundador, 4 líneas de servicio, 4 etapas).
+  - Sección de confianza con 3 tarjetas y espacio reservado para testimonios reales.
+  - Motion system nativo: fade-up, stagger, hover con profundidad, entrada del hero.
+  - `prefers-reduced-motion` respetado; contenido visible si JavaScript falla.
+- **Home FASE 3.2:**
+  - Hero 3D procedural con Three.js a partir de la silueta del isotipo: bandas hexagonales con bisel, gradientes de marca, cubos, órbitas, partículas, paneles HUD, luces y paralaje discreto.
+  - Cuatro ilustraciones SVG propias y distintas para software, web, diseño gráfico y PDF.
+  - Carga diferida del chunk 3D, pausa fuera del viewport, `prefers-reduced-motion` con fotograma estático y fallback al orbital CSS si no hay WebGL o el render es por software.
+- **Marca y activos:** logotipos originales intactos; Poppins autoalojada (WOFF2 + OFL); Remix Icon 4.9.1 con 12 símbolos SVG inline; Three.js 0.187.0 (MIT) ya presente como dependencia.
+- **Validación real:** `pnpm run build` OK; `pnpm run lint` OK; `pnpm run test:e2e` 17/17 aprobadas (incluye axe sin violaciones).
+- **Documentos de fase:** `docs/PHASE_3_REPORT.md`, `docs/PHASE_3_1_REPORT.md`, `docs/PHASE_3_2_REPORT.md`, `docs/ASSET_CREDITS.md`; capturas en `docs/assets/phase-3-2/`.
+- **Próximo paso:** esperar autorización para la siguiente página/fase. No iniciar backend, base de datos, panel admin ni despliegue.

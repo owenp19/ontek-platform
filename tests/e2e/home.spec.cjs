@@ -1,0 +1,305 @@
+const { test, expect } = require('@playwright/test');
+const { AxeBuilder } = require('@axe-core/playwright');
+
+test.describe('ONTEK - página principal', () => {
+    test('carga con metadatos, H1 y logo', async ({ page }) => {
+        await page.goto('/');
+        await page.evaluate(() => document.fonts.ready);
+
+        await expect(page).toHaveTitle(/ONTEK/);
+        await expect(page.getByRole('heading', { level: 1 })).toContainText('Transformamos tus ideas');
+
+        const logo = page.locator('.brand-logo').first();
+        await expect(logo).toBeVisible();
+        await expect(logo).toHaveAttribute('alt', 'ONTEK');
+
+        await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
+            'href',
+            '/assets/brand/ontek-isotipo-color.png'
+        );
+    });
+
+    test('la navegación principal y los CTA funcionan', async ({ page }) => {
+        await page.goto('/');
+
+        const nav = page.getByRole('navigation', { name: 'Navegación principal' });
+        await expect(nav).toBeVisible();
+
+        await nav.getByRole('link', { name: 'Servicios' }).click();
+        await expect(page).toHaveURL(/#servicios$/);
+        await expect(
+            page.getByRole('heading', { name: 'Soluciones digitales para cada proyecto.' })
+        ).toBeVisible();
+
+        await expect(
+            page.getByRole('link', { name: 'Solicitar cotización' }).first()
+        ).toBeVisible();
+    });
+
+    test('el menú móvil abre, enfoca y cierra con Escape', async ({ page }) => {
+        await page.setViewportSize({ width: 375, height: 812 });
+        await page.goto('/');
+
+        const toggle = page.getByRole('button', { name: /menú/i });
+        await expect(toggle).toBeVisible();
+        await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+
+        await toggle.click();
+        await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+        await expect(page.getByRole('navigation', { name: 'Navegación principal' })).toBeVisible();
+
+        await page.keyboard.press('Escape');
+        await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    });
+
+    test('no hay desbordamiento horizontal en anchos clave', async ({ page }) => {
+        for (const width of [375, 768, 1440]) {
+            await page.setViewportSize({ width, height: 900 });
+            await page.goto('/');
+
+            const overflow = await page.evaluate(
+                () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+            );
+            expect(overflow).toBeLessThanOrEqual(1);
+        }
+    });
+
+    test('las imágenes tienen texto alternativo y no hay errores de consola', async ({ page }) => {
+        const errors = [];
+        page.on('console', (message) => {
+            if (message.type() === 'error') {
+                errors.push(message.text());
+            }
+        });
+        page.on('pageerror', (error) => errors.push(error.message));
+
+        await page.goto('/');
+        await page.evaluate(() => document.fonts.ready);
+
+        const images = page.locator('img');
+        const count = await images.count();
+        for (let index = 0; index < count; index += 1) {
+            await expect(images.nth(index)).toHaveAttribute('alt');
+        }
+
+        expect(errors).toEqual([]);
+    });
+
+    test('accesibilidad axe sin violaciones', async ({ page }) => {
+        await page.goto('/');
+        await page.evaluate(() => document.fonts.ready);
+
+        const results = await new AxeBuilder({ page })
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+            .analyze();
+
+        expect(results.violations).toEqual([]);
+    });
+
+    test('los contadores animan al entrar en pantalla y solo una vez', async ({ page }) => {
+        await page.goto('/');
+
+        const counters = page.locator('[data-counter]');
+        await expect(counters).toHaveCount(3);
+
+        await page.locator('.stats-strip').scrollIntoViewIfNeeded();
+        await expect(counters.first()).toHaveAttribute('data-animated', 'true', { timeout: 5000 });
+
+        for (let index = 0; index < 3; index += 1) {
+            await expect(counters.nth(index)).toHaveText('4', { timeout: 5000 });
+        }
+
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.waitForTimeout(250);
+        await page.locator('.stats-strip').scrollIntoViewIfNeeded();
+        await page.waitForTimeout(350);
+
+        for (let index = 0; index < 3; index += 1) {
+            await expect(counters.nth(index)).toHaveText('4');
+        }
+    });
+
+    test('las tarjetas se revelan con animación al hacer scroll', async ({ page }) => {
+        await page.goto('/');
+
+        const card = page.locator('.service-card').first();
+        await expect(card).toHaveClass(/will-reveal/);
+
+        await card.scrollIntoViewIfNeeded();
+        await expect(card).toHaveClass(/is-revealed/, { timeout: 5000 });
+        await expect(card).toHaveCSS('opacity', '1', { timeout: 5000 });
+    });
+
+    test('la franja de indicadores es responsive en móvil', async ({ page }) => {
+        await page.setViewportSize({ width: 375, height: 812 });
+        await page.goto('/');
+
+        const stats = page.locator('.stats-strip');
+        await stats.scrollIntoViewIfNeeded();
+        await expect(stats).toBeVisible();
+
+        const columns = await stats.evaluate(
+            (element) => getComputedStyle(element).gridTemplateColumns.split(' ').filter(Boolean).length
+        );
+        expect(columns).toBe(1);
+
+        const overflow = await page.evaluate(
+            () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+        );
+        expect(overflow).toBeLessThanOrEqual(1);
+    });
+
+    test('prefers-reduced-motion muestra contadores y contenido sin animación', async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.goto('/');
+
+        const counters = page.locator('[data-counter]');
+        await expect(counters).toHaveCount(3);
+
+        for (let index = 0; index < 3; index += 1) {
+            await expect(counters.nth(index)).toHaveText('4');
+        }
+
+        await expect(page.locator('.will-reveal')).toHaveCount(0);
+        await expect(page.locator('.service-card').first()).toHaveCSS('opacity', '1');
+    });
+
+    test('la escena 3D del hero se inicializa o usa el fallback según el entorno', async ({
+        page
+    }) => {
+        await page.goto('/');
+
+        const mount = page.locator('[data-hero-3d]');
+        await expect(mount).toHaveAttribute('data-mode', /animated|static|fallback/, {
+            timeout: 15000
+        });
+
+        const mode = await mount.getAttribute('data-mode');
+
+        if (mode === 'fallback') {
+            await expect(page.locator('.hero-3d canvas')).toHaveCount(0);
+            await expect(page.locator('.hero-visual')).not.toHaveClass(/has-3d/);
+            await expect(page.locator('.orbital')).toBeVisible();
+            return;
+        }
+
+        const canvas = page.locator('.hero-3d canvas');
+        await expect(canvas).toBeVisible({ timeout: 15000 });
+        await expect(page.locator('.hero-visual')).toHaveClass(/has-3d/);
+
+        const box = await canvas.boundingBox();
+        expect(box.width).toBeGreaterThan(200);
+        expect(box.height).toBeGreaterThan(200);
+
+        if (mode === 'static') {
+            await expect(mount).toHaveAttribute('data-running', 'false');
+            return;
+        }
+
+        await expect(mount).toHaveAttribute('data-running', 'true', {
+            timeout: 5000
+        });
+
+        await page.locator('#empezar').scrollIntoViewIfNeeded();
+        await expect(mount).toHaveAttribute('data-running', 'false', {
+            timeout: 5000
+        });
+
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await expect(mount).toHaveAttribute('data-running', 'true', {
+            timeout: 5000
+        });
+    });
+
+    test('la escena 3D respeta prefers-reduced-motion', async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.goto('/');
+
+        const mount = page.locator('[data-hero-3d]');
+        await expect(mount).toHaveAttribute('data-mode', /static|fallback/, { timeout: 15000 });
+
+        if ((await mount.getAttribute('data-mode')) === 'fallback') {
+            await expect(page.locator('.orbital')).toBeVisible();
+            return;
+        }
+
+        await expect(page.locator('.hero-3d canvas')).toBeVisible({ timeout: 15000 });
+        await expect(mount).toHaveAttribute('data-running', 'false');
+        await expect(page.locator('.orbital')).toBeHidden();
+    });
+
+    test('el hero conserva un fallback estático si WebGL no está disponible', async ({ page }) => {
+        await page.addInitScript(() => {
+            const originalGetContext = HTMLCanvasElement.prototype.getContext;
+            HTMLCanvasElement.prototype.getContext = function getContext(type, ...args) {
+                if (type === 'webgl' || type === 'webgl2' || type === 'experimental-webgl') {
+                    return null;
+                }
+                return originalGetContext.call(this, type, ...args);
+            };
+        });
+
+        await page.goto('/');
+
+        await expect(page.locator('[data-hero-3d]')).toHaveAttribute('data-mode', 'fallback');
+        await expect(page.locator('.hero-3d canvas')).toHaveCount(0);
+        await expect(page.locator('.hero-visual')).not.toHaveClass(/has-3d/);
+        await expect(page.locator('.orbital')).toBeVisible();
+    });
+
+    test('las cuatro ilustraciones de servicios son SVG propios', async ({ page }) => {
+        await page.goto('/');
+
+        const visuals = page.locator('.service-visual');
+        await expect(visuals).toHaveCount(4);
+
+        const svgs = page.locator('.service-visual > svg');
+        await expect(svgs).toHaveCount(4);
+
+        const markup = await svgs.evaluateAll((elements) =>
+            elements.map((element) => element.innerHTML)
+        );
+        expect(new Set(markup).size).toBe(4);
+    });
+
+    test('el hero se adapta a móvil sin desbordamiento', async ({ page }) => {
+        await page.setViewportSize({ width: 375, height: 812 });
+        await page.goto('/');
+
+        const mount = page.locator('[data-hero-3d]');
+        await expect(mount).toHaveAttribute('data-mode', /animated|static|fallback/, {
+            timeout: 15000
+        });
+
+        if ((await mount.getAttribute('data-mode')) !== 'fallback') {
+            await expect(page.locator('.hero-3d canvas')).toBeVisible({ timeout: 15000 });
+
+            const box = await page.locator('.hero-3d canvas').boundingBox();
+            expect(box.width).toBeLessThanOrEqual(375);
+        }
+
+        const overflow = await page.evaluate(
+            () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+        );
+        expect(overflow).toBeLessThanOrEqual(1);
+    });
+
+    test('no hay errores de JavaScript al recorrer la página', async ({ page }) => {
+        const errors = [];
+        page.on('console', (message) => {
+            if (message.type() === 'error') {
+                errors.push(message.text());
+            }
+        });
+        page.on('pageerror', (error) => errors.push(error.message));
+
+        await page.goto('/');
+
+        for (const id of ['#nosotros', '#servicios', '#valor', '#confianza', '#proceso', '#portafolio', '#empezar']) {
+            await page.locator(id).scrollIntoViewIfNeeded();
+        }
+
+        await page.waitForTimeout(1800);
+        expect(errors).toEqual([]);
+    });
+});
