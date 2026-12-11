@@ -44,3 +44,17 @@
 **ARCHIVOS MODIFICADOS:** lista.  
 **VALIDACIÓN:** pruebas ejecutadas y resultados reales.  
 **ESTADO:** completado/pendiente.
+## 15. Despliegue automático (SSH) — REGLA PERMANENTE
+- Cada vez que finalices una **tarea de desarrollo autorizada** y el usuario pida publicarla (o se confirme despliegue):
+  1. Ejecutar lint (`pnpm run lint`).
+  2. Ejecutar build (`pnpm run build`).
+  3. Ejecutar pruebas Playwright (`pnpm run test:e2e`).
+  4. Revisar cambios (`git status` / diff) y confirmar que **no hay secretos**.
+  5. Crear respaldo de producción (automático en `scripts/deploy-hostinger.ps1`).
+  6. Publicar automáticamente mediante SSH (`pnpm run deploy:hostinger`).
+  7. Verificar el sitio en producción (páginas clave, assets, consola, HTTPS).
+- **Si alguna prueba falla, DETENER el despliegue.**
+- No publicar en cada guardado individual; publicar al finalizar cada tarea aprobada.
+- No almacenar credenciales en el repositorio. Config local en `.deploy.local.ps1` (ignorado por git).
+- No modificar DNS ni otros sitios. No eliminar archivos remotos automáticamente. No usar `rsync --delete` sin confirmación de ruta.
+- No reconstruir el proyecto; desplegar solo artefactos de `dist/` salvo instrucción explícita.

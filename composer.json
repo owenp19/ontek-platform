@@ -16,5 +16,10 @@
                         "phpstan/phpstan":  "^2.4",
                         "friendsofphp/php-cs-fixer":  "^3.95"
                     },
+    "autoload":  {
+                     "psr-4":  {
+                                    "Ontek\\":  "backend/app/"
+                                }
+                 },
     "license":  "proprietary"
 }

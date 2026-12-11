@@ -10,7 +10,10 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
-        servicios: fileURLToPath(new URL('./servicios/index.html', import.meta.url))
+        servicios: fileURLToPath(new URL('./pages/servicios/index.html', import.meta.url)),
+        portafolio: fileURLToPath(new URL('./pages/portafolio/index.html', import.meta.url)),
+        contacto: fileURLToPath(new URL('./pages/contacto/index.html', import.meta.url)),
+        nosotros: fileURLToPath(new URL('./pages/nosotros/index.html', import.meta.url))
       }
     }
   },
@@ -23,3 +26,4 @@ export default defineConfig({
     strictPort: true
   }
 });
+

@@ -35,7 +35,8 @@
 - docs/brand/VISUAL_IDENTITY_SYSTEM.md: sistema visual/tokens (paleta oficial, gradientes, Poppins, Remix Icon, componentes, accesibilidad).
 - docs/architecture/PAGE_STRUCTURE.md: estructura de 9 secciones y reglas de contenido real.
 - docs/PHASE_2_REPORT.md: informe de validación FASE 2.
-- Dependencia dev: emixicon@4.9.1 (pnpm) para iconografía oficial.
+- Dependencia dev: 
+emixicon@4.9.1 (pnpm) para iconografía oficial.
 
 ### Changed
 - Actualizados: docs/DESIGN_SYSTEM.md, docs/brand/BRAND_GUIDELINES.md, docs/ARCHITECTURE.md, docs/architecture/SYSTEM_OVERVIEW.md, docs/SEO_STRATEGY.md, docs/seo/SEO_ARCHITECTURE.md, docs/SECURITY_POLICY.md, docs/security/SECURITY_BASELINE.md, docs/DECISIONS.md (D-012..D-015), docs/CURRENT_STATE.md, docs/SESSION_HANDOFF.md, docs/KNOWN_ISSUES.md.
@@ -102,3 +103,105 @@
 
 ### Not Added (intencional)
 - Sin librerías nuevas, sin activos 3D/texturas externas, sin backend/BD/despliegue ni cambios en otras páginas.
+
+
+## [PORTAFOLIO] - 2026-12-06
+### Added
+- `portafolio/index.html`: página independiente de Portafolio con SEO (`CollectionPage`), Open Graph, migas de pan, introducción, filtros por categoría, 8 demostraciones/proyectos conceptuales con SVG propios, modal `<dialog>` individual, CTA y footer compartido.
+- `src/scripts/three/portafolio-scene.js`: escena Three.js exclusiva de Portafolio (Galería Digital 3D con paneles web, folleto desplegable, composición gráfica, panel software, anillos expositores y partículas).
+- `src/data/portafolio-projects.js`, `src/scripts/pages/portafolio.js`, `src/styles/pages/portafolio.css`.
+- `tests/e2e/portafolio.spec.cjs`: 7 pruebas E2E (SEO, navegación activa, selección de escena 3D sin afectar Inicio/Servicios, filtros + modal individual, reduced motion/fallback WebGL, responsive `1440`/`768`/`428`/`375` px, consola y axe WCAG 2.2 AA).
+- `docs/PHASE_PORTFOLIO_REPORT.md`.
+
+### Changed
+- `src/scripts/core/hero3d.js`: registro de `portafolio` en `SCENE_LOADERS`.
+- `src/scripts/core/motion.js`: grupos de revelado `.intro-pillar` y `.project-card`.
+- `src/styles/main.css`: importación de `./pages/portafolio.css`.
+- `vite.config.js`, `package.json` (`lint`), `public/sitemap.xml`, `index.html` y `servicios/index.html` (enlace de navegación/footer «Portafolio» hacia `/portafolio/`).
+- `servicios/index.html`, `src/styles/pages/servicios.css`: contraste WCAG AA en eyebrows (`eyebrow-dark`) y `.service-feature-note` (`--color-text-muted`).
+
+### Not Added (intencional)
+- Sin clientes, empresas, testimonios ni cifras inventadas; todas las piezas se identifican como «Proyecto conceptual» o «Demostración».
+- Sin dependencias externas nuevas, sin backend, MySQL, XAMPP ni despliegue.
+
+## [LIMPIEZA Y OPTIMIZACIÓN] - 2026-12-09
+### Removed
+- `package.json.bak-20261205-083429` (backup duplicado de package.json, ya en .gitignore como *.bak).
+- `playwright-smoke.spec.cjs` (test suelto fuera del suite Playwright; testDir es ./tests/e2e).
+- `scripts/generate-servicios-models.mjs` (script generador de GLB ya ejecutado; salida ya en public/assets/models/).
+### Validation
+- `pnpm install --frozen-lockfile` OK.
+- `pnpm run lint` OK (ESLint + Stylelint + html-validate).
+- `pnpm run build` OK (32 módulos; dist/ generado sin errores).
+- `pnpm run test:e2e` OK (49/49 pruebas aprobadas).
+- Respaldo de seguridad de los 3 archivos eliminados en TEMP/opencode/ontek-cleanup-backup/.
+
+## [REORGANIZACIÓN DE ESTRUCTURA] - 2026-12-09
+### Moved
+- `contacto/` → `pages/contacto/`
+- `nosotros/` → `pages/nosotros/`
+- `portafolio/` → `pages/portafolio/`
+- `servicios/` → `pages/servicios/`
+### Changed
+- `vite.config.js`: rutas de entrada actualizadas a `pages/<pagina>/index.html`.
+- `index.html` (raíz): enlaces de navegación y footer actualizados a `/pages/<pagina>/`.
+- Todas las páginas dentro de `pages/`: enlaces de navegación, footer y CTA actualizados a `/pages/<pagina>/`.
+- `public/sitemap.xml`: URLs de servicios, portafolio, contacto y nosotros actualizadas a `/pages/<pagina>/`.
+### Validation
+- `pnpm run lint` OK.
+- `pnpm run build` OK (5 páginas generadas en `dist/pages/`).
+- `pnpm run test:e2e` en ejecución (resultado pendiente).
+
+## [DEPLOY SSH SETUP] - 2026-12-10
+### Added
+- scripts/deploy-check.ps1, scripts/deploy-hostinger.ps1, scripts/rollback-hostinger.ps1 (deploy seguro por SSH/SCP, backup remoto previo, sin --delete, sin secretos).
+- .deploy.local.ps1.example (plantilla sin secretos). .deploy.local.ps1 ignorado por git.
+- docs/DEPLOY_HOSTINGER_SSH.md.
+- package.json: scripts deploy:check, deploy:hostinger, deploy:rollback.
+- AGENTS.md: regla permanente de despliegue automático al finalizar tarea autorizada.
+
+### Changed
+- package.json lint html-validate: de carpetas raíz antiguas a pages/**/*.html.
+- src/scripts/core/ai-assistant.js: reconoce rutas /pages/<seccion>/ y CTA a /pages/contacto/.
+- Tests E2E actualizados a rutas /pages/* (ai-assistant/contacto/nosotros/portafolio) para reflejar la reorganización.
+
+### Validation
+- SSH conexión/permiso/docroot verificados (solo lectura + mkdir backups/ontek).
+- powershell -File scripts/deploy-hostinger.ps1 -SkipChecks -DryRun OK (sin modificar producción).
+- pnpm run lint OK. pnpm run build OK.
+- E2E completa: pendiente de cierre en esta sesión (reinicio servidor); deploy:check la bloquea si falla.
+
+## [AVATAR ROBOT 3D + DEPLOY] - 2026-12-10
+### Added
+- Avatar robot 3D procedural en `src/scripts/three/ai-core-scene.js` (cabeza, ojos digitales, torso, brazos articulados, manos, base, materiales metálicos/cristalinos, luces cyan/turquesa). Sin GLB ni dependencias nuevas.
+- Estados reales `idle`, `greeting`, `listening`, `thinking`, `responding`, `error` con transiciones suaves y seguimiento moderado del cursor.
+- Fallback SVG del mismo robot (sin WebGL y reduced motion) y lanzador con cabeza robótica.
+- `docs/AI_AVATAR_ROBOT.md` (diseño, estados, rendimiento, validación).
+
+### Changed
+- `src/scripts/core/ai-assistant.js`: saludo al abrir, escucha temporal al escribir, robot en el panel y lanzador sin esfera.
+- `src/styles/components/ai-assistant.css`: eliminadas esfera y anillo orbital; nuevos keyframes `ai-float`/`ai-blink`; lanzador tipo pod.
+- `docs/AI_CHATBOT_ARCHITECTURE.md` (4.4) y `docs/DECISIONS.md` (D-024) actualizados.
+- `package.json`: eliminado BOM que impedía ejecutar ESLint.
+
+### Validation
+- `pnpm run lint` OK. `pnpm run build` OK (`ai-core-scene-*.js` 8.76 kB). `pnpm run test:e2e` **49/49** OK.
+- Producción: deploy SSH OK con backup `backups/ontek/ontek-public_html-20261210-071030.tar.gz`; páginas 200, robot/fallback visible, sin desbordes móviles; `chat.php` responde 503 hasta configurar el proveedor.
+
+## [PRELOADER 3D CENTRALIZADO] - 2026-12-10
+### Added
+- `src/scripts/core/scene-preloader.js`: preloader reutilizable inyectado en el hero visual; estados `boot` → `loading` → `ready` | `error` comunicados con `data-hero-state`.
+- `src/styles/components/scene-preloader.css`: indicador circular turquesa/cian, texto «Cargando escena 3D…», entrada/salida suave, estado de error ámbar, versión móvil y `prefers-reduced-motion`.
+- `tests/e2e/scene-preloader.spec.cjs`: cobertura de las cinco páginas, error real con fallback y reduced motion.
+- `docs/SCENE_PRELOADER.md`: comportamiento, accesibilidad y validación.
+
+### Changed
+- `src/scripts/core/hero3d.js`: crea el preloader tras comprobar WebGL, marca `loading`, confirma `ready` tras el primer fotograma renderizado y muestra `error` en fallos reales; fallback inmediato con renderizador software.
+- `src/styles/main.css`: importa el nuevo componente.
+- `index.html` y `pages/*/index.html`: el hero visual inicia en `data-hero-state="boot"`; la ilustración estática queda oculta mientras carga (visible sin JavaScript y en error).
+- `tests/e2e/ai-assistant.spec.cjs` y `tests/e2e/contacto.spec.cjs`: presupuestos de tiempo ajustados al render por software; el test de formulario no carga la escena 3D.
+- `docs/DECISIONS.md`: D-025.
+
+### Validation
+- `pnpm run lint` OK. `pnpm run build` OK. `pnpm run test:e2e` **56/56** OK (49 previas + 7 del preloader).
+- Despliegue SSH OK con backup `backups/ontek/ontek-public_html-20261210-190207.tar.gz`; 5 páginas de producción 200, `data-hero-state="boot"` y CSS del preloader publicados; `/api/ai/chat.php?status=1` responde 503 esperado.

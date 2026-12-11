@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+﻿const { test, expect } = require('@playwright/test');
 const { AxeBuilder } = require('@axe-core/playwright');
 
 test.describe('ONTEK - página principal', () => {
@@ -26,9 +26,9 @@ test.describe('ONTEK - página principal', () => {
         await expect(nav).toBeVisible();
 
         await nav.getByRole('link', { name: 'Servicios' }).click();
-        await expect(page).toHaveURL(/#servicios$/);
+        await expect(page).toHaveURL(/\/servicios\/$/);
         await expect(
-            page.getByRole('heading', { name: 'Soluciones digitales para cada proyecto.' })
+            page.getByRole('heading', { level: 1 })
         ).toBeVisible();
 
         await expect(
@@ -64,7 +64,7 @@ test.describe('ONTEK - página principal', () => {
         }
     });
 
-    test('las imágenes tienen texto alternativo y no hay errores de consola', async ({ page }) => {
+    test('las imǭgenes tienen texto alternativo y no hay errores de consola', async ({ page }) => {
         const errors = [];
         page.on('console', (message) => {
             if (message.type() === 'error') {
@@ -119,7 +119,7 @@ test.describe('ONTEK - página principal', () => {
         }
     });
 
-    test('las tarjetas se revelan con animación al hacer scroll', async ({ page }) => {
+    test('las tarjetas se revelan con animaciín al hacer scroll', async ({ page }) => {
         await page.goto('/');
 
         const card = page.locator('.service-card').first();
@@ -149,7 +149,7 @@ test.describe('ONTEK - página principal', () => {
         expect(overflow).toBeLessThanOrEqual(1);
     });
 
-    test('prefers-reduced-motion muestra contadores y contenido sin animación', async ({ page }) => {
+    test('prefers-reduced-motion muestra contadores y contenido sin animaciín', async ({ page }) => {
         await page.emulateMedia({ reducedMotion: 'reduce' });
         await page.goto('/');
 
@@ -164,12 +164,13 @@ test.describe('ONTEK - página principal', () => {
         await expect(page.locator('.service-card').first()).toHaveCSS('opacity', '1');
     });
 
-    test('la escena 3D del hero se inicializa o usa el fallback según el entorno', async ({
+    test('la escena 3D del hero carga isotipo (no servicios) o usa fallback', async ({
         page
     }) => {
         await page.goto('/');
 
         const mount = page.locator('[data-hero-3d]');
+        await expect(mount).toHaveAttribute('data-scene-requested', 'isotipo');
         await expect(mount).toHaveAttribute('data-mode', /animated|static|fallback/, {
             timeout: 15000
         });
@@ -177,12 +178,14 @@ test.describe('ONTEK - página principal', () => {
         const mode = await mount.getAttribute('data-mode');
 
         if (mode === 'fallback') {
+            await expect(mount).toHaveAttribute('data-scene-loaded', 'none');
             await expect(page.locator('.hero-3d canvas')).toHaveCount(0);
             await expect(page.locator('.hero-visual')).not.toHaveClass(/has-3d/);
             await expect(page.locator('.orbital')).toBeVisible();
             return;
         }
 
+        await expect(mount).toHaveAttribute('data-scene-loaded', 'isotipo');
         const canvas = page.locator('.hero-3d canvas');
         await expect(canvas).toBeVisible({ timeout: 15000 });
         await expect(page.locator('.hero-visual')).toHaveClass(/has-3d/);
@@ -216,19 +219,22 @@ test.describe('ONTEK - página principal', () => {
         await page.goto('/');
 
         const mount = page.locator('[data-hero-3d]');
+        await expect(mount).toHaveAttribute('data-scene-requested', 'isotipo');
         await expect(mount).toHaveAttribute('data-mode', /static|fallback/, { timeout: 15000 });
 
         if ((await mount.getAttribute('data-mode')) === 'fallback') {
+            await expect(mount).toHaveAttribute('data-scene-loaded', 'none');
             await expect(page.locator('.orbital')).toBeVisible();
             return;
         }
 
+        await expect(mount).toHaveAttribute('data-scene-loaded', 'isotipo');
         await expect(page.locator('.hero-3d canvas')).toBeVisible({ timeout: 15000 });
         await expect(mount).toHaveAttribute('data-running', 'false');
         await expect(page.locator('.orbital')).toBeHidden();
     });
 
-    test('el hero conserva un fallback estático si WebGL no está disponible', async ({ page }) => {
+    test('el hero conserva un fallback estǭtico si WebGL no estǭ disponible', async ({ page }) => {
         await page.addInitScript(() => {
             const originalGetContext = HTMLCanvasElement.prototype.getContext;
             HTMLCanvasElement.prototype.getContext = function getContext(type, ...args) {
@@ -241,7 +247,10 @@ test.describe('ONTEK - página principal', () => {
 
         await page.goto('/');
 
-        await expect(page.locator('[data-hero-3d]')).toHaveAttribute('data-mode', 'fallback');
+        const mount = page.locator('[data-hero-3d]');
+        await expect(mount).toHaveAttribute('data-scene-requested', 'isotipo');
+        await expect(mount).toHaveAttribute('data-mode', 'fallback');
+        await expect(mount).toHaveAttribute('data-scene-loaded', 'none');
         await expect(page.locator('.hero-3d canvas')).toHaveCount(0);
         await expect(page.locator('.hero-visual')).not.toHaveClass(/has-3d/);
         await expect(page.locator('.orbital')).toBeVisible();

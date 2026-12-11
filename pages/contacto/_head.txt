@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contacto | Desarrollo de software y dise?o web en San Andr?s | ONTEK</title>
+    <meta name="description" content="Contacta a ONTEK en San Andr?s, Colombia para desarrollo de software, dise?o web, dise?o gr?fico digital y portafolios PDF. Cu?ntanos tu idea y solicita una cotizaci?n.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#03153d">
+    <meta name="color-scheme" content="light">
+    <link rel="icon" type="image/png" href="/assets/brand/ontek-isotipo-color.png">
+    <link rel="apple-touch-icon" href="/assets/brand/web/ontek-isotipo-color-192.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:site_name" content="ONTEK">
+    <meta property="og:title" content="Contacto | ONTEK">
+    <meta property="og:description" content="Hablemos de tu pr?ximo proyecto. Desarrollo de software, dise?o web, dise?o gr?fico digital y portafolios PDF en San Andr?s, Colombia.">
+    <meta property="og:image" content="/assets/brand/web/ontek-og-1200x630.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contacto | ONTEK">
+    <meta name="twitter:description" content="Hablemos de tu pr?ximo proyecto. Desarrollo de software, dise?o web y soluciones digitales en San Andr?s, Colombia.">
+    <meta name="twitter:image" content="/assets/brand/web/ontek-og-1200x630.png">
+    <link rel="preload" href="/assets/fonts/poppins/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/poppins/poppins-800.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/src/styles/main.css">
+  </head>

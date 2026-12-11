@@ -1,0 +1,15 @@
+{
+  "portafolio": {
+    "mode": "animated",
+    "scene": "portafolio",
+    "running": "true",
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) R4 Graphics (0x000098E4) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "contacto": {
+    "mode": "animated",
+    "scene": "contacto",
+    "running": "true",
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) R4 Graphics (0x000098E4) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "errors": []
+}

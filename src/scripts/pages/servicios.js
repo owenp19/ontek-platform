@@ -1,3 +1,4 @@
+import { initAiAssistant } from '../core/ai-assistant.js';
 import { initFooterYear } from '../core/footer.js';
 import { initHeader } from '../core/header.js';
 import { initHero3D } from '../core/hero3d.js';
@@ -9,6 +10,7 @@ const init = () => {
   initMotion();
   initArtMotion();
   initHero3D();
+  initAiAssistant();
 };
 
 if (document.readyState === 'loading') {

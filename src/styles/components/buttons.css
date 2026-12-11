@@ -25,14 +25,14 @@
 }
 
 .btn-primary {
-  background: var(--color-electric-blue);
+  background: var(--color-royal-blue);
   color: var(--color-white);
-  box-shadow: 0 10px 24px rgb(10 108 244 / 28%);
+  box-shadow: 0 10px 24px rgb(13 82 226 / 28%);
 }
 
 .btn-primary:hover {
-  background: var(--color-royal-blue);
-  box-shadow: 0 14px 30px rgb(10 108 244 / 34%);
+  background: #0a45c4;
+  box-shadow: 0 14px 30px rgb(13 82 226 / 34%);
   transform: translateY(-1px);
 }
 

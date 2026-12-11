@@ -1,11 +1,11 @@
-const { test, expect } = require('@playwright/test');
+﻿const { test, expect } = require('@playwright/test');
 const { AxeBuilder } = require('@axe-core/playwright');
 
 test.describe('ONTEK - página de servicios', () => {
     test.describe.configure({ timeout: 60000 });
 
     test('carga con metadatos SEO, migas de pan, H1 y esquema JSON-LD', async ({ page }) => {
-        await page.goto('/servicios/');
+        await page.goto('/pages/servicios/');
         await page.evaluate(() => document.fonts.ready);
 
         await expect(page).toHaveTitle(/Servicios digitales en San Andrés \| ONTEK/);
@@ -56,10 +56,10 @@ test.describe('ONTEK - página de servicios', () => {
         await expect(page).toHaveURL(/\/$/);
     });
 
-    test('muestra las cuatro áreas de servicio, beneficios, CTA final y footer', async ({
+    test('muestra las cuatro ǭreas de servicio, beneficios, CTA final y footer', async ({
         page
     }) => {
-        await page.goto('/servicios/');
+        await page.goto('/pages/servicios/');
 
         await expect(page.locator('#desarrollo-software h2')).toBeVisible();
         await expect(page.locator('#diseno-web h2')).toBeVisible();
@@ -84,7 +84,7 @@ test.describe('ONTEK - página de servicios', () => {
     test('las cuatro ilustraciones de servicios son SVG propios, diferenciados y con capas animadas', async ({
         page
     }) => {
-        await page.goto('/servicios/');
+        await page.goto('/pages/servicios/');
 
         const stages = page.locator('.service-feature-art');
         await expect(stages).toHaveCount(4);
@@ -102,24 +102,27 @@ test.describe('ONTEK - página de servicios', () => {
         expect(await stages.first().locator('[data-depth]').count()).toBeGreaterThan(2);
     });
 
-    test('el hero 3D exclusivo usa escena de servicios o fallback propio sin repetir isotipo', async ({
+    test('el hero 3D carga la escena de servicios (no isotipo) o usa fallback propio', async ({
         page
     }) => {
-        await page.goto('/servicios/');
+        await page.goto('/pages/servicios/');
 
         const mount = page.locator('[data-hero-3d="servicios"]');
         await expect(mount).toHaveCount(1);
+        await expect(mount).toHaveAttribute('data-scene-requested', 'servicios');
         await expect(mount).toHaveAttribute('data-mode', /animated|static|fallback/, {
             timeout: 15000
         });
 
         const mode = await mount.getAttribute('data-mode');
         if (mode === 'fallback') {
+            await expect(mount).toHaveAttribute('data-scene-loaded', 'none');
             await expect(page.locator('.page-hero-visual .hero-3d canvas')).toHaveCount(0);
             await expect(page.locator('.page-hero-art')).toBeVisible();
             return;
         }
 
+        await expect(mount).toHaveAttribute('data-scene-loaded', 'servicios');
         await expect(page.locator('.page-hero-visual .hero-3d canvas')).toBeVisible({
             timeout: 15000
         });
@@ -128,20 +131,24 @@ test.describe('ONTEK - página de servicios', () => {
 
     test('respeta prefers-reduced-motion en 3D, capas animadas y scroll reveal', async ({ page }) => {
         await page.emulateMedia({ reducedMotion: 'reduce' });
-        await page.goto('/servicios/');
+        await page.goto('/pages/servicios/');
 
         const mount = page.locator('[data-hero-3d="servicios"]');
+        await expect(mount).toHaveAttribute('data-scene-requested', 'servicios');
         await expect(mount).toHaveAttribute('data-mode', /static|fallback/, { timeout: 15000 });
 
-        if ((await mount.getAttribute('data-mode')) !== 'fallback') {
+        if ((await mount.getAttribute('data-mode')) === 'static') {
+            await expect(mount).toHaveAttribute('data-scene-loaded', 'servicios');
             await expect(mount).toHaveAttribute('data-running', 'false');
+        } else {
+            await expect(mount).toHaveAttribute('data-scene-loaded', 'none');
         }
 
         await expect(page.locator('.will-reveal')).toHaveCount(0);
         await expect(page.locator('.service-feature-art.is-in-view')).toHaveCount(0);
     });
 
-    test('conserva el SVG tecnológico si WebGL no está disponible', async ({ page }) => {
+    test('conserva el SVG tecnolígico si WebGL no estǭ disponible', async ({ page }) => {
         await page.addInitScript(() => {
             const originalGetContext = HTMLCanvasElement.prototype.getContext;
             HTMLCanvasElement.prototype.getContext = function getContext(type, ...args) {
@@ -152,12 +159,12 @@ test.describe('ONTEK - página de servicios', () => {
             };
         });
 
-        await page.goto('/servicios/');
+        await page.goto('/pages/servicios/');
 
-        await expect(page.locator('[data-hero-3d="servicios"]')).toHaveAttribute(
-            'data-mode',
-            'fallback'
-        );
+        const mount = page.locator('[data-hero-3d="servicios"]');
+        await expect(mount).toHaveAttribute('data-mode', 'fallback');
+        await expect(mount).toHaveAttribute('data-scene-requested', 'servicios');
+        await expect(mount).toHaveAttribute('data-scene-loaded', 'none');
         await expect(page.locator('.page-hero-visual .hero-3d canvas')).toHaveCount(0);
         await expect(page.locator('.page-hero-art')).toBeVisible();
     });
@@ -167,7 +174,7 @@ test.describe('ONTEK - página de servicios', () => {
     }) => {
         for (const width of [1440, 768, 428, 375]) {
             await page.setViewportSize({ width, height: 900 });
-            await page.goto('/servicios/');
+            await page.goto('/pages/servicios/');
             await page.evaluate(() => document.fonts.ready);
 
             const overflow = await page.evaluate(
@@ -219,7 +226,7 @@ test.describe('ONTEK - página de servicios', () => {
         });
         page.on('pageerror', (error) => errors.push(error.message));
 
-        await page.goto('/servicios/');
+        await page.goto('/pages/servicios/');
         await page.evaluate(() => document.fonts.ready);
 
         for (const id of [
@@ -247,3 +254,4 @@ test.describe('ONTEK - página de servicios', () => {
         expect(errors).toEqual([]);
     });
 });
+

@@ -6,8 +6,10 @@
 @import url("./layout/container.css");
 @import url("./layout/sections.css");
 @import url("./components/buttons.css");
+@import url("./components/ai-assistant.css");
 @import url("./components/header.css");
 @import url("./components/hero.css");
+@import url("./components/scene-preloader.css");
 @import url("./components/stats.css");
 @import url("./components/cards.css");
 @import url("./components/trust.css");
@@ -18,3 +20,7 @@
 @import url("./utilities/helpers.css");
 @import url("./utilities/motion.css");
 @import url("./pages/servicios.css");
+@import url("./pages/portafolio.css");
+@import url("./pages/contacto.css");
+@import url("./pages/nosotros.css");
+

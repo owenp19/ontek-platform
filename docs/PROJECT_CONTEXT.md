@@ -1,6 +1,6 @@
 ﻿# PROJECT_CONTEXT.md — ONTEK (Memoria resumida)
 
-> Fuente de verdad del contexto confirmado. No inventar decisiones. Última actualización: 2026-12-05.
+> Fuente de verdad del contexto confirmado. No inventar decisiones. Última actualización: 2026-12-08.
 
 ## Identidad
 - **Nombre comercial:** ONTEK (no usar "ONTEK Solutions").
@@ -24,8 +24,8 @@
 - Prioridad: tecnologías nativas, sencillas, modernas, ligeras, mantenibles. Equipo con recursos limitados.
 
 ## Estado
-- **Fase:** FASE 3.2 completada — hero 3D procedural del isotipo, cuatro ilustraciones de servicios, carga diferida, fallbacks y validación E2E (17/17).
-- **Pendiente:** MySQL 8.4.9 local, backend, formulario de contacto, dominio real y siguientes páginas/fases (requieren autorización).
+- **Fase:** ONTEK AI implementado y validado localmente (widget global, núcleo 3D, backend PHP, base de conocimiento y seguridad), con proveedor sin configurar. Home, Servicios, Portafolio, Contacto y Nosotros construidos; E2E **49/49**.
+- **Pendiente:** configurar proveedor de IA real cuando se autorice y existan credenciales; política de privacidad revisada; MySQL 8.4.9 local, backend del formulario de contacto, dominio real, commit/push y despliegue (requieren autorización).
 
 ## Restricciones
 - No almacenar secretos en memoria/docs.

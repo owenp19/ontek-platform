@@ -1,0 +1,8 @@
+﻿# ONTEK local deploy config (NO COMMIT). Copy to .deploy.local.ps1 and fill values.
+# Do NOT store real passwords here. Use SSH key auth.
+$env:HOSTINGER_SSH_HOST="YOUR_SSH_HOST"
+$env:HOSTINGER_SSH_PORT="65002"
+$env:HOSTINGER_SSH_USER="YOUR_SSH_USER"
+$env:HOSTINGER_SSH_KEY="$env:USERPROFILE\.ssh\your_private_key"
+$env:HOSTINGER_REMOTE_PATH="domains/YOUR_DOMAIN/public_html"
+$env:HOSTINGER_BACKUP_DIR="backups/ontek"

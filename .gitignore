@@ -49,3 +49,8 @@ desktop.ini
 *.backup
 *.sql.dump
 *.dump
+
+# Local deploy config (contains server paths/identity)
+.deploy.local.ps1
+.deploy.local.*.ps1
+!.deploy.local.ps1.example

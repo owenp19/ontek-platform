@@ -1,0 +1,155 @@
+/* Preloader compartido de las escenas Three.js */
+
+.scene-preloader {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  color: rgb(255 255 255 / 86%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 360ms ease;
+}
+
+.scene-preloader.is-visible {
+  opacity: 1;
+}
+
+.scene-preloader::before {
+  content: "";
+  position: absolute;
+  width: min(62%, 14rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(10 108 244 / 24%),
+    rgb(0 175 225 / 9%) 46%,
+    transparent 70%
+  );
+  filter: blur(6px);
+}
+
+.scene-preloader-mark {
+  position: relative;
+  display: grid;
+  width: 3.1rem;
+  height: 3.1rem;
+  place-items: center;
+}
+
+.scene-preloader-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgb(0 175 225 / 16%);
+  border-top-color: #00afe1;
+  border-right-color: #07ccba;
+  border-radius: 50%;
+  box-shadow:
+    0 0 18px rgb(0 175 225 / 34%),
+    inset 0 0 10px rgb(0 175 225 / 16%);
+  animation: scene-preloader-spin 900ms linear infinite;
+}
+
+.scene-preloader-core {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #24e9af;
+  box-shadow:
+    0 0 10px #24e9af,
+    0 0 22px rgb(0 175 225 / 55%);
+  animation: scene-preloader-pulse 1.6s ease-in-out infinite;
+}
+
+.scene-preloader-text {
+  position: relative;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: rgb(255 255 255 / 80%);
+}
+
+.scene-preloader[data-state="error"] .scene-preloader-ring {
+  border-color: rgb(246 178 74 / 22%);
+  border-top-color: #f6b24a;
+  border-right-color: #f6b24a;
+  box-shadow: 0 0 16px rgb(246 178 74 / 26%);
+  animation: none;
+}
+
+.scene-preloader[data-state="error"] .scene-preloader-core {
+  background: #f6b24a;
+  box-shadow: 0 0 10px rgb(246 178 74 / 65%);
+  animation: none;
+}
+
+.scene-preloader[data-state="error"] .scene-preloader-text {
+  color: rgb(255 222 176 / 92%);
+}
+
+/* La imagen estática no se muestra como placeholder durante la carga. */
+@media (scripting: enabled) {
+  .hero-visual[data-hero-state="boot"] .orbital,
+  .hero-visual[data-hero-state="loading"] .orbital,
+  .hero-visual[data-hero-state="boot"] .page-hero-art,
+  .hero-visual[data-hero-state="loading"] .page-hero-art,
+  .hero-visual[data-hero-state="boot"] .nosotros-hero-fallback,
+  .hero-visual[data-hero-state="loading"] .nosotros-hero-fallback,
+  .hero-visual[data-hero-state="boot"] .contact-hero-fallback,
+  .hero-visual[data-hero-state="loading"] .contact-hero-fallback {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.orbital,
+.contact-hero-fallback {
+  transition: opacity 260ms ease;
+}
+
+@keyframes scene-preloader-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes scene-preloader-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.42;
+    transform: scale(0.78);
+  }
+}
+
+@media (width <= 480px) {
+  .scene-preloader-mark {
+    width: 2.7rem;
+    height: 2.7rem;
+  }
+
+  .scene-preloader-text {
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-preloader {
+    transition: none;
+  }
+
+  .scene-preloader-ring,
+  .scene-preloader-core {
+    animation: none;
+  }
+}

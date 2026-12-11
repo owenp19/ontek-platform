@@ -15,6 +15,20 @@ const MOTION_GROUPS = [
   { selector: '.trust-card', stagger: 80 },
   { selector: '.process-step', stagger: 70 },
   { selector: '.portfolio-teaser', stagger: 0 },
+  { selector: '.intro-pillar', stagger: 70 },
+  { selector: '.project-card', stagger: 70 },
+  { selector: '.contact-intro-head', stagger: 0 },
+  { selector: '.contact-info-card', stagger: 70 },
+  { selector: '.contact-form-panel', stagger: 0 },
+  { selector: '.process-card', stagger: 80 },
+  { selector: '.contact-faq-intro', stagger: 0 },
+  { selector: '.faq-item', stagger: 60 },
+  { selector: '.story-copy, .story-card', stagger: 0 },
+  { selector: '.essence-card', stagger: 80 },
+  { selector: '.mv-card', stagger: 70 },
+  { selector: '.value-tile', stagger: 60 },
+  { selector: '.work-step', stagger: 80 },
+  { selector: '.difference-copy, .difference-list', stagger: 0 },
   { selector: '.cta', stagger: 0 }
 ];
 
