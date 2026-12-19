@@ -13,8 +13,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-white);
-  color: var(--color-charcoal);
+  background: var(--theme-page-bg);
+  color: var(--theme-page-text);
 }
 
 body.menu-open {
@@ -59,7 +59,7 @@ p {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-focus);
+  outline: 3px solid var(--theme-focus);
   outline-offset: 3px;
 }
 

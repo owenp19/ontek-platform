@@ -3,8 +3,7 @@ const MIN_VISIBLE = 320;
 const FADE_OUT = 400;
 const ERROR_VISIBLE = 2600;
 
-const LOADING_TEXT = 'Cargando escena 3D…';
-const ERROR_TEXT = 'No se pudo cargar la escena 3D';
+import { t } from '../../i18n/index.js';
 
 function buildLoader() {
   return `<span class="scene-preloader" data-scene-preloader data-state="loading" aria-hidden="true">
@@ -12,7 +11,7 @@ function buildLoader() {
       <span class="scene-preloader-ring"></span>
       <span class="scene-preloader-core"></span>
     </span>
-    <span class="scene-preloader-text">${LOADING_TEXT}</span>
+    <span class="scene-preloader-text">${t('Cargando escena 3D…')}</span>
   </span>`;
 }
 
@@ -70,7 +69,7 @@ export function createScenePreloader(visual) {
     settled = true;
     visual.dataset.heroState = 'error';
     node.dataset.state = 'error';
-    text.textContent = ERROR_TEXT;
+    text.textContent = t('No se pudo cargar la escena 3D');
     hideTimer = window.setTimeout(remove, ERROR_VISIBLE);
   };
 

@@ -1,4 +1,4 @@
-﻿import { createScenePreloader } from './scene-preloader.js';
+import { createScenePreloader } from './scene-preloader.js';
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
@@ -27,6 +27,11 @@ const SCENE_LOADERS = {
     import('../three/nosotros-scene.js').then((module) => ({
       name: 'nosotros',
       create: module.createNosotrosScene
+    })),
+  herramientas: () =>
+    import('../three/herramientas-scene.js').then((module) => ({
+      name: 'herramientas',
+      create: module.createHerramientasScene
     }))
 };
 

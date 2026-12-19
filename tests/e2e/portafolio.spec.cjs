@@ -1,5 +1,10 @@
 const { test, expect } = require('@playwright/test');
+const { useSpanishLocale } = require('./locale-fixture.cjs');
 const { AxeBuilder } = require('@axe-core/playwright');
+
+test.beforeEach(async ({ page }) => {
+    await useSpanishLocale(page);
+});
 
 test.describe('ONTEK - página de portafolio', () => {
     test.describe.configure({ timeout: 60000 });
@@ -210,11 +215,14 @@ test.describe('ONTEK - página de portafolio', () => {
         }
 
         await page.setViewportSize({ width: 375, height: 812 });
-        const toggle = page.getByRole('button', { name: /menú/i });
-        await toggle.click();
-        await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-        await page.keyboard.press('Escape');
-        await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+        const tabbar = page.locator('[data-mobile-tabbar]');
+        await expect(tabbar).toBeVisible();
+        await expect(page.locator('[data-nav-toggle]')).toBeHidden();
+        await expect(tabbar.getByRole('link', { name: 'Portafolio' })).toHaveAttribute(
+            'aria-current',
+            'page'
+        );
+        await expect(page.locator('[data-header] [data-mobile-section]')).toHaveText('Portafolio');
     });
 
     test('no hay errores de consola y pasa accesibilidad axe sin violaciones', async ({ page }) => {

@@ -16,5 +16,9 @@ Posicionar ONTEK en San Andrés Islas, Providencia, Colombia y mercados internac
 - No keyword stuffing, cloaking, contenido duplicado, doorway pages, reseñas/direcciones inventadas.
 - No prometer posiciones garantizadas.
 
+## Internacionalización y hreflang (2026-12-15)
+- El sitio usa i18n nativo en la misma URL con español de Colombia (`es-CO`, predeterminado y fuente), kriol de San Andrés (`icr`, opción secundaria traducible) e inglés (`en`). No se declaran etiquetas `hreflang` mientras no existan URLs localizadas compatibles con Google; en particular no se usarán valores no admitidos para kriol. Ver `docs/INTERNATIONALIZATION.md`.
+- Títulos, descripciones, Open Graph, Twitter y JSON-LD se localizan; los precios COP no se alteran.
+
 ## Pendientes
 - Dominio/URLs reales, datos de negocio confirmados, keywords validadas con datos.

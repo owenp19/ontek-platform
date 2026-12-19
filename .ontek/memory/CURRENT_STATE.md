@@ -1,3 +1,3 @@
 ﻿# CURRENT_STATE.md (Apuntador)
 Estado canónico: ver `../../docs/CURRENT_STATE.md`.
-FASE 3.2 completada: Home con hero 3D procedural del isotipo e ilustraciones de servicios. Sin backend/BD/despliegue; esperar autorización para la siguiente fase.
+2026-12-18: rediseño comercial de Servicios, internacionalización (`es-CO` predeterminado, `icr` secundario, `en`), shell móvil tipo app, sistema global de tres temas (`midnight`, `light`, `caribbean`) y transición global entre páginas implementados localmente. `lint`, `build` y E2E focales OK: temas 5/5 y page-transition 5/5; suite completa en repetición. Sin secretos. Despliegue SSH autorizado por el propietario en esta fase: ejecutar backup y `pnpm run deploy:hostinger` solo si la suite completa pasa; no tocar DNS ni otros sitios. Detalle en `docs/DECISIONS.md` D-026 a D-029 y `docs/DESIGN_SYSTEM.md`.

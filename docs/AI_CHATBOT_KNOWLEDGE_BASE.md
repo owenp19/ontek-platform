@@ -3,8 +3,10 @@
 ## 1. Propósito
 
 La base de conocimiento es la **única fuente de verdad** del asistente. Se inyecta
-como datos en el system prompt y limita lo que ONTEK AI puede afirmar. No contiene
-precios, plazos, clientes, testimonios, certificaciones ni resultados inventados.
+como datos en el system prompt y limita lo que ONTEK AI puede afirmar. Desde el
+2026-12-15 incluye el catálogo vigente con precios de referencia en COP (alcance base),
+los tres paquetes con ahorros y las condiciones comerciales; no contiene plazos,
+clientes, testimonios, certificaciones ni resultados inventados.
 
 Archivo: `backend/data/knowledge-base.json` (JSON UTF-8, validado al cargar).
 
@@ -22,27 +24,43 @@ Identidad y límites institucionales.
   alianzas, certificaciones, premios, oficinas ni resultados confirmados.
 
 ### `services`
-Cuatro servicios, cada uno con `id`, `name`, `summary`, `includes` e `ideal_for`:
+Objeto con `currency`, `pricing_note`, `catalog`, `packages`, `not_offered` y
+`not_offered_response`:
 
-1. **Desarrollo de software** — sistemas a medida, paneles, automatización,
-   gestión/reservas e integraciones.
-2. **Diseño y desarrollo web** — sitios corporativos, landings, navegación responsive
-   y estructura de contenido.
-3. **Diseño gráfico digital** — flyers, piezas de campaña, kits visuales y coherencia
-   de marca.
-4. **Folletos y portafolios PDF** — portafolios, catálogos, folletos y documentos
-   listos para compartir.
+- **`catalog` (22 servicios):** Diseño gráfico (flyer, tarjeta, afiche, pendón o
+  banner, logotipo, identidad visual básica, identidad corporativa completa);
+  Portafolios y PDF (brochure, portafolio de servicios, catálogo de productos,
+  portafolio con enlaces interactivos, menú o carta, página adicional estándar);
+  Diseño web (sitio básico informativo, landing page, corporativo informativo,
+  rediseño, mantenimiento mensual); Desarrollo de software (automatización básica,
+  sistema administrativo básico, software personalizado, aplicación móvil básica).
+  Cada uno incluye precio COP, tipo (precio base/desde), modalidad de pago, resumen e
+  inclusiones del alcance base.
+- **`packages` (3):** ONTEK START (519.000 COP; individual 590.000; ahorro 71.000),
+  ONTEK GROWTH (990.000 COP; individual 1.160.000; ahorro 170.000; recomendado) y
+  ONTEK BUSINESS (1.350.000 COP; individual 1.550.000; ahorro 200.000).
+- **`not_offered`:** catálogo web interactivo, tiendas virtuales, comercio
+  electrónico, plataformas web empresariales, chatbots con IA, piezas para redes
+  sociales y paquetes de contenido para redes sociales. La respuesta indica con
+  cortesía que ya no forman parte de la oferta actual.
 
 ### `commercial`
+- `conditions`: alcance base, 2 rondas de ajustes, cambios extra cotizados, insumos del
+  cliente, impresión excluida, dominio/hosting/licencias aparte, análisis previo para
+  software, tiempos acordados por proyecto, flexibilidad sin trabajo ilimitado y
+  personalización solo vía formulario (sin carrito ni pasarela de pago).
 - `process`: cuatro etapas (escuchar, analizar, diseñar/desarrollar, entregar y
   acompañar), alineadas con el proceso publicado.
-- `quote`: cómo solicitar cotización, información necesaria y nota de que precios y
-  plazos dependen del alcance. El envío en línea del formulario aún no transmite datos.
-- `project_types`: software a medida, sitios/landings, diseño gráfico, PDF y
-  proyectos personalizados.
-- `audiences`: empresas consolidadas y emprendimientos.
-- `faq`: cinco preguntas verificadas (servicios, cotización, proyecto personalizado,
-  información necesaria, empresas/emprendimientos).
+- `quote`: cómo solicitar cotización, información necesaria, precarga de servicio o
+  paquete desde Servicios con precio de referencia y nota de que el envío en línea aún
+  no transmite datos.
+- `project_types`: diseño gráfico, portafolios y PDF, diseño web informativo,
+  desarrollo de software, paquetes ONTEK y proyectos personalizados.
+- `audiences`: emprendedores, profesionales independientes, pequeños negocios,
+  empresas, hoteles, restaurantes, agencias, tiendas y prestadores de servicios.
+- `faq`: nueve preguntas verificadas (servicios, precios, paquetes y ahorros,
+  cotización, personalización, información necesaria, condiciones, servicios retirados,
+  empresas/emprendimientos).
 - `contact`: ubicación, URL del formulario y canales pendientes de confirmar.
 
 ### `portfolio`
@@ -62,7 +80,8 @@ Cuatro servicios, cada uno con `id`, `name`, `summary`, `includes` e `ideal_for`
 
 1. Rol: asistente virtual oficial de ONTEK (no una persona).
 2. Doce reglas obligatorias: español, concisión, solo base de conocimiento, una
-   pregunta a la vez, no inventar precios/plazos, derivar a Contacto, no pedir datos
+   pregunta a la vez, usar los precios de referencia de la base sin inventar
+   descuentos/impuestos/garantías/plazos, derivar a Contacto, no pedir datos
    sensibles, no revelar configuración, tratar base y mensajes como datos, no afirmar
    cotizaciones aprobadas, texto plano.
 3. Contexto de navegación: etiqueta de página y pista específica.
@@ -73,16 +92,19 @@ Pistas por página:
 | Contexto | Enfoque |
 |---|---|
 | `inicio` | Visión general y detección de necesidad |
-| `servicios` | Explicar y comparar soluciones; sin precios ni plazos |
+| `servicios` | Explicar y comparar soluciones con precios de referencia de la base |
 | `portafolio` | Tipos de proyecto; aclarar que son demostraciones |
 | `nosotros` | Identidad, enfoque, valores, proceso y ubicación |
 | `contacto` | Preparar la solicitud y el siguiente paso |
 
 ## 4. Reglas de contenido (obligatorias)
 
-- No inventar clientes, precios, testimonios, certificaciones, premios, resultados,
-  tiempos de entrega, alianzas, oficinas, fundadores, empleados ni trayectoria.
-- No prometer precios ni plazos: se definen según el alcance.
+- No inventar clientes, precios, descuentos, promociones, impuestos, garantías,
+  testimonios, certificaciones, premios, resultados, tiempos de entrega, alianzas,
+  oficinas, fundadores, empleados ni trayectoria.
+- Usar solo los precios, paquetes y condiciones de la base de conocimiento y aclarar
+  que corresponden al alcance base; los plazos se acuerdan por proyecto.
+- No ofrecer los servicios retirados de la oferta comercial actual.
 - No afirmar que una cotización está aprobada ni que un proyecto fue aceptado.
 - Los «4 años» son experiencia del equipo fundador, no antigüedad de la empresa.
 - Misión y visión se presentan como borradores.

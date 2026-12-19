@@ -1,5 +1,10 @@
 const { test, expect } = require('@playwright/test');
+const { useSpanishLocale } = require('./locale-fixture.cjs');
 const { AxeBuilder } = require('@axe-core/playwright');
+
+test.beforeEach(async ({ page }) => {
+    await useSpanishLocale(page);
+});
 
 test.describe('ONTEK - página de contacto', () => {
   // Las comprobaciones de estabilidad de Playwright sobre render por software
@@ -57,7 +62,7 @@ test.describe('ONTEK - página de contacto', () => {
 
     await page.locator('#contact-name').fill('Ana Pérez');
     await page.locator('#contact-email').fill('ana@example.com');
-    await page.locator('#contact-service').selectOption('diseno-web');
+    await page.locator('#contact-service').selectOption('servicio-sitio-basico');
     await page.locator('#contact-message').fill('Necesito una web corporativa clara para mi negocio y quiero conocer el proceso.');
     await page.locator('#contact-privacy').check();
     await form.getByRole('button', { name: 'Enviar consulta' }).click();
@@ -66,6 +71,29 @@ test.describe('ONTEK - página de contacto', () => {
     await expect(status).toBeVisible();
     await expect(status).toContainText(/no está disponible/i);
     await expect(status).not.toContainText(/enviado con éxito|gracias por tu mensaje enviado/i);
+  });
+
+  test('precarga servicio o paquete desde Servicios con precio de referencia', async ({ page }) => {
+    await page.route(/\/assets\/contacto-scene-.*\.js$/, (route) => route.abort());
+
+    await page.goto('/pages/contacto/?servicio=sitio-basico#formulario-contacto');
+    await expect(page.locator('#contact-service')).toHaveValue('servicio-sitio-basico');
+    const panel = page.locator('#contact-selection');
+    await expect(panel).toBeVisible();
+    await expect(panel).toContainText('Sitio web básico informativo');
+    await expect(panel).toContainText('750.000');
+    await expect(page.locator('#contact-message')).toHaveValue(/Sitio web básico informativo/);
+
+    await page.goto('/pages/contacto/?paquete=growth&personalizar=1#formulario-contacto');
+    await expect(page.locator('#contact-service')).toHaveValue('paquete-growth');
+    await expect(panel).toContainText('ONTEK GROWTH');
+    await expect(panel).toContainText('990.000');
+    await expect(panel).toContainText('170.000');
+    await expect(panel).toContainText(/Personalización solicitada/i);
+    await expect(page.locator('#contact-message')).toHaveValue(/personalizarlo/i);
+
+    await page.locator('#contact-service').selectOption('servicio-flyer');
+    await expect(panel).toBeHidden();
   });
 
   test('responsive, reduced motion/fallback y accesibilidad base', async ({ page }) => {

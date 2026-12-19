@@ -32,6 +32,7 @@ import {
   WebGLRenderer
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { watchThreeTheme } from './theme-tint.js';
 
 const TAU = Math.PI * 2;
 const RAD_TO_DEG = 180 / Math.PI;
@@ -627,6 +628,7 @@ export function createIsotipoScene(container, { reducedMotion = false } = {}) {
   resizeObserver?.observe(container);
   resize();
   renderOnce();
+  const unwatchTheme = watchThreeTheme(scene);
 
   return {
     mode: staticMode ? 'static' : 'animated',
@@ -635,6 +637,7 @@ export function createIsotipoScene(container, { reducedMotion = false } = {}) {
     renderOnce,
     dispose: () => {
       stop();
+      unwatchTheme();
       timer.dispose();
       resizeObserver?.disconnect();
       hero?.removeEventListener('pointermove', onPointerMove);

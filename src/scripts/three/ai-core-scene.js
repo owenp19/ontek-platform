@@ -23,6 +23,7 @@ import {
   WebGLRenderer
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { watchThreeTheme } from './theme-tint.js';
 
 const TAU = Math.PI * 2;
 
@@ -402,6 +403,7 @@ export function createAiCoreScene(container, options = {}) {
   scene.add(particles);
 
   container.appendChild(renderer.domElement);
+  const unwatchTheme = watchThreeTheme(scene);
 
   const cur = {
     bodyPitch: 0.02,
@@ -629,6 +631,7 @@ export function createAiCoreScene(container, options = {}) {
     renderOnce: renderStatic,
     dispose: () => {
       stop();
+      unwatchTheme();
       window.clearTimeout(greetTimer);
       timer.dispose();
       resizeObserver?.disconnect();

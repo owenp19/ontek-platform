@@ -138,9 +138,9 @@
 
 .value-card {
   padding: 1.75rem;
-  border: 1px solid var(--color-light-gray);
+  border: 1px solid var(--theme-border);
   border-radius: var(--radius-lg);
-  background: var(--color-snow);
+  background: var(--theme-surface-alt);
   transition:
     transform var(--transition),
     box-shadow var(--transition),
@@ -180,7 +180,7 @@
 }
 
 .value-text {
-  color: var(--color-text-muted);
+  color: var(--theme-muted);
   font-size: 0.9375rem;
 }
 

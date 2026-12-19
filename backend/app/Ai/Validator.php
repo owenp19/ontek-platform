@@ -15,6 +15,7 @@ final class Validator
     private const MAX_HISTORY_ITEMS = 10;
     private const MAX_HISTORY_CONTENT = 1200;
     private const CONTEXTS = ['inicio', 'servicios', 'portafolio', 'nosotros', 'contacto'];
+    private const LOCALES = ['icr', 'es-CO', 'en'];
 
     public static function message(mixed $value): string
     {
@@ -59,5 +60,10 @@ final class Validator
     public static function context(mixed $value): string
     {
         return is_string($value) && in_array($value, self::CONTEXTS, true) ? $value : 'inicio';
+    }
+
+    public static function locale(mixed $value): string
+    {
+        return is_string($value) && in_array($value, self::LOCALES, true) ? $value : 'es-CO';
     }
 }

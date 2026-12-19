@@ -1,4 +1,4 @@
-﻿/* Contact page */
+/* Contact page */
 
 .contact-main {
   overflow-x: clip;
@@ -196,7 +196,7 @@
   padding: clamp(1.35rem, 3.2vw, 2.5rem);
   border: 1px solid rgb(255 255 255 / 16%);
   border-radius: 1.25rem;
-  background: var(--color-white);
+  background: var(--theme-surface);
   box-shadow: 0 32px 80px rgb(1 9 27 / 42%);
   color: var(--color-charcoal);
 }
@@ -217,13 +217,13 @@
 }
 
 .contact-form-title {
-  color: var(--color-midnight-navy);
+  color: var(--theme-heading);
   font-size: clamp(1.35rem, 2.4vw, 1.75rem);
   line-height: 1.2;
 }
 
 .contact-form-lead {
-  color: var(--color-text-muted);
+  color: var(--theme-muted);
   font-size: 0.925rem;
   line-height: 1.65;
 }
@@ -252,7 +252,7 @@
   flex-wrap: wrap;
   gap: 0.3rem;
   align-items: baseline;
-  color: var(--color-midnight-navy);
+  color: var(--theme-heading);
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -267,7 +267,7 @@
 }
 
 .field-hint {
-  color: var(--color-text-muted);
+  color: var(--theme-muted);
   font-size: 0.8125rem;
   font-weight: 400;
   line-height: 1.5;
@@ -280,10 +280,10 @@
   min-width: 0;
   min-height: 3.15rem;
   padding: 0.8rem 0.95rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--theme-input-border);
   border-radius: 0.7rem;
-  background: #f8fafd;
-  color: var(--color-charcoal);
+  background: var(--theme-input-bg);
+  color: var(--theme-input-text);
   font: inherit;
   line-height: 1.4;
   transition:
@@ -299,35 +299,35 @@
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: #6b7a90;
+  color: var(--theme-input-placeholder);
   opacity: 1;
 }
 
 .field input:hover,
 .field select:hover,
 .field textarea:hover {
-  border-color: rgb(10 108 244 / 45%);
+  border-color: var(--theme-focus);
 }
 
 .field input:focus-visible,
 .field select:focus-visible,
 .field textarea:focus-visible {
-  border-color: var(--color-electric-blue);
-  outline: 3px solid rgb(0 175 225 / 28%);
+  border-color: var(--theme-focus);
+  outline: 3px solid var(--theme-primary-soft);
   outline-offset: 2px;
-  background: var(--color-white);
+  background: var(--theme-input-bg);
 }
 
 .field.has-error input,
 .field.has-error select,
 .field.has-error textarea {
-  border-color: #c6283d;
-  background: #fffafa;
+  border-color: var(--theme-error-border);
+  background: var(--theme-error-bg);
 }
 
 .field-error {
   min-height: 1.1em;
-  color: #a61f33;
+  color: var(--theme-error);
   font-size: 0.8125rem;
   line-height: 1.45;
 }
@@ -342,14 +342,14 @@
   gap: 0.7rem;
   align-items: start;
   padding: 0.85rem 0.95rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--theme-input-border);
   border-radius: 0.7rem;
-  background: #f8fafd;
+  background: var(--theme-input-bg);
 }
 
 .field-check:focus-within {
-  border-color: var(--color-electric-blue);
-  outline: 3px solid rgb(0 175 225 / 28%);
+  border-color: var(--theme-focus);
+  outline: 3px solid var(--theme-primary-soft);
   outline-offset: 2px;
 }
 
@@ -357,7 +357,7 @@
   width: 1.15rem;
   height: 1.15rem;
   margin-top: 0.15rem;
-  accent-color: var(--color-royal-blue);
+  accent-color: var(--theme-primary);
 }
 
 .field.field-check label {
@@ -408,7 +408,7 @@
 }
 
 .form-note {
-  color: var(--color-text-muted);
+  color: var(--theme-muted);
   font-size: 0.8125rem;
   line-height: 1.55;
 }
@@ -427,7 +427,7 @@
 .form-status.is-info {
   border: 1px solid rgb(10 108 244 / 25%);
   background: rgb(10 108 244 / 6%);
-  color: var(--color-midnight-navy);
+  color: var(--theme-heading);
 }
 
 /* Contact process */
@@ -435,7 +435,7 @@
 .contact-process {
   padding-block: clamp(4rem, 8vw, 7rem);
   overflow: clip;
-  background: var(--color-snow);
+  background: var(--theme-surface-alt);
 }
 
 .contact-process-head {
@@ -457,9 +457,9 @@
   z-index: 1;
   padding: clamp(1.35rem, 2.5vw, 1.9rem);
   overflow: hidden;
-  border: 1px solid var(--color-light-gray);
+  border: 1px solid var(--theme-border);
   border-radius: var(--radius-lg);
-  background: var(--color-white);
+  background: var(--theme-surface);
   box-shadow: var(--shadow-sm);
   transition:
     transform var(--transition),
@@ -514,12 +514,12 @@
 
 .process-card-title {
   margin-bottom: 0.4rem;
-  color: var(--color-midnight-navy);
+  color: var(--theme-dark-text);
   font-size: 1.06rem;
 }
 
 .process-card-text {
-  color: var(--color-text-muted);
+  color: var(--theme-muted);
   font-size: 0.9375rem;
   line-height: 1.65;
 }
@@ -529,7 +529,7 @@
 .contact-faq {
   padding-block: clamp(4rem, 8vw, 7rem);
   overflow: clip;
-  background: var(--color-white);
+  background: var(--theme-surface);
 }
 
 .contact-faq-grid {
@@ -548,9 +548,9 @@
 }
 
 .faq-item {
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--theme-border);
   border-radius: var(--radius-md);
-  background: var(--color-snow);
+  background: var(--theme-surface-alt);
   transition:
     border-color var(--transition),
     background-color var(--transition),
@@ -559,7 +559,7 @@
 
 .faq-item[open] {
   border-color: rgb(10 108 244 / 30%);
-  background: var(--color-white);
+  background: var(--theme-surface);
   box-shadow: var(--shadow-sm);
 }
 
@@ -570,7 +570,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 1.05rem 3rem 1.05rem 1.15rem;
-  color: var(--color-midnight-navy);
+  color: var(--theme-heading);
   font-weight: 600;
   font-size: 0.975rem;
   line-height: 1.45;
@@ -607,7 +607,7 @@
 
 .faq-item p {
   padding: 0 1.15rem 1.15rem;
-  color: var(--color-text-muted);
+  color: var(--theme-muted);
   font-size: 0.9375rem;
   line-height: 1.7;
 }
@@ -668,6 +668,47 @@
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     align-items: start;
   }
+}
+
+.contact-selection {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid rgb(10 108 244 / 28%);
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgb(10 108 244 / 8%), rgb(7 204 186 / 10%));
+}
+
+.contact-selection[hidden] {
+  display: none;
+}
+
+.contact-selection-kicker {
+  color: var(--color-royal-blue);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.contact-selection-name {
+  color: var(--theme-heading);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.contact-selection-price {
+  color: var(--color-charcoal);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.contact-selection-note {
+  color: var(--theme-muted);
+  font-size: 0.8125rem;
+  line-height: 1.55;
 }
 
 @media (prefers-reduced-motion: reduce) {

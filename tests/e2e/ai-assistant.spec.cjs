@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { test, expect } = require('@playwright/test');
+const { useSpanishLocale } = require('./locale-fixture.cjs');
 const { AxeBuilder } = require('@axe-core/playwright');
 
 const STATUS_OK = {
@@ -71,6 +72,10 @@ function installMock(page, options = {}) {
     }
   };
 }
+
+test.beforeEach(async ({ page }) => {
+    await useSpanishLocale(page);
+});
 
 test.describe('ONTEK AI - asistente virtual global', () => {
   // El test recorre las cinco páginas; con SwiftShader cada escena 3D puede

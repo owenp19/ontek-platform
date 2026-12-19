@@ -1,9 +1,11 @@
 import { PORTAFOLIO_PROJECTS } from '../../data/portafolio-projects.js';
+import { initI18n, t } from '../../i18n/index.js';
 import { initAiAssistant } from '../core/ai-assistant.js';
 import { initFooterYear } from '../core/footer.js';
 import { initHeader } from '../core/header.js';
 import { initHero3D } from '../core/hero3d.js';
 import { initMotion } from '../core/motion.js';
+import { initPageTransition } from '../core/page-transition.js';
 
 const CATEGORY_LABELS = {
   all: 'todas las categorías',
@@ -25,19 +27,23 @@ function initPortfolioFilters() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let transitionTimer = 0;
 
+  let activeFilter = 'all';
+
   const updateStatus = (filter, visibleCount) => {
     if (!statusEl) {
       return;
     }
-    const label = CATEGORY_LABELS[filter] || filter;
-    const noun = visibleCount === 1 ? 'demostración' : 'demostraciones';
-    statusEl.textContent =
-      filter === 'all'
-        ? `Mostrando ${visibleCount} ${noun} en ${label}.`
-        : `Mostrando ${visibleCount} ${noun} en ${label}.`;
+    const label = t(CATEGORY_LABELS[filter] || filter);
+    const noun = visibleCount === 1 ? t('demostración') : t('demostraciones');
+    statusEl.textContent = t('Mostrando {count} {noun} en {category}.', {
+      count: visibleCount,
+      noun,
+      category: label
+    });
   };
 
-  const applyFilter = (filter) => {
+  const applyFilter = (filter, animate = true) => {
+    activeFilter = filter;
     window.clearTimeout(transitionTimer);
 
     buttons.forEach((button) => {
@@ -62,7 +68,7 @@ function initPortfolioFilters() {
       }
     });
 
-    if (!reducedMotion) {
+    if (!reducedMotion && animate) {
       toShow.forEach((card, index) => {
         card.style.setProperty('--filter-delay', `${index * 45}ms`);
         card.classList.remove('is-filter-enter');
@@ -85,6 +91,11 @@ function initPortfolioFilters() {
   });
 
   updateStatus('all', cards.length);
+
+  window.addEventListener('ontek:localechange', () => {
+    const visibleCount = cards.filter((card) => !card.hidden).length;
+    updateStatus(activeFilter, visibleCount);
+  });
 }
 
 function initCardDepth() {
@@ -149,6 +160,35 @@ function initProjectModal() {
   const closeButtons = modal.querySelectorAll('[data-modal-close]');
 
   let lastTrigger = null;
+  let currentProjectId = null;
+
+  const renderProject = (project, trigger, refreshPreview = true) => {
+    titleEl.textContent = t(project.title);
+    badgeEl.textContent = t(project.classification);
+    catEl.textContent = t(project.categoryLabel);
+    summaryEl.textContent = t(project.summary);
+    approachEl.textContent = t(project.approach);
+    serviceLinkEl.href = project.serviceHref;
+    serviceLinkEl.textContent = t(project.serviceLabel);
+
+    listEl.replaceChildren(
+      ...project.deliverables.map((item) => {
+        const li = document.createElement('li');
+        li.textContent = t(item);
+        return li;
+      })
+    );
+
+    if (previewEl && refreshPreview) {
+      const cardMedia = trigger?.closest('[data-project-card]')?.querySelector('.project-art');
+      if (cardMedia) {
+        const clonedSvg = cardMedia.cloneNode(true);
+        clonedSvg.removeAttribute('class');
+        clonedSvg.classList.add('modal-art');
+        previewEl.replaceChildren(clonedSvg);
+      }
+    }
+  };
 
   const openProject = (projectId, trigger) => {
     const project = PORTAFOLIO_PROJECTS[projectId];
@@ -157,30 +197,8 @@ function initProjectModal() {
     }
 
     lastTrigger = trigger || null;
-    titleEl.textContent = project.title;
-    badgeEl.textContent = project.classification;
-    catEl.textContent = project.categoryLabel;
-    summaryEl.textContent = project.summary;
-    approachEl.textContent = project.approach;
-    serviceLinkEl.href = project.serviceHref;
-    serviceLinkEl.textContent = project.serviceLabel;
-
-    listEl.replaceChildren(
-      ...project.deliverables.map((item) => {
-        const li = document.createElement('li');
-        li.textContent = item;
-        return li;
-      })
-    );
-
-    const cardMedia = trigger?.closest('[data-project-card]')?.querySelector('.project-art');
-    if (cardMedia && previewEl) {
-      const clonedSvg = cardMedia.cloneNode(true);
-      clonedSvg.removeAttribute('class');
-      clonedSvg.classList.add('modal-art');
-      previewEl.replaceChildren(clonedSvg);
-    }
-
+    currentProjectId = projectId;
+    renderProject(project, trigger);
     modal.showModal();
   };
 
@@ -201,11 +219,24 @@ function initProjectModal() {
   });
 
   modal.addEventListener('close', () => {
+    currentProjectId = null;
     lastTrigger?.focus();
+  });
+
+  window.addEventListener('ontek:localechange', () => {
+    if (!modal.open || !currentProjectId) {
+      return;
+    }
+    const project = PORTAFOLIO_PROJECTS[currentProjectId];
+    if (project) {
+      renderProject(project, lastTrigger, false);
+    }
   });
 }
 
 const init = () => {
+  initI18n();
+  initPageTransition();
   initHeader();
   initFooterYear();
   initMotion();

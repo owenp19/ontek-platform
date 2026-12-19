@@ -1,0 +1,41 @@
+/* CSS exclusivo de la demostración. En ONTEK se deben reutilizar tokens y componentes existentes. */
+:root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; color: #172334; background: #eef3f8; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+main { max-width: 1450px; margin: auto; padding: 24px; }
+.page-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
+h1 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin: 0 0 8px; }
+h2 { margin: 0; font-size: 1.1rem; }
+p { margin: 0; line-height: 1.5; }
+.workspace { display: grid; grid-template-columns: minmax(340px, 1fr) minmax(360px, 1.1fr); gap: 20px; align-items: start; }
+form, .preview { background: white; border: 1px solid #cbd6e3; border-radius: 12px; padding: 18px; min-width: 0; }
+fieldset { margin: 0 0 18px; padding: 14px; border: 1px solid #cbd6e3; border-radius: 8px; min-width: 0; }
+legend { font-weight: bold; padding: 0 6px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.wide { grid-column: 1 / -1; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: .9rem; font-weight: bold; min-width: 0; }
+input, textarea, select, button { font: inherit; }
+input:not([type=checkbox]), textarea, select { min-width: 0; width: 100%; border: 1px solid #8292a9; border-radius: 6px; padding: 9px; background: #fff; color: #172334; font-weight: normal; }
+input[type=file] { font-size: .85rem; padding: 8px; }
+textarea { resize: vertical; }
+.checkbox { flex-direction: row; align-items: center; }
+button, a[href] { cursor: pointer; }
+button { border: 1px solid #0a419e; border-radius: 7px; padding: 10px 14px; color: white; background: #0a419e; font-weight: bold; }
+button.secondary { color: #0a419e; background: white; }
+button.remove { color: #852a20; background: white; border-color: #c5adb0; font-size: .85rem; align-self: start; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+:focus-visible { outline: 3px solid #007e90; outline-offset: 3px; }
+.line-item { display: grid; gap: 10px; border-bottom: 1px solid #cbd6e3; padding: 0 0 12px; margin: 0 0 12px; }
+.line-values { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+#status { font-size: .9rem; color: #384b65; }
+#total { display: block; margin-top: 12px; font-weight: bold; }
+.preview { position: sticky; top: 12px; }
+.preview-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+#open-pdf:not([href]) { display: none; }
+#pdf-preview { width: 100%; height: min(78vh, 980px); border: 1px solid #bdc9d9; background: #f1f4f8; }
+#preview-empty { padding: 42px 16px; border: 1px dashed #96a7bd; color: #40546b; }
+.hint { color: #40546b; font-size: .85rem; margin-top: 12px; }
+@media(max-width: 850px) { .workspace { grid-template-columns: minmax(0,1fr); } .preview { position: static; } #pdf-preview { height: 65vh; } }
+@media(max-width: 440px) { main { padding: 12px; } fieldset, form, .preview { padding: 12px; } .page-header { align-items: start; flex-direction: column; } .grid, .line-values { grid-template-columns: minmax(0,1fr); } }

@@ -1,3 +1,3 @@
 ﻿# SESSION_HANDOFF.md (Apuntador)
 Handoff canónico: ver `../../docs/SESSION_HANDOFF.md`.
-Última sesión: 2026-12-05, FASE 3.2 (hero 3D e ilustraciones de servicios). Pendiente autorización para la siguiente fase.
+2026-12-18: transición global entre páginas implementada en `src/scripts/core/page-transition.js` y `src/styles/components/page-transition.css`, integrada en las cinco páginas, con textos `en`/`icr` y decisiones D-029. `pnpm run lint` OK, `pnpm run build` OK y `tests/e2e/page-transition.spec.cjs` 5/5 OK. Suite completa E2E en ejecución; si pasa, backup y despliegue SSH autorizado por el propietario (`pnpm run deploy:hostinger`), verificar HTTPS en las cinco páginas y actualizar evidencia. Si falla, detener despliegue y corregir solo fallos reales. No tocar DNS ni otros sitios.

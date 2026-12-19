@@ -1,5 +1,10 @@
 const { test, expect } = require('@playwright/test');
+const { useSpanishLocale } = require('./locale-fixture.cjs');
 const { AxeBuilder } = require('@axe-core/playwright');
+
+test.beforeEach(async ({ page }) => {
+    await useSpanishLocale(page);
+});
 
 test.describe('ONTEK - página nosotros', () => {
   test.describe.configure({ timeout: 60000 });

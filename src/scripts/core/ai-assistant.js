@@ -1,3 +1,5 @@
+import { getLocale, t } from '../../i18n/index.js';
+
 const ENDPOINT = '/api/ai/chat.php';
 const MAX_MESSAGE = 600;
 const MAX_HISTORY = 12;
@@ -38,6 +40,17 @@ const PAGES = {
       '¿Cómo solicito una cotización?'
     ]
   },
+  herramientas: {
+    label: 'Herramientas',
+    welcome:
+      'Estás en Herramientas ONTEK. Aquí reunimos las futuras utilidades digitales gratuitas del estudio, comenzando por ONTEK Facturador. ¿Qué herramienta o solución necesitas?',
+    suggestions: [
+      '¿Qué es ONTEK Facturador?',
+      '¿Las herramientas serán gratuitas?',
+      '¿Cuándo estarán disponibles?',
+      'Quiero una solución a medida'
+    ]
+  },
   nosotros: {
     label: 'Nosotros',
     welcome:
@@ -61,6 +74,29 @@ const PAGES = {
     ]
   }
 };
+
+const COPY = {
+  desc: 'Asistente virtual de ONTEK basado en inteligencia artificial.',
+  eyebrow: 'Asistente virtual · IA',
+  newLabel: 'Nueva conversación',
+  contact: 'Contacto',
+  suggestions: 'Sugerencias para empezar',
+  inputLabel: 'Escribe tu mensaje',
+  placeholder: 'Escribe tu mensaje…',
+  send: 'Enviar mensaje',
+  footLead: 'Asistente de IA. Puede cometer errores.',
+  talk: 'Habla con ONTEK',
+  privacySummary: 'Privacidad y datos',
+  privacyLead:
+    'Estás conversando con un asistente de inteligencia artificial. Tus mensajes se envían a un proveedor externo para generar la respuesta y no se guardan en esta web. No compartas datos sensibles. Para consultas sobre tratamiento de datos, visita'
+};
+
+const HINT_SOURCE =
+  'Máximo {max} caracteres. Pulsa Enter para enviar y Mayús+Enter para una nueva línea.';
+const PENDING_SOURCE =
+  'El asistente aún no está configurado en este entorno. Mientras tanto, puedes escribirnos desde Contacto y te orientamos sobre tu proyecto.';
+const PENDING_ANNOUNCE_SOURCE =
+  'El asistente no está configurado. Puedes escribir a ONTEK desde Contacto.';
 
 const ICONS = {
   close:
@@ -96,7 +132,7 @@ function resolvePageKey(pathname) {
 
 function buildMarkup() {
   return `
-    <button class="ai-launcher" type="button" data-ai-launcher aria-expanded="false" aria-controls="ai-panel" aria-label="Abrir ONTEK AI" title="ONTEK AI">
+    <button class="ai-launcher" type="button" data-ai-launcher aria-expanded="false" aria-controls="ai-panel" aria-label="${t('Abrir ONTEK AI')}" title="ONTEK AI">
       <span class="ai-launcher-core" aria-hidden="true">
         <svg viewBox="0 0 32 32" role="presentation" focusable="false">
           <ellipse cx="16" cy="29" rx="8" ry="1.5" fill="#07ccba" opacity="0.25"></ellipse>
@@ -115,7 +151,7 @@ function buildMarkup() {
       </span>
     </button>
     <section class="ai-panel" id="ai-panel" data-ai-panel role="dialog" aria-modal="false" aria-labelledby="ai-panel-title" aria-describedby="ai-panel-desc" hidden>
-      <p class="ai-sr-only" id="ai-panel-desc">Asistente virtual de ONTEK basado en inteligencia artificial.</p>
+      <p class="ai-sr-only" id="ai-panel-desc" data-ai-copy="desc">${t(COPY.desc)}</p>
       <header class="ai-panel-head">
         <span class="ai-core-stage" data-ai-core data-mode="css" data-state="idle" aria-hidden="true">
           <span class="ai-core-fallback">
@@ -157,39 +193,39 @@ function buildMarkup() {
           </span>
         </span>
         <div class="ai-identity">
-          <p class="ai-identity-eyebrow">Asistente virtual · IA</p>
+          <p class="ai-identity-eyebrow" data-ai-copy="eyebrow">${t(COPY.eyebrow)}</p>
           <h2 class="ai-identity-name" id="ai-panel-title">ONTEK AI</h2>
           <p class="ai-status" data-ai-status data-state="checking" aria-live="polite">
             <span class="ai-status-dot" aria-hidden="true"></span>
-            <span data-ai-status-text>Comprobando disponibilidad⬦</span>
+            <span data-ai-status-text>${t('Comprobando disponibilidad…')}</span>
           </p>
         </div>
-        <button class="ai-icon-btn" type="button" data-ai-close aria-label="Cerrar ONTEK AI">
+        <button class="ai-icon-btn" type="button" data-ai-close aria-label="${t('Cerrar ONTEK AI')}">
           ${ICONS.close}
         </button>
       </header>
       <div class="ai-toolbar">
         <button class="ai-new" type="button" data-ai-new>
           ${ICONS.restart}
-          <span>Nueva conversación</span>
+          <span data-ai-copy="newLabel">${t(COPY.newLabel)}</span>
         </button>
-        <a class="ai-privacy-link" href="/pages/contacto/">Contacto</a>
+        <a class="ai-privacy-link" href="/pages/contacto/" data-ai-copy="contact">${t(COPY.contact)}</a>
       </div>
       <div class="ai-log" data-ai-log role="log" aria-live="polite" aria-relevant="additions text"></div>
-      <div class="ai-suggestions" data-ai-suggestions role="group" aria-label="Sugerencias para empezar"></div>
+      <div class="ai-suggestions" data-ai-suggestions role="group" aria-label="${t(COPY.suggestions)}"></div>
       <form class="ai-form" data-ai-form>
-        <label class="ai-sr-only" for="ai-input">Escribe tu mensaje</label>
-        <textarea class="ai-input" id="ai-input" name="message" rows="1" maxlength="${MAX_MESSAGE}" placeholder="Escribe tu mensaje⬦" aria-describedby="ai-input-hint"></textarea>
-        <p class="ai-sr-only" id="ai-input-hint">Máximo ${MAX_MESSAGE} caracteres. Pulsa Enter para enviar y Mayús+Enter para una nueva línea.</p>
-        <button class="ai-send" type="submit" data-ai-send aria-label="Enviar mensaje" disabled>
+        <label class="ai-sr-only" for="ai-input" data-ai-copy="inputLabel">${t(COPY.inputLabel)}</label>
+        <textarea class="ai-input" id="ai-input" name="message" rows="1" maxlength="${MAX_MESSAGE}" placeholder="${t(COPY.placeholder)}" aria-describedby="ai-input-hint"></textarea>
+        <p class="ai-sr-only" id="ai-input-hint" data-ai-copy="hint">${t(HINT_SOURCE, { max: MAX_MESSAGE })}</p>
+        <button class="ai-send" type="submit" data-ai-send aria-label="${t(COPY.send)}" disabled>
           ${ICONS.send}
         </button>
       </form>
       <div class="ai-foot">
-        <p class="ai-foot-note">Asistente de IA. Puede cometer errores. <a href="/pages/contacto/">Habla con ONTEK</a></p>
+        <p class="ai-foot-note"><span data-ai-copy="footLead">${t(COPY.footLead)}</span> <a href="/pages/contacto/" data-ai-copy="talk">${t(COPY.talk)}</a></p>
         <details class="ai-privacy">
-          <summary>Privacidad y datos</summary>
-          <p>Estás conversando con un asistente de inteligencia artificial. Tus mensajes se envían a un proveedor externo para generar la respuesta y no se guardan en esta web. No compartas datos sensibles. Para consultas sobre tratamiento de datos, visita <a href="/pages/contacto/">Contacto</a>.</p>
+          <summary data-ai-copy="privacySummary">${t(COPY.privacySummary)}</summary>
+          <p><span data-ai-copy="privacyLead">${t(COPY.privacyLead)}</span> <a href="/pages/contacto/" data-ai-copy="contact">${t(COPY.contact)}</a>.</p>
         </details>
       </div>
       <span class="ai-sr-only" data-ai-live aria-live="polite"></span>
@@ -203,7 +239,10 @@ export function initAiAssistant() {
   const pageKey = resolvePageKey(window.location.pathname);
   const page = PAGES[pageKey];
 
-  document.body.insertAdjacentHTML('beforeend', `<div class="ai-assistant" data-ai-assistant>${buildMarkup()}</div>`);
+  document.body.insertAdjacentHTML(
+    'beforeend',
+    `<div class="ai-assistant" data-ai-assistant>${buildMarkup()}</div>`
+  );
 
   const root = document.querySelector('[data-ai-assistant]');
   const launcher = root.querySelector('[data-ai-launcher]');
@@ -231,12 +270,43 @@ export function initAiAssistant() {
     sceneToken: 0,
     responseSeq: 0,
     welcomeShown: false,
-    pendingShown: false
+    welcomeEl: null,
+    pendingShown: false,
+    statusMode: 'checking',
+    statusSource: 'Comprobando disponibilidad…',
+    statusVars: null
   };
 
-  const setStatus = (mode, text) => {
+  const setStatus = (mode, source, vars) => {
+    state.statusMode = mode;
+    state.statusSource = source;
+    state.statusVars = vars || null;
     status.dataset.state = mode;
-    statusText.textContent = text;
+    statusText.textContent = t(source, vars);
+  };
+
+  const syncStatus = () => {
+    status.dataset.state = state.statusMode;
+    statusText.textContent = t(state.statusSource, state.statusVars);
+  };
+
+  const syncStaticCopy = () => {
+    root.querySelectorAll('[data-ai-copy]').forEach((element) => {
+      const key = element.dataset.aiCopy;
+      if (key === 'hint') {
+        element.textContent = t(HINT_SOURCE, { max: MAX_MESSAGE });
+        return;
+      }
+      if (Object.prototype.hasOwnProperty.call(COPY, key)) {
+        element.textContent = t(COPY[key]);
+      }
+    });
+    input.placeholder = t(COPY.placeholder);
+    suggestions.setAttribute('aria-label', t(COPY.suggestions));
+    sendButton.setAttribute('aria-label', t(COPY.send));
+    closeButton.setAttribute('aria-label', t('Cerrar ONTEK AI'));
+    launcher.setAttribute('aria-label', state.open ? t('Cerrar ONTEK AI') : t('Abrir ONTEK AI'));
+    launcher.setAttribute('title', 'ONTEK AI');
   };
 
   const announce = (text) => {
@@ -269,8 +339,10 @@ export function initAiAssistant() {
     const element = document.createElement('div');
     element.className = 'ai-msg ai-msg-assistant ai-msg-thinking';
     element.dataset.aiThinking = '';
-    element.innerHTML =
-      '<span class="ai-sr-only">ONTEK AI está pensando⬦</span><span></span><span></span><span></span>';
+    const label = document.createElement('span');
+    label.className = 'ai-sr-only';
+    label.textContent = t('ONTEK AI está pensando…');
+    element.append(label, document.createElement('span'), document.createElement('span'), document.createElement('span'));
     log.append(element);
     log.setAttribute('aria-busy', 'true');
     scrollLog();
@@ -279,7 +351,14 @@ export function initAiAssistant() {
   const showWelcome = () => {
     if (state.welcomeShown) return;
     state.welcomeShown = true;
-    addMessage('assistant', page.welcome);
+    state.welcomeEl = addMessage('assistant', t(page.welcome));
+  };
+
+  const syncPending = () => {
+    const pending = root.querySelector('[data-ai-pending]');
+    if (!pending) return;
+    pending.querySelector('p').textContent = t(PENDING_SOURCE);
+    pending.querySelector('a').textContent = t('Ir a Contacto');
   };
 
   const clearPending = () => {
@@ -296,18 +375,17 @@ export function initAiAssistant() {
     element.dataset.aiPending = '';
 
     const text = document.createElement('p');
-    text.textContent =
-      'El asistente aún no está configurado en este entorno. Mientras tanto, puedes escribirnos desde Contacto y te orientamos sobre tu proyecto.';
+    text.textContent = t(PENDING_SOURCE);
 
     const link = document.createElement('a');
     link.className = 'ai-pending-link';
     link.href = '/pages/contacto/';
-    link.textContent = 'Ir a Contacto';
+    link.textContent = t('Ir a Contacto');
 
     element.append(text, link);
     log.append(element);
     scrollLog();
-    announce('El asistente no está configurado. Puedes escribir a ONTEK desde Contacto.');
+    announce(t(PENDING_ANNOUNCE_SOURCE));
   };
 
   const syncComposer = () => {
@@ -323,7 +401,8 @@ export function initAiAssistant() {
 
   const renderSuggestions = () => {
     suggestions.innerHTML = '';
-    page.suggestions.forEach((text) => {
+    page.suggestions.forEach((source) => {
+      const text = t(source);
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'ai-suggestion';
@@ -403,7 +482,7 @@ export function initAiAssistant() {
     }
     if (state.statusPromise) return state.statusPromise;
 
-    setStatus('checking', 'Comprobando disponibilidad⬦');
+    setStatus('checking', 'Comprobando disponibilidad…');
 
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 6000);
@@ -444,18 +523,28 @@ export function initAiAssistant() {
 
   const describeError = (error) => {
     if (error?.name === 'AbortError') {
-      return 'La respuesta está tardando más de lo esperado. Inténtalo de nuevo en un momento o escríbenos desde Contacto.';
+      return t(
+        'La respuesta está tardando más de lo esperado. Inténtalo de nuevo en un momento o escríbenos desde Contacto.'
+      );
     }
     if (error instanceof AiRequestError) {
       if (error.code === 'rate_limited' || error.status === 429) {
-        return 'He recibido varias solicitudes seguidas. Espera un momento y vuelve a intentarlo, o escríbenos desde Contacto.';
+        return t(
+          'He recibido varias solicitudes seguidas. Espera un momento y vuelve a intentarlo, o escríbenos desde Contacto.'
+        );
       }
       if (error.code === 'not_configured' || error.status === 503) {
-        return 'El asistente no está disponible en este momento. Puedes escribirnos desde Contacto y te orientamos.';
+        return t(
+          'El asistente no está disponible en este momento. Puedes escribirnos desde Contacto y te orientamos.'
+        );
       }
-      return 'No pude obtener una respuesta ahora mismo. Inténtalo de nuevo en un momento o escríbenos desde Contacto.';
+      return t(
+        'No pude obtener una respuesta ahora mismo. Inténtalo de nuevo en un momento o escríbenos desde Contacto.'
+      );
     }
-    return 'No pude conectar con el asistente. Revisa tu conexión e inténtalo de nuevo, o escríbenos desde Contacto.';
+    return t(
+      'No pude conectar con el asistente. Revisa tu conexión e inténtalo de nuevo, o escríbenos desde Contacto.'
+    );
   };
 
   const handleError = (error) => {
@@ -495,7 +584,7 @@ export function initAiAssistant() {
     state.responseSeq += 1;
     hideSuggestions();
     addMessage('user', message);
-    announce('Mensaje enviado. ONTEK AI está pensando.');
+    announce(t('Mensaje enviado. ONTEK AI está pensando.'));
 
     const history = state.history.slice(-MAX_HISTORY);
     state.history.push({ role: 'user', content: message });
@@ -517,7 +606,7 @@ export function initAiAssistant() {
           Accept: 'application/json',
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ message, history, context: pageKey }),
+        body: JSON.stringify({ message, history, context: pageKey, locale: getLocale() }),
         cache: 'no-store',
         credentials: 'same-origin',
         signal: controller.signal
@@ -536,7 +625,7 @@ export function initAiAssistant() {
       state.history.push({ role: 'assistant', content: reply });
       state.history = state.history.slice(-MAX_HISTORY);
       addMessage('assistant', reply);
-      announce('ONTEK AI ha respondido.');
+      announce(t('ONTEK AI ha respondido.'));
       finishResponse();
     } catch (error) {
       removeThinking();
@@ -554,7 +643,7 @@ export function initAiAssistant() {
     root.classList.add('is-open');
     panel.hidden = false;
     launcher.setAttribute('aria-expanded', 'true');
-    launcher.setAttribute('aria-label', 'Cerrar ONTEK AI');
+    launcher.setAttribute('aria-label', t('Cerrar ONTEK AI'));
     showWelcome();
     syncComposer();
 
@@ -579,7 +668,7 @@ export function initAiAssistant() {
     root.classList.remove('is-open');
     panel.hidden = true;
     launcher.setAttribute('aria-expanded', 'false');
-    launcher.setAttribute('aria-label', 'Abrir ONTEK AI');
+    launcher.setAttribute('aria-label', t('Abrir ONTEK AI'));
     window.clearTimeout(listenTimer);
     disposeScene();
     document.removeEventListener('keydown', onDocumentKeydown);
@@ -593,6 +682,7 @@ export function initAiAssistant() {
     state.history = [];
     state.sending = false;
     state.welcomeShown = false;
+    state.welcomeEl = null;
     state.pendingShown = false;
     log.innerHTML = '';
     removeThinking();
@@ -608,7 +698,7 @@ export function initAiAssistant() {
     setStatus(
       state.configured === null ? 'checking' : state.configured ? 'online' : 'offline',
       state.configured === null
-        ? 'Comprobando disponibilidad⬦'
+        ? 'Comprobando disponibilidad…'
         : state.configured
           ? 'Disponible · IA conectada'
           : 'Configuración pendiente'
@@ -676,6 +766,22 @@ export function initAiAssistant() {
   renderSuggestions();
   syncComposer();
 
+  window.addEventListener('ontek:localechange', () => {
+    syncStaticCopy();
+    syncStatus();
+    syncPending();
+    if (state.welcomeEl?.isConnected) {
+      state.welcomeEl.textContent = t(page.welcome);
+    }
+    const thinkingLabel = log.querySelector('[data-ai-thinking] .ai-sr-only');
+    if (thinkingLabel) {
+      thinkingLabel.textContent = t('ONTEK AI está pensando…');
+    }
+    if (!suggestions.hidden) {
+      renderSuggestions();
+    }
+  });
+
   document.addEventListener('visibilitychange', () => {
     if (!state.scene) return;
     if (document.hidden) {
@@ -707,6 +813,3 @@ export function initAiAssistant() {
 
   return instance;
 }
-
-
-

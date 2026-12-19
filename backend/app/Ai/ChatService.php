@@ -42,11 +42,12 @@ final class ChatService
         $message = Validator::message($payload['message'] ?? null);
         $history = Validator::history($payload['history'] ?? null);
         $context = Validator::context($payload['context'] ?? null);
+        $locale = Validator::locale($payload['locale'] ?? null);
 
         $this->limiter->consume($clientIp);
 
         $messages = [
-            ['role' => 'system', 'content' => $this->knowledge->prompt($context)],
+            ['role' => 'system', 'content' => $this->knowledge->prompt($context, $locale)],
         ];
 
         foreach ($history as $item) {

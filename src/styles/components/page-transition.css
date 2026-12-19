@@ -1,0 +1,129 @@
+﻿/* Transición global entre páginas (independiente del preloader 3D). */
+
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 50% 38%, var(--theme-accent-soft), transparent 42%),
+    var(--theme-dark-gradient, linear-gradient(135deg, #03153d 0%, #052a7f 100%));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 220ms ease,
+    visibility 0s linear 220ms;
+}
+
+.page-transition.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 220ms ease, visibility 0s linear 0s;
+}
+
+.page-transition-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  transform: translateY(6px) scale(0.985);
+  transition: transform 260ms ease;
+}
+
+.page-transition.is-visible .page-transition-inner {
+  transform: translateY(0) scale(1);
+}
+
+.page-transition-mark {
+  position: relative;
+  display: grid;
+  width: 6.25rem;
+  height: 6.25rem;
+  place-items: center;
+}
+
+.page-transition-glow {
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--theme-accent-soft), transparent 72%);
+  filter: blur(8px);
+}
+
+.page-transition-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgb(255 255 255 / 12%);
+  border-top-color: var(--theme-accent, #00afe1);
+  border-right-color: var(--theme-accent-strong, #07ccba);
+  border-radius: 50%;
+  box-shadow:
+    0 0 24px var(--theme-accent-soft),
+    inset 0 0 18px var(--theme-accent-soft);
+  animation: page-transition-spin 900ms linear infinite;
+}
+
+.page-transition-logo {
+  position: relative;
+  width: 3.1rem;
+  height: 3.1rem;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 24px var(--theme-accent-soft));
+  animation: page-transition-pulse 1.8s ease-in-out infinite;
+}
+
+.page-transition-text {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--theme-dark-text);
+}
+
+@keyframes page-transition-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes page-transition-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.82;
+    transform: scale(0.96);
+  }
+}
+
+@media (width <= 480px) {
+  .page-transition-mark {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+
+  .page-transition-logo {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition,
+  .page-transition-inner {
+    transition: none;
+  }
+
+  .page-transition-ring,
+  .page-transition-logo {
+    animation: none;
+  }
+}

@@ -1,5 +1,10 @@
 ﻿const { test, expect } = require('@playwright/test');
+const { useSpanishLocale } = require('./locale-fixture.cjs');
 const { AxeBuilder } = require('@axe-core/playwright');
+
+test.beforeEach(async ({ page }) => {
+    await useSpanishLocale(page);
+});
 
 test.describe('ONTEK - página de servicios', () => {
     test.describe.configure({ timeout: 60000 });
@@ -30,6 +35,9 @@ test.describe('ONTEK - página de servicios', () => {
         const schema = JSON.parse(schemaText);
         expect(schema['@type']).toBe('Service');
         expect(schema.provider.name).toBe('ONTEK');
+        const offers = schema.hasOfferCatalog.itemListElement.map((item) => item.itemOffered.name);
+        expect(offers).toContain('Diseño web informativo');
+        expect(offers).toContain('Desarrollo de software');
     });
 
     test('marca Servicios como activo en el header y permite navegar desde Inicio y volver', async ({
@@ -56,15 +64,22 @@ test.describe('ONTEK - página de servicios', () => {
         await expect(page).toHaveURL(/\/$/);
     });
 
-    test('muestra las cuatro ǭreas de servicio, beneficios, CTA final y footer', async ({
+    test('muestra catálogo, paquetes, comparación, condiciones, beneficios, CTA final y footer', async ({
         page
     }) => {
         await page.goto('/pages/servicios/');
 
-        await expect(page.locator('#desarrollo-software h2')).toBeVisible();
-        await expect(page.locator('#diseno-web h2')).toBeVisible();
-        await expect(page.locator('#diseno-grafico h2')).toBeVisible();
-        await expect(page.locator('#folletos-pdf h2')).toBeVisible();
+        await expect(page.locator('#servicios h2')).toBeVisible();
+        await expect(page.locator('#paquetes h2')).toHaveText(
+            'Soluciones completas para impulsar tu negocio'
+        );
+        await expect(page.locator('#comparacion h2')).toBeVisible();
+        await expect(page.locator('#condiciones h2')).toBeVisible();
+
+        await expect(page.locator('.catalog-card')).toHaveCount(22);
+        await expect(page.locator('.catalog-filter')).toHaveCount(5);
+        await expect(page.locator('.package-card')).toHaveCount(3);
+        await expect(page.locator('#conditions-list li')).toHaveCount(8);
 
         await expect(page.locator('.audience-card')).toHaveCount(3);
         await expect(page.locator('.benefit-card')).toHaveCount(6);
@@ -78,28 +93,101 @@ test.describe('ONTEK - página de servicios', () => {
 
         const footer = page.locator('footer.site-footer');
         await expect(footer).toContainText('San Andrés Islas, Colombia');
-        await expect(footer.getByRole('link', { name: 'Desarrollo de software' })).toBeVisible();
     });
 
-    test('las cuatro ilustraciones de servicios son SVG propios, diferenciados y con capas animadas', async ({
+    test('catálogo con precios, filtros por categoría, enlace a cotización y diálogo de detalles', async ({
         page
     }) => {
         await page.goto('/pages/servicios/');
 
-        const stages = page.locator('.service-feature-art');
-        await expect(stages).toHaveCount(4);
-
-        const svgs = page.locator('.service-feature-art > svg');
-        await expect(svgs).toHaveCount(4);
-
-        const markup = await svgs.evaluateAll((elements) =>
-            elements.map((element) => element.innerHTML)
+        const flyer = page.locator('[data-service-id="flyer"]');
+        await expect(flyer).toContainText('Flyer digital');
+        await expect(flyer).toContainText('90.000');
+        await expect(flyer.locator('a.btn-primary')).toHaveAttribute(
+            'href',
+            '/pages/contacto/?servicio=flyer#formulario-contacto'
         );
-        expect(new Set(markup).size).toBe(4);
 
-        await stages.first().scrollIntoViewIfNeeded();
-        await expect(stages.first()).toHaveClass(/is-in-view/, { timeout: 5000 });
-        expect(await stages.first().locator('[data-depth]').count()).toBeGreaterThan(2);
+        const sitio = page.locator('[data-service-id="sitio-basico"]');
+        await expect(sitio).toContainText('750.000');
+
+        await page.getByRole('button', { name: 'Diseño web', exact: true }).click();
+        await expect(page.locator('[data-service-card]:visible')).toHaveCount(5);
+        await expect(page.locator('[data-category="software"]')).toHaveCount(4);
+        await expect(page.locator('[data-category="software"]').first()).toBeHidden();
+        await expect(page.locator('#services-count')).toContainText('5 servicios');
+
+        await page.getByRole('button', { name: 'Todos', exact: true }).click();
+        await expect(page.locator('[data-service-card]:visible')).toHaveCount(22);
+
+        await sitio.getByRole('button', { name: 'Ver detalles' }).click();
+
+        const dialog = page.locator('#service-dialog');
+        await expect(dialog).toBeVisible();
+        await expect(dialog.locator('#service-dialog-title')).toHaveText(
+            'Sitio web básico informativo'
+        );
+        await expect(dialog.locator('#service-dialog-price')).toContainText('750.000');
+        await expect(dialog.locator('#service-dialog-scope li')).toHaveCount(5);
+        await expect(dialog.locator('#service-dialog-quote')).toHaveAttribute(
+            'href',
+            '/pages/contacto/?servicio=sitio-basico#formulario-contacto'
+        );
+
+        await dialog.getByRole('button', { name: 'Cerrar', exact: true }).click();
+        await expect(dialog).not.toBeVisible();
+    });
+
+    test('paquetes con ahorro y descuento calculados, personalización y servicios retirados fuera del catálogo', async ({
+        page
+    }) => {
+        await page.goto('/pages/servicios/');
+
+        const start = page.locator('[data-package-card="start"]');
+        await expect(start).toContainText('ONTEK START');
+        await expect(start).toContainText('590.000');
+        await expect(start).toContainText('519.000');
+        await expect(start).toContainText('71.000');
+        await expect(start).toContainText('(12%)');
+
+        const growth = page.locator('[data-package-card="growth"]');
+        await expect(growth).toContainText('ONTEK GROWTH');
+        await expect(growth).toContainText('Recomendado');
+        await expect(growth).toContainText('1.160.000');
+        await expect(growth).toContainText('990.000');
+        await expect(growth).toContainText('170.000');
+        await expect(growth).toContainText('(15%)');
+        await expect(growth.getByRole('link', { name: 'Elegir paquete' })).toHaveAttribute(
+            'href',
+            '/pages/contacto/?paquete=growth#formulario-contacto'
+        );
+        await expect(growth.getByRole('link', { name: 'Personalizar paquete' })).toHaveAttribute(
+            'href',
+            '/pages/contacto/?paquete=growth&personalizar=1#formulario-contacto'
+        );
+
+        const business = page.locator('[data-package-card="business"]');
+        await expect(business).toContainText('1.550.000');
+        await expect(business).toContainText('1.350.000');
+        await expect(business).toContainText('200.000');
+        await expect(business).toContainText('(13%)');
+        await expect(business).toContainText('Sitio web básico informativo');
+        await expect(business).toContainText('Flyer digital');
+        await expect(business).toContainText('×2');
+        await expect(page.locator('.compare-table')).toContainText('2 flyers');
+
+        const bodyText = (await page.locator('main').innerText()).toLowerCase();
+        for (const removed of [
+            'tienda virtual',
+            'tiendas virtuales',
+            'comercio electrónico',
+            'chatbot',
+            'catálogo web interactivo',
+            'plataformas web empresariales',
+            'paquetes de contenido para redes sociales'
+        ]) {
+            expect(bodyText).not.toContain(removed);
+        }
     });
 
     test('el hero 3D carga la escena de servicios (no isotipo) o usa fallback propio', async ({
@@ -129,7 +217,7 @@ test.describe('ONTEK - página de servicios', () => {
         await expect(page.locator('.page-hero-visual')).toHaveClass(/has-3d/);
     });
 
-    test('respeta prefers-reduced-motion en 3D, capas animadas y scroll reveal', async ({ page }) => {
+    test('respeta prefers-reduced-motion en 3D, animaciones y scroll reveal', async ({ page }) => {
         await page.emulateMedia({ reducedMotion: 'reduce' });
         await page.goto('/pages/servicios/');
 
@@ -145,10 +233,14 @@ test.describe('ONTEK - página de servicios', () => {
         }
 
         await expect(page.locator('.will-reveal')).toHaveCount(0);
-        await expect(page.locator('.service-feature-art.is-in-view')).toHaveCount(0);
+        const animationName = await page
+            .locator('.catalog-card')
+            .first()
+            .evaluate((element) => getComputedStyle(element).animationName);
+        expect(animationName).toBe('none');
     });
 
-    test('conserva el SVG tecnolígico si WebGL no estǭ disponible', async ({ page }) => {
+    test('conserva el SVG tecnológico si WebGL no está disponible', async ({ page }) => {
         await page.addInitScript(() => {
             const originalGetContext = HTMLCanvasElement.prototype.getContext;
             HTMLCanvasElement.prototype.getContext = function getContext(type, ...args) {
@@ -193,7 +285,9 @@ test.describe('ONTEK - página de servicios', () => {
                 const mobileColumns = await page.evaluate(() => {
                     const selectors = [
                         '.page-hero-inner',
-                        '.service-feature-grid',
+                        '.catalog-grid',
+                        '.packages-grid',
+                        '.conditions-grid',
                         '.audience-grid',
                         '.benefits-grid'
                     ];
@@ -204,17 +298,19 @@ test.describe('ONTEK - página de servicios', () => {
                                 .filter(Boolean).length
                     );
                 });
-                expect(mobileColumns).toEqual([1, 1, 1, 1]);
+                expect(mobileColumns).toEqual([1, 1, 1, 1, 1, 1]);
             }
         }
 
         await page.setViewportSize({ width: 375, height: 812 });
-        const toggle = page.getByRole('button', { name: /menú/i });
-        await expect(toggle).toBeVisible();
-        await toggle.click();
-        await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-        await page.keyboard.press('Escape');
-        await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+        const tabbar = page.locator('[data-mobile-tabbar]');
+        await expect(tabbar).toBeVisible();
+        await expect(page.locator('[data-nav-toggle]')).toBeHidden();
+        await expect(tabbar.getByRole('link', { name: 'Servicios' })).toHaveAttribute(
+            'aria-current',
+            'page'
+        );
+        await expect(page.locator('[data-header] [data-mobile-section]')).toHaveText('Servicios');
     });
 
     test('no hay errores de consola y pasa accesibilidad axe sin violaciones', async ({ page }) => {
@@ -230,10 +326,10 @@ test.describe('ONTEK - página de servicios', () => {
         await page.evaluate(() => document.fonts.ready);
 
         for (const id of [
-            '#desarrollo-software',
-            '#diseno-web',
-            '#diseno-grafico',
-            '#folletos-pdf',
+            '#servicios',
+            '#paquetes',
+            '#comparacion',
+            '#condiciones',
             '#beneficios',
             '#empezar'
         ]) {
@@ -254,4 +350,3 @@ test.describe('ONTEK - página de servicios', () => {
         expect(errors).toEqual([]);
     });
 });
-

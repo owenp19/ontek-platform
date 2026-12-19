@@ -42,6 +42,8 @@ Generados por redimensionado proporcional y composición sobre fondo de marca. N
 
 Iconos usados: `code-s-slash-line`, `window-line`, `file-pdf-2-line`, `palette-line`, `global-line`, `arrow-right-line`, `layout-4-line`, `terminal-box-line`, `sparkling-2-line`, `user-heart-line`, `magic-line`, `route-line`.
 
+- Navegación inferior móvil (`src/scripts/core/header.js`, trazos SVG inline): `service-bell-line` (Servicios), `gallery-line` (Portafolio), `team-line` (Nosotros), `contacts-line` (Contacto) y `dashboard-line` (Inicio; el paquete instalado no incluye la categoría de iconos de vivienda/hogar).
+
 - Los trazos SVG provienen del paquete oficial `remixicon@4.9.1` (`node_modules/remixicon/icons/`).
 - Se incorporan como símbolos SVG inline para evitar cargar la fuente de iconos completa (CSS de ~150 kB y fuentes de hasta ~3 MB).
 - No se usa ninguna otra librería de iconos ni emojis como iconos.

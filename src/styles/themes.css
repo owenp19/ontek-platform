@@ -1,0 +1,637 @@
+/* ONTEK temas globales: tokens semánticos y adaptación de superficies. */
+
+:root,
+[data-theme="original"] {
+  color-scheme: light;
+
+  /* Fondos y superficies */
+  --theme-page-bg: var(--color-white);
+  --theme-surface: var(--color-white);
+  --theme-surface-alt: var(--color-snow);
+  --theme-card-bg: var(--color-white);
+  --theme-card-border: var(--color-light-gray);
+
+  /* Texto */
+  --theme-page-text: var(--color-charcoal);
+  --theme-heading: var(--color-midnight-navy);
+  --theme-muted: var(--color-text-muted);
+
+  /* Bordes y cristal */
+  --theme-border: var(--color-border);
+  --theme-glass-bg: rgb(255 255 255 / 4%);
+  --theme-glass-border: rgb(255 255 255 / 10%);
+
+  /* Marca, enlaces, iconos y estados interactivos */
+  --theme-primary: var(--color-royal-blue);
+  --theme-primary-hover: #0a45c4;
+  --theme-primary-text: var(--color-white);
+  --theme-primary-soft: rgb(13 82 226 / 14%);
+  --theme-accent: var(--color-cyan);
+  --theme-accent-strong: var(--color-turquoise);
+  --theme-accent-soft: rgb(0 175 225 / 16%);
+  --theme-focus: var(--color-royal-blue);
+  --theme-link: var(--color-royal-blue);
+  --theme-icon: var(--color-royal-blue);
+  --theme-icon-dark: var(--color-cyan);
+
+  /* Formularios y validación */
+  --theme-input-bg: var(--color-white);
+  --theme-input-text: var(--color-midnight-navy);
+  --theme-input-border: var(--color-border);
+  --theme-input-placeholder: var(--color-text-muted);
+  --theme-error: #a61f33;
+  --theme-error-bg: #fffafa;
+  --theme-error-border: #c6283d;
+  --theme-success: var(--color-success);
+
+  /* Secciones oscuras */
+  --theme-dark-gradient: var(--gradient-dark);
+  --theme-dark-text: var(--color-white);
+  --theme-dark-muted: rgb(255 255 255 / 78%);
+
+  /* Contadores */
+  --theme-counter-bg: var(--color-snow);
+  --theme-counter-text: var(--color-midnight-navy);
+
+  /* Cabecera, pie y navegación */
+  --theme-header-bg: rgb(3 21 61 / 92%);
+  --theme-footer-bg: #020e28;
+  --theme-tabbar-bg: #020e28;
+  --theme-tabbar-text: rgb(255 255 255 / 78%);
+  --theme-overlay: rgb(3 21 61 / 72%);
+
+  /* Chatbot */
+  --theme-chat-bg: linear-gradient(158deg, #071d4a 0%, #03153d 55%, #020d26 100%);
+  --theme-chat-text: #eaf3ff;
+  --theme-chat-muted: #b9d4f5;
+  --theme-chat-border: rgb(255 255 255 / 10%);
+  --theme-chat-surface: rgb(255 255 255 / 7%);
+  --theme-chat-input-bg: rgb(255 255 255 / 6%);
+}
+
+[data-theme="emerald"] {
+  color-scheme: light;
+
+  /* Fondos y superficies */
+  --theme-page-bg: #f3faf7;
+  --theme-surface: #fff;
+  --theme-surface-alt: #e8f5ef;
+  --theme-card-bg: #fff;
+  --theme-card-border: #b7d6c8;
+
+  /* Texto */
+  --theme-page-text: #14372c;
+  --theme-heading: #062f24;
+  --theme-muted: #3c5d51;
+
+  /* Bordes y cristal */
+  --theme-border: #b7d6c8;
+  --theme-glass-bg: rgb(255 255 255 / 8%);
+  --theme-glass-border: rgb(255 255 255 / 18%);
+
+  /* Marca, enlaces, iconos y estados interactivos */
+  --theme-primary: #047857;
+  --theme-primary-hover: #065f46;
+  --theme-primary-text: #fff;
+  --theme-primary-soft: rgb(4 120 87 / 14%);
+  --theme-accent: #6ee7b7;
+  --theme-accent-strong: #34d399;
+  --theme-accent-soft: rgb(52 211 153 / 20%);
+  --theme-focus: #047857;
+  --theme-link: #047857;
+  --theme-icon: #047857;
+  --theme-icon-dark: #6ee7b7;
+
+  /* Formularios y validación */
+  --theme-input-bg: #fff;
+  --theme-input-text: #062f24;
+  --theme-input-border: #b7d6c8;
+  --theme-input-placeholder: #3c5d51;
+  --theme-error: #9f1239;
+  --theme-error-bg: #fff1f4;
+  --theme-error-border: #e687a0;
+  --theme-success: #047857;
+
+  /* Secciones oscuras */
+  --theme-dark-gradient: linear-gradient(135deg, #022c22 0%, #065f46 100%);
+  --theme-dark-text: #fff;
+  --theme-dark-muted: rgb(236 253 245 / 82%);
+
+  /* Contadores */
+  --theme-counter-bg: #e8f5ef;
+  --theme-counter-text: #062f24;
+
+  /* Cabecera, pie y navegación */
+  --theme-header-bg: rgb(2 44 34 / 94%);
+  --theme-footer-bg: #022c22;
+  --theme-tabbar-bg: #022c22;
+  --theme-tabbar-text: rgb(236 253 245 / 82%);
+  --theme-overlay: rgb(2 44 34 / 74%);
+
+  /* Chatbot */
+  --theme-chat-bg: linear-gradient(158deg, #064e3b 0%, #022c22 55%, #011f17 100%);
+  --theme-chat-text: #ecfdf5;
+  --theme-chat-muted: #a7f3d0;
+  --theme-chat-border: rgb(110 231 183 / 22%);
+  --theme-chat-surface: rgb(255 255 255 / 8%);
+  --theme-chat-input-bg: rgb(255 255 255 / 6%);
+}
+
+[data-theme="black"] {
+  color-scheme: dark;
+
+  /* Fondos y superficies */
+  --theme-page-bg: #080b12;
+  --theme-surface: #0e1420;
+  --theme-surface-alt: #141d2c;
+  --theme-card-bg: #0e1420;
+  --theme-card-border: #2a3a52;
+
+  /* Texto */
+  --theme-page-text: #e4ecf7;
+  --theme-heading: #fff;
+  --theme-muted: #aab8cf;
+
+  /* Bordes y cristal */
+  --theme-border: #2a3a52;
+  --theme-glass-bg: rgb(255 255 255 / 5%);
+  --theme-glass-border: rgb(103 232 249 / 20%);
+
+  /* Marca, enlaces, iconos y estados interactivos */
+  --theme-primary: #22d3ee;
+  --theme-primary-hover: #67e8f9;
+  --theme-primary-text: #04121c;
+  --theme-primary-soft: rgb(34 211 238 / 16%);
+  --theme-accent: #5eead4;
+  --theme-accent-strong: #67e8f9;
+  --theme-accent-soft: rgb(94 234 212 / 18%);
+  --theme-focus: #22d3ee;
+  --theme-link: #67e8f9;
+  --theme-icon: #67e8f9;
+  --theme-icon-dark: #5eead4;
+
+  /* Formularios y validación */
+  --theme-input-bg: #101826;
+  --theme-input-text: #e4ecf7;
+  --theme-input-border: #2a3a52;
+  --theme-input-placeholder: #aab8cf;
+  --theme-error: #fda4af;
+  --theme-error-bg: #2a1119;
+  --theme-error-border: #7f1d2e;
+  --theme-success: #6ee7b7;
+
+  /* Secciones oscuras */
+  --theme-dark-gradient: linear-gradient(135deg, #050a14 0%, #10283a 100%);
+  --theme-dark-text: #f5f9ff;
+  --theme-dark-muted: rgb(213 226 245 / 82%);
+
+  /* Contadores */
+  --theme-counter-bg: #141d2c;
+  --theme-counter-text: #fff;
+
+  /* Cabecera, pie y navegación */
+  --theme-header-bg: rgb(8 11 18 / 94%);
+  --theme-footer-bg: #05080e;
+  --theme-tabbar-bg: #05080e;
+  --theme-tabbar-text: #aab8cf;
+  --theme-overlay: rgb(3 6 12 / 78%);
+
+  /* Chatbot */
+  --theme-chat-bg: linear-gradient(158deg, #0b1420 0%, #05080e 100%);
+  --theme-chat-text: #e4ecf7;
+  --theme-chat-muted: #aab8cf;
+  --theme-chat-border: rgb(103 232 249 / 18%);
+  --theme-chat-surface: rgb(255 255 255 / 5%);
+  --theme-chat-input-bg: rgb(255 255 255 / 4%);
+}
+
+html[data-theme] body {
+  background: var(--theme-page-bg);
+  color: var(--theme-page-text);
+}
+
+[data-theme] .section-light,
+[data-theme] .section-benefits,
+[data-theme] .section-compare,
+[data-theme] .service-catalog,
+[data-theme] .conditions-section,
+[data-theme] .section-trust,
+[data-theme] .section-stats,
+[data-theme] .contact-form-panel,
+[data-theme] .compare-scroll,
+[data-theme] .service-dialog,
+[data-theme] .settings-card {
+  border-color: var(--theme-border);
+  background: var(--theme-surface);
+  color: var(--theme-page-text);
+}
+
+[data-theme] h1,
+[data-theme] h2,
+[data-theme] h3,
+[data-theme] h4,
+[data-theme] .section-title,
+[data-theme] .service-title,
+[data-theme] .benefit-title,
+[data-theme] .trust-title,
+[data-theme] .project-title,
+[data-theme] .contact-info-title,
+[data-theme] .stat-label,
+[data-theme] .field label,
+[data-theme] .field-legend,
+[data-theme] .settings-label,
+[data-theme] .settings-title,
+[data-theme] .service-dialog-title {
+  color: var(--theme-heading);
+}
+
+[data-theme] .hero,
+[data-theme] .page-hero,
+[data-theme] .section-dark,
+[data-theme] .section-cta,
+[data-theme] .audience-card,
+[data-theme] .process-card {
+  background: var(--theme-dark-gradient);
+  color: var(--theme-dark-text);
+}
+
+[data-theme] .hero-title,
+[data-theme] .page-hero-title,
+[data-theme] .cta-title,
+[data-theme] .process-title,
+[data-theme] .audience-title,
+[data-theme] .section-title-light,
+[data-theme] .section-dark h1,
+[data-theme] .section-dark h2,
+[data-theme] .section-dark h3,
+[data-theme] .section-cta h1,
+[data-theme] .section-cta h2,
+[data-theme] .section-cta h3 {
+  color: var(--theme-dark-text);
+}
+
+[data-theme] .section-lead:not(.section-lead-light),
+[data-theme] .service-text,
+[data-theme] .benefit-text,
+[data-theme] .trust-text,
+[data-theme] .project-desc,
+[data-theme] .contact-info-text,
+[data-theme] .contact-response-note,
+[data-theme] .stat-note,
+[data-theme] .field-hint,
+[data-theme] .settings-desc,
+[data-theme] .service-dialog-desc {
+  color: var(--theme-muted);
+}
+
+[data-theme] .hero-lead,
+[data-theme] .page-hero-lead,
+[data-theme] .section-lead-light,
+[data-theme] .cta-lead,
+[data-theme] .cta-note,
+[data-theme] .audience-text,
+[data-theme] .process-text {
+  color: var(--theme-dark-muted);
+}
+
+[data-theme] .service-card {
+  border-color: var(--theme-glass-border);
+  background: var(--theme-glass-bg);
+  color: var(--theme-dark-text);
+}
+
+[data-theme] .benefit-card,
+[data-theme] .trust-card,
+[data-theme] .project-card,
+[data-theme] .contact-info-card,
+[data-theme] .service-dialog-body {
+  border-color: var(--theme-card-border);
+  background: var(--theme-card-bg);
+  color: var(--theme-page-text);
+}
+
+[data-theme] .compare-table th,
+[data-theme] .compare-table td {
+  border-color: var(--theme-border);
+  color: var(--theme-page-text);
+}
+
+[data-theme] .compare-table thead th {
+  background: var(--theme-surface-alt);
+  color: var(--theme-heading);
+}
+
+[data-theme] .compare-table tbody th {
+  color: var(--theme-heading);
+}
+
+[data-theme] .compare-table tbody td {
+  color: var(--theme-muted);
+}
+
+[data-theme] .btn-primary {
+  background: var(--theme-primary);
+  color: var(--theme-primary-text);
+}
+
+[data-theme] .btn-primary:hover {
+  background: var(--theme-primary-hover);
+}
+
+[data-theme] .btn-ghost {
+  border-color: var(--theme-glass-border);
+  background: var(--theme-glass-bg);
+  color: var(--theme-dark-text);
+}
+
+[data-theme] .eyebrow:not(.eyebrow-dark),
+[data-theme] .service-jump-link:hover {
+  color: var(--theme-accent);
+}
+
+[data-theme] .service-link,
+[data-theme] .service-dialog-price {
+  color: var(--theme-link);
+}
+
+[data-theme] .eyebrow-dark {
+  color: var(--theme-primary);
+}
+
+[data-theme] .value-icon,
+[data-theme] .trust-icon,
+[data-theme] .benefit-icon,
+[data-theme] .catalog-card-icon,
+[data-theme] .mv-icon,
+[data-theme] .difference-icon,
+[data-theme] .contact-info-icon,
+[data-theme] .pillar .icon,
+[data-theme] .conditions-list .icon,
+[data-theme] .feature-list .icon,
+[data-theme] .catalog-card-benefits .icon,
+[data-theme] .service-dialog-list .icon,
+[data-theme] .text-link .icon {
+  color: var(--theme-icon);
+}
+
+[data-theme] .service-icon,
+[data-theme] .service-link .icon,
+[data-theme] .floating-card .icon,
+[data-theme] .process-icon,
+[data-theme] .package-icon,
+[data-theme] .story-fact-icon,
+[data-theme] .essence-icon,
+[data-theme] .work-icon {
+  color: var(--theme-icon-dark);
+}
+
+[data-theme] .stat-number {
+  color: var(--theme-counter-text);
+}
+
+[data-theme] .stat {
+  border-color: var(--theme-border);
+  background: var(--theme-counter-bg);
+}
+
+/* Superficies claras y sus textos, enlaces y estados interactivos. */
+[data-theme] .settings-dialog,
+[data-theme] .contact-form-panel,
+[data-theme] .portfolio-intro-note,
+[data-theme] .filter-btn,
+[data-theme] .project-modal,
+[data-theme] .project-modal-list,
+[data-theme] .feature-list li,
+[data-theme] .catalog-card-benefits li,
+[data-theme] .service-dialog,
+[data-theme] .service-dialog-list li,
+[data-theme] .conditions-list li,
+[data-theme] .field.field-check label {
+  color: var(--theme-page-text);
+}
+
+[data-theme] .eyebrow-dark,
+[data-theme] .settings-head .eyebrow,
+[data-theme] .section-benefits .eyebrow,
+[data-theme] .field:focus-within > label,
+[data-theme] .field-required,
+[data-theme] .text-link,
+[data-theme] .filter-btn:hover,
+[data-theme] .project-badge-demo,
+[data-theme] .project-action,
+[data-theme] .project-service-link:hover,
+[data-theme] .service-feature-note a:any-link,
+[data-theme] .benefit-icon,
+[data-theme] .catalog-card-icon,
+[data-theme] .service-dialog-category,
+[data-theme] .trust-icon,
+[data-theme] .mv-icon,
+[data-theme] .mv-badge,
+[data-theme] .difference-icon,
+[data-theme] .contact-selection-kicker {
+  color: var(--theme-primary);
+}
+
+[data-theme] .catalog-filter.is-active,
+[data-theme] .filter-btn.is-active,
+[data-theme] .filter-btn[aria-pressed="true"],
+[data-theme] .project-action:hover {
+  color: var(--theme-primary-text);
+}
+
+[data-theme] .mv-note,
+[data-theme] .value-index,
+[data-theme] .compare-no {
+  color: var(--theme-muted);
+}
+
+[data-theme] .feature-list .icon,
+[data-theme] .catalog-card-benefits .icon,
+[data-theme] .service-dialog-list .icon,
+[data-theme] .compare-yes,
+[data-theme] .conditions-list .icon {
+  color: var(--theme-icon);
+}
+
+html[data-theme] .site-header.is-scrolled,
+html[data-theme] .site-header {
+  background-color: var(--theme-header-bg);
+}
+
+[data-theme] .nav-link {
+  color: var(--theme-dark-muted);
+}
+
+[data-theme] .nav-link:hover,
+[data-theme] .nav-link.is-active {
+  color: var(--theme-accent);
+}
+
+[data-theme] .site-footer {
+  background: var(--theme-footer-bg);
+  color: var(--theme-tabbar-text);
+}
+
+[data-theme] .footer-title,
+[data-theme] .footer-link,
+[data-theme] .footer-copy {
+  color: var(--theme-tabbar-text);
+}
+
+[data-theme] .footer-link:hover,
+[data-theme] .footer-link:focus-visible {
+  color: var(--theme-accent);
+}
+
+[data-theme] .field input,
+[data-theme] .field select,
+[data-theme] .field textarea {
+  border-color: var(--theme-input-border);
+  background: var(--theme-input-bg);
+  color: var(--theme-input-text);
+}
+
+[data-theme] .field input::placeholder,
+[data-theme] .field textarea::placeholder {
+  color: var(--theme-input-placeholder);
+}
+
+[data-theme] .field input:focus-visible,
+[data-theme] .field select:focus-visible,
+[data-theme] .field textarea:focus-visible,
+[data-theme] .field-check:focus-within {
+  border-color: var(--theme-focus);
+  outline-color: var(--theme-focus);
+}
+
+[data-theme] .field.has-error input,
+[data-theme] .field.has-error select,
+[data-theme] .field.has-error textarea {
+  border-color: var(--theme-error-border);
+  background: var(--theme-error-bg);
+}
+
+[data-theme] .field-error {
+  color: var(--theme-error);
+}
+
+html[data-theme] .mobile-tabbar {
+  border-color: var(--theme-glass-border);
+  background: var(--theme-tabbar-bg);
+  color: var(--theme-tabbar-text);
+}
+
+html[data-theme] .mobile-tab.is-active {
+  color: var(--theme-dark-text);
+}
+
+html[data-theme] .mobile-tab.is-active .mobile-tab-icon {
+  color: var(--theme-accent);
+}
+
+[data-theme] .settings-dialog,
+[data-theme] .service-dialog {
+  color: var(--theme-page-text);
+}
+
+[data-theme] .settings-dialog::backdrop,
+[data-theme] .service-dialog::backdrop {
+  background: var(--theme-overlay);
+}
+
+[data-theme] .settings-card {
+  background:
+    radial-gradient(circle at 100% 0%, var(--theme-primary-soft), transparent 42%),
+    var(--theme-surface);
+}
+
+[data-theme] .settings-close,
+[data-theme] .settings-select {
+  border-color: var(--theme-border);
+  background: var(--theme-input-bg);
+  color: var(--theme-input-text);
+}
+
+[data-theme] .settings-review {
+  border-color: var(--theme-accent);
+  color: var(--theme-page-text);
+}
+
+[data-theme] .service-dialog-backdrop,
+[data-theme] .service-dialog-close,
+[data-theme] .service-dialog-list li {
+  border-color: var(--theme-border);
+  color: var(--theme-page-text);
+}
+
+[data-theme] .ai-launcher {
+  border-color: var(--theme-glass-border);
+  background: var(--theme-dark-gradient);
+}
+
+[data-theme] .ai-panel {
+  border-color: var(--theme-chat-border);
+  background: var(--theme-chat-bg);
+  color: var(--theme-chat-text);
+}
+
+[data-theme] .ai-panel-head,
+[data-theme] .ai-toolbar,
+[data-theme] .ai-form,
+[data-theme] .ai-foot {
+  border-color: var(--theme-chat-border);
+}
+
+[data-theme] .ai-toolbar,
+[data-theme] .ai-form,
+[data-theme] .ai-foot {
+  background: var(--theme-chat-surface);
+}
+
+[data-theme] .ai-identity-eyebrow,
+[data-theme] .ai-status,
+[data-theme] .ai-new,
+[data-theme] .ai-privacy-link,
+[data-theme] .ai-foot-note,
+[data-theme] .ai-privacy,
+[data-theme] .ai-privacy p {
+  color: var(--theme-chat-muted);
+}
+
+[data-theme] .ai-identity-name,
+[data-theme] .ai-icon-btn,
+[data-theme] .ai-new:hover,
+[data-theme] .ai-privacy-link:hover {
+  color: var(--theme-chat-text);
+}
+
+[data-theme] .ai-icon-btn,
+[data-theme] .ai-suggestion {
+  border-color: var(--theme-chat-border);
+  background: var(--theme-chat-surface);
+}
+
+[data-theme] .ai-msg-assistant {
+  border-color: var(--theme-chat-border);
+  background: var(--theme-chat-surface);
+  color: var(--theme-chat-text);
+}
+
+[data-theme] .ai-msg-user {
+  background: var(--theme-primary);
+  color: var(--theme-primary-text);
+}
+
+[data-theme] .ai-input {
+  border-color: var(--theme-chat-border);
+  background: var(--theme-chat-input-bg);
+  color: var(--theme-chat-text);
+}
+
+[data-theme] .ai-input::placeholder {
+  color: var(--theme-chat-muted);
+}
+
+[data-theme] .ai-suggestion {
+  color: var(--theme-chat-text);
+}

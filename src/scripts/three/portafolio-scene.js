@@ -27,6 +27,7 @@ import {
   WebGLRenderer
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { watchThreeTheme } from './theme-tint.js';
 
 const TAU = Math.PI * 2;
 const BRAND = {
@@ -751,6 +752,7 @@ export function createPortafolioScene(container, { reducedMotion = false } = {})
   resizeObserver?.observe(container);
   resize();
   renderOnce();
+  const unwatchTheme = watchThreeTheme(scene);
 
   return {
     mode: reducedMotion ? 'static' : 'animated',
@@ -759,6 +761,7 @@ export function createPortafolioScene(container, { reducedMotion = false } = {})
     renderOnce,
     dispose: () => {
       stop();
+      unwatchTheme();
       timer.dispose();
       resizeObserver?.disconnect();
       hero?.removeEventListener('pointermove', onPointerMove);

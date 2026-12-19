@@ -28,6 +28,7 @@ const MOTION_GROUPS = [
   { selector: '.mv-card', stagger: 70 },
   { selector: '.value-tile', stagger: 60 },
   { selector: '.work-step', stagger: 80 },
+  { selector: '.tool-card', stagger: 70 },
   { selector: '.difference-copy, .difference-list', stagger: 0 },
   { selector: '.cta', stagger: 0 }
 ];

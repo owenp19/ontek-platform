@@ -53,14 +53,14 @@
 }
 
 .btn-secondary {
-  border-color: var(--color-royal-blue);
+  border-color: var(--theme-primary);
   background: transparent;
-  color: var(--color-royal-blue);
+  color: var(--theme-primary);
 }
 
 .btn-secondary:hover {
-  background: var(--color-royal-blue);
-  color: var(--color-white);
+  background: var(--theme-primary);
+  color: var(--theme-primary-text);
 }
 
 .btn-lg {

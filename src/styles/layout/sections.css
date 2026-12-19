@@ -6,7 +6,7 @@
 }
 
 .section-light {
-  background: var(--color-white);
+  background: var(--theme-surface);
   color: var(--color-charcoal);
 }
 
@@ -21,7 +21,7 @@
 }
 
 .section-title {
-  color: var(--color-midnight-navy);
+  color: var(--theme-heading);
   font-size: clamp(1.875rem, 3.6vw, 3rem);
   line-height: 1.08;
   letter-spacing: -0.03em;
@@ -34,7 +34,7 @@
 .section-lead {
   max-width: 60ch;
   margin-top: 1rem;
-  color: var(--color-text-muted);
+  color: var(--theme-muted);
   font-size: clamp(1rem, 1.4vw, 1.125rem);
 }
 
@@ -54,7 +54,7 @@
 .presentation-body {
   display: grid;
   gap: 1.25rem;
-  color: var(--color-text-muted);
+  color: var(--theme-muted);
   font-size: 1.0625rem;
 }
 
@@ -70,10 +70,10 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.6rem 0.9rem;
-  border: 1px solid var(--color-light-gray);
+  border: 1px solid var(--theme-border);
   border-radius: var(--radius-pill);
-  background: var(--color-snow);
-  color: var(--color-midnight-navy);
+  background: var(--theme-surface-alt);
+  color: var(--theme-heading);
   font-size: 0.8125rem;
   font-weight: 600;
 }
@@ -89,7 +89,7 @@
   gap: 1.5rem;
   align-items: flex-start;
   padding: clamp(1.5rem, 4vw, 2.5rem);
-  border: 1px solid var(--color-light-gray);
+  border: 1px solid var(--theme-border);
   border-radius: var(--radius-xl);
   background: linear-gradient(120deg, var(--color-snow), var(--color-white));
 }

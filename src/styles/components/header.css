@@ -43,7 +43,7 @@
 .nav-list {
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  gap: clamp(0.95rem, 1.55vw, 1.6rem);
 }
 
 .nav-link {

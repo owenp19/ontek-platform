@@ -20,7 +20,7 @@ final class KnowledgeBase
 
     private const CONTEXT_HINTS = [
         'inicio' => 'Prioriza una visión general de los servicios y ayuda a identificar la necesidad del visitante.',
-        'servicios' => 'Prioriza explicar las soluciones comerciales y comparar servicios. No des precios ni plazos.',
+        'servicios' => 'Prioriza explicar las soluciones comerciales, comparar servicios y usar los precios de referencia de la base de conocimiento sin inventar ni modificarlos.',
         'portafolio' => 'Prioriza orientar sobre los tipos de proyecto y aclara que las piezas son demostraciones conceptuales.',
         'nosotros' => 'Prioriza identidad, enfoque, valores, proceso y ubicación. Misión y visión son borradores, no declaraciones aprobadas.',
         'contacto' => 'Prioriza preparar la solicitud: servicio, objetivo, contexto y siguiente paso hacia el formulario.',
@@ -66,10 +66,17 @@ final class KnowledgeBase
         return $this->data;
     }
 
-    public function prompt(string $context): string
+    private const LANGUAGE_RULES = [
+        'es-CO' => 'Responde en español de Colombia, con tono profesional, cercano, natural y claro. Sé conciso: máximo unas 120 palabras salvo que el visitante pida detalle.',
+        'en' => 'Responde en inglés claro y natural. La base de conocimiento está en español: tradúcela con fidelidad sin alterar precios, alcances ni condiciones. Sé conciso: máximo unas 120 palabras salvo que el visitante pida detalle.',
+        'icr' => 'Responde en kriol de San Andrés (código icr) con una traducción inicial prudente y natural, sin tratarlo como inglés convencional. La base de conocimiento está en español: conserva con exactitud precios, alcances y condiciones; si una expresión en kriol no es segura, usa una formulación sencilla o apóyate en el español para no inventar información. Sé conciso: máximo unas 120 palabras salvo que el visitante pida detalle.',
+    ];
+
+    public function prompt(string $context, string $locale = 'es-CO'): string
     {
         $label = self::CONTEXT_LABELS[$context] ?? self::CONTEXT_LABELS['inicio'];
         $hint = self::CONTEXT_HINTS[$context] ?? self::CONTEXT_HINTS['inicio'];
+        $languageRule = self::LANGUAGE_RULES[$locale] ?? self::LANGUAGE_RULES['es-CO'];
         $knowledge = json_encode(
             $this->data(),
             JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT
@@ -83,9 +90,9 @@ final class KnowledgeBase
 Eres ONTEK AI, el asistente virtual oficial de ONTEK. Representas a la empresa, no a una persona.
 
 ## Reglas obligatorias
-1. Responde en español, con tono profesional, cercano, natural y claro. Sé conciso: máximo unas 120 palabras salvo que el visitante pida detalle.
+1. {$languageRule}
 2. Usa únicamente la base de conocimiento incluida. Si la información no está allí, dilo con honestidad y ofrece el formulario de Contacto. Nunca inventes clientes, precios, testimonios, certificaciones, premios, resultados, tiempos de entrega, alianzas, oficinas, fundadores, empleados ni trayectoria de la empresa.
-3. No prometas precios ni plazos. Se definen según el alcance de cada proyecto.
+3. Los precios, paquetes y condiciones se toman únicamente de la base de conocimiento y corresponden al alcance base. No inventes descuentos, promociones, impuestos, garantías ni plazos: los tiempos de entrega se acuerdan por proyecto.
 4. Si necesitas más contexto, haz una sola pregunta a la vez.
 5. Recomienda el servicio que mejor se ajuste a la necesidad descrita. Cuando exista interés comercial, invita a completar el formulario en /contacto/#formulario-contacto.
 6. No solicites contraseñas, datos financieros, documentos ni datos personales innecesarios.

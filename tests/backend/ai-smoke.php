@@ -25,6 +25,10 @@ $prompt = $kb->prompt('servicios');
 $assert(str_contains($prompt, 'ONTEK AI'), 'prompt identity');
 $assert(str_contains($prompt, 'demostraciones conceptuales'), 'prompt portfolio rule');
 $assert(str_contains($prompt, 'no a la antigüedad de la empresa'), 'prompt 4 years clarification');
+$assert(str_contains($kb->prompt('servicios', 'en'), 'Responde en inglés'), 'prompt english locale');
+$assert(str_contains($kb->prompt('servicios', 'icr'), 'kriol de San Andrés'), 'prompt kriol locale');
+$assert(Validator::locale('en') === 'en', 'locale allowlist');
+$assert(Validator::locale('fr') === 'es-CO', 'locale fallback');
 
 $assert(Validator::context('portafolio') === 'portafolio', 'context allowlist');
 $assert(Validator::context('../../etc') === 'inicio', 'context fallback');

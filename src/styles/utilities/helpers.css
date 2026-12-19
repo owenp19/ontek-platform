@@ -19,8 +19,8 @@
   z-index: 200;
   padding: 0.75rem 1rem;
   border-radius: var(--radius-md);
-  background: var(--color-white);
-  color: var(--color-midnight-navy);
+  background: var(--theme-surface);
+  color: var(--theme-heading);
   font-weight: 600;
   text-decoration: none;
   transform: translateY(-150%);
@@ -36,5 +36,5 @@
 .section-cta :focus-visible,
 .site-header :focus-visible,
 .site-footer :focus-visible {
-  outline-color: var(--color-focus-dark);
+  outline-color: var(--theme-accent);
 }

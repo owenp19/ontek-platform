@@ -18,6 +18,7 @@
 10. No instalar skills/dependencias externas ni ejecutar acciones destructivas sin autorización explícita.
 11. No almacenar secretos (contraseñas, tokens, claves privadas) en memoria ni documentación.
 12. Priorizar calidad, seguridad, eficiencia y mantenibilidad. La reducción de tokens nunca compromete seguridad, precisión ni pruebas.
+13. Idioma original y predeterminado de ONTEK: español de Colombia (`es-CO`). Kriol de San Andrés (`icr`) e inglés (`en`) son solo opciones de selección voluntaria; el español es el respaldo de cualquier traducción faltante. Nunca activar kriol automáticamente: respetar la preferencia guardada en `localStorage['ontek.locale']` y usar `es-CO` solo como valor inicial/fallback. Los textos fuente, formularios, servicios, paquetes, metadatos y ONTEK AI se escriben primero en español.
 
 ## Flujo de inicio de tarea
 1. Leer `docs/PROJECT_CONTEXT.md` + `docs/SESSION_HANDOFF.md` + `docs/CURRENT_STATE.md`.

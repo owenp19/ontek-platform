@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Contacto | Desarrollo de software y diseño web en San Andrés | ONTEK</title>
     <meta name="description" content="Contacta a ONTEK en San Andrés, Colombia para desarrollo de software, diseño web, diseño gráfico digital y portafolios PDF. Cuéntanos tu idea y solicita una cotización.">
     <meta name="robots" content="index, follow">
@@ -23,6 +23,7 @@
     <meta name="twitter:image" content="/assets/brand/web/ontek-og-1200x630.png">
     <link rel="preload" href="/assets/fonts/poppins/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/poppins/poppins-800.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="/theme-init.js"></script>
     <link rel="stylesheet" href="/src/styles/main.css">
   </head>
   <body>
@@ -50,6 +51,7 @@
             <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
             <li class="nav-item"><a class="nav-link" href="/pages/servicios/">Servicios</a></li>
             <li class="nav-item"><a class="nav-link" href="/pages/portafolio/">Portafolio</a></li>
+            <li class="nav-item"><a class="nav-link" href="/pages/herramientas/">Herramientas</a></li>
             <li class="nav-item"><a class="nav-link" href="/pages/nosotros/">Nosotros</a></li>
             <li class="nav-item"><a class="nav-link" href="/pages/contacto/" aria-current="page">Contacto</a></li>
             <li class="nav-item nav-item-cta"><a class="btn btn-primary" href="#formulario-contacto">Cuéntanos tu idea</a></li>
@@ -211,6 +213,13 @@
             </div>
 
             <form class="contact-form" id="contact-form" novalidate>
+              <div class="contact-selection" id="contact-selection" hidden>
+                <p class="contact-selection-kicker">Selección de referencia</p>
+                <p class="contact-selection-name" id="contact-selection-name"></p>
+                <p class="contact-selection-price" id="contact-selection-price"></p>
+                <p class="contact-selection-note" id="contact-selection-note"></p>
+              </div>
+
               <div class="form-row">
                 <div class="field" data-field="name">
                   <label for="contact-name">Nombre completo <span class="field-required" aria-hidden="true">*</span></label>
@@ -234,11 +243,6 @@
                   <label for="contact-service">Servicio que necesitas <span class="field-required" aria-hidden="true">*</span></label>
                   <select id="contact-service" name="service" required aria-required="true" aria-describedby="error-service">
                     <option value="">Selecciona una opción</option>
-                    <option value="desarrollo-software">Desarrollo de software</option>
-                    <option value="diseno-web">Diseño y desarrollo web</option>
-                    <option value="diseno-grafico">Diseño gráfico digital</option>
-                    <option value="pdf">Folletos y portafolios PDF</option>
-                    <option value="otro">Otro</option>
                   </select>
                   <p class="field-error" id="error-service" aria-live="polite"></p>
                 </div>
@@ -381,6 +385,7 @@
             <li><a class="footer-link" href="/">Inicio</a></li>
             <li><a class="footer-link" href="/pages/servicios/">Servicios</a></li>
             <li><a class="footer-link" href="/pages/portafolio/">Portafolio</a></li>
+            <li><a class="footer-link" href="/pages/herramientas/">Herramientas</a></li>
             <li><a class="footer-link" href="/pages/nosotros/">Nosotros</a></li>
             <li><a class="footer-link" href="/pages/contacto/" aria-current="page">Contacto</a></li>
           </ul>

@@ -1,5 +1,10 @@
 ﻿const { test, expect } = require('@playwright/test');
+const { useSpanishLocale } = require('./locale-fixture.cjs');
 const { AxeBuilder } = require('@axe-core/playwright');
+
+test.beforeEach(async ({ page }) => {
+    await useSpanishLocale(page);
+});
 
 test.describe('ONTEK - página principal', () => {
     test('carga con metadatos, H1 y logo', async ({ page }) => {
@@ -36,24 +41,86 @@ test.describe('ONTEK - página principal', () => {
         ).toBeVisible();
     });
 
-    test('el menú móvil abre, enfoca y cierra con Escape', async ({ page }) => {
+    test('la experiencia móvil usa barra superior con la sección actual y navegación inferior', async ({ page }) => {
         await page.setViewportSize({ width: 375, height: 812 });
         await page.goto('/');
 
-        const toggle = page.getByRole('button', { name: /menú/i });
-        await expect(toggle).toBeVisible();
-        await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+        const header = page.locator('[data-header]');
+        const section = header.locator('[data-mobile-section]');
+        await expect(section).toBeVisible();
+        await expect(section).toHaveText('Inicio');
 
-        await toggle.click();
-        await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-        await expect(page.getByRole('navigation', { name: 'Navegación principal' })).toBeVisible();
+        const tabbar = page.locator('[data-mobile-tabbar]');
+        await expect(tabbar).toBeVisible();
+        await expect(page.locator('[data-nav]')).toBeHidden();
+        await expect(page.locator('[data-nav-toggle]')).toBeHidden();
 
-        await page.keyboard.press('Escape');
-        await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+        const nav = page.getByRole('navigation', { name: 'Navegación inferior' });
+        await expect(nav).toBeVisible();
+        await expect(nav.getByRole('link')).toHaveCount(5);
+        await expect(nav.getByRole('link', { name: 'Inicio' })).toHaveAttribute('aria-current', 'page');
+        expect(await tabbar.evaluate((element) => element.style.getPropertyValue('--active-index'))).toBe('0');
+
+        await nav.getByRole('link', { name: 'Servicios' }).click();
+        await expect(page).toHaveURL(/\/servicios\/$/);
+        await expect(page.locator('[data-header] [data-mobile-section]')).toHaveText('Servicios');
+
+        const tabbarAfter = page.locator('[data-mobile-tabbar]');
+        await expect(tabbarAfter).toBeVisible();
+        await expect(
+            tabbarAfter.getByRole('link', { name: 'Servicios' })
+        ).toHaveAttribute('aria-current', 'page');
+        expect(await tabbarAfter.evaluate((element) => element.style.getPropertyValue('--active-index'))).toBe('1');
+        await expect(page.locator('[data-nav]')).toBeHidden();
+    });
+
+    test('la navegación inferior se adapta sin desbordes a 375, 390, 428 y 768 px', async ({ page }) => {
+        await page.goto('/');
+
+        for (const width of [375, 390, 428, 768]) {
+            await page.setViewportSize({ width, height: 812 });
+            const tabbar = page.locator('[data-mobile-tabbar]');
+            await expect(tabbar).toBeVisible();
+            await expect(page.locator('[data-mobile-section]')).toBeVisible();
+            await tabbar.evaluate((element) =>
+                Promise.all(
+                    element
+                        .getAnimations()
+                        .map((animation) => animation.finished.catch(() => {}))
+                )
+            );
+
+            const metrics = await page.evaluate(() => {
+                const element = document.querySelector('[data-mobile-tabbar]');
+                const rect = element.getBoundingClientRect();
+                const tabs = [...element.querySelectorAll('.mobile-tab')].map((tab) => {
+                    const box = tab.getBoundingClientRect();
+                    return { width: box.width, height: box.height };
+                });
+                return {
+                    overflow:
+                        document.documentElement.scrollWidth - document.documentElement.clientWidth,
+                    rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+                    tabs,
+                    viewport: { width: window.innerWidth, height: window.innerHeight }
+                };
+            });
+
+            expect(metrics.overflow).toBeLessThanOrEqual(1);
+            expect(metrics.rect.x).toBeGreaterThanOrEqual(-1);
+            expect(metrics.rect.x + metrics.rect.width).toBeLessThanOrEqual(width + 1);
+            expect(metrics.rect.y + metrics.rect.height).toBeLessThanOrEqual(metrics.viewport.height + 1);
+            expect(metrics.rect.y).toBeGreaterThan(metrics.viewport.height - 140);
+            expect(metrics.tabs).toHaveLength(5);
+            for (const tab of metrics.tabs) {
+                expect(tab.width).toBeGreaterThan(40);
+                expect(tab.height).toBeGreaterThanOrEqual(44);
+            }
+        }
     });
 
     test('no hay desbordamiento horizontal en anchos clave', async ({ page }) => {
-        for (const width of [375, 768, 1440]) {
+        for (const width of [375, 390, 428, 768, 1440]) {
             await page.setViewportSize({ width, height: 900 });
             await page.goto('/');
 

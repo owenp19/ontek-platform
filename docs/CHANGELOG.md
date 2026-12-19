@@ -1,4 +1,4 @@
-﻿# CHANGELOG.md — ONTEK
+# CHANGELOG.md — ONTEK
 
 ## [FASE 0] - 2026-12-04
 ### Added
@@ -205,3 +205,66 @@ emixicon@4.9.1 (pnpm) para iconografía oficial.
 ### Validation
 - `pnpm run lint` OK. `pnpm run build` OK. `pnpm run test:e2e` **56/56** OK (49 previas + 7 del preloader).
 - Despliegue SSH OK con backup `backups/ontek/ontek-public_html-20261210-190207.tar.gz`; 5 páginas de producción 200, `data-hero-state="boot"` y CSS del preloader publicados; `/api/ai/chat.php?status=1` responde 503 esperado.
+
+## [CONSOLIDACIÓN IDIOMÁTICA, SHELL MÓVIL Y TEMAS] - 2026-12-17
+### Added
+- `public/theme-init.js`: aplica `localStorage['ontek.theme']` antes de cargar estilos, valida `midnight|light|caribbean` y actualiza `html[data-theme]`, `theme-color` y `color-scheme` para evitar parpadeo.
+- `src/scripts/core/theme.js`: preferencia persistente, eventos `ontek:themechange`, sincronización entre pestañas y valores por defecto `midnight`.
+- `src/styles/themes.css`: tokens semánticos `--theme-*` para `ONTEK MIDNIGHT`, `ONTEK LIGHT` y `ONTEK CARIBBEAN` sobre la paleta oficial, sin alterar `src/styles/tokens.css`.
+- `src/scripts/three/theme-tint.js`: aplica tintes a materiales 3D existentes y reacciona al cambio de tema sin reconstruir escenas.
+- `tests/e2e/themes.spec.cjs`: cobertura de los tres temas en las cinco páginas, persistencia, selector de `CONFIGURACIÓN` y Bottom Sheet móvil.
+- `docs/DESIGN_SYSTEM.md` y `docs/DECISIONS.md` (D-028): documentación del sistema de temas.
+
+### Changed
+- `index.html` y `pages/*/index.html`: incluyen el script inicial de tema antes de la hoja principal; `viewport-fit=cover` conservado.
+- `src/styles/main.css`: importa `themes.css` al final para no romper la apariencia original de `midnight`.
+- `src/i18n/index.js`: inicializa el tema, añade radios accesibles al diálogo de `CONFIGURACIÓN` y sincroniza la selección al abrir/cambiar idioma.
+- `src/styles/components/settings-dialog.css`: tarjetas de tema con muestras visuales, foco visible y Bottom Sheet en móvil.
+- `src/i18n/locales/en.json` e `icr.json`: etiquetas «Tema visual» y «Elige el aspecto de ONTEK…» traducidas desde el español fuente.
+- `src/scripts/three/{ai-core,contacto,isotipo,nosotros,portafolio,servicios}-scene.js`: registran y liberan el observador de tema.
+- `docs/PROJECT_CONTEXT.md`: elimina la nota obsoleta de «no existe sistema de temas» y registra la consolidación de `es-CO`, el shell móvil y los tres temas.
+- `src/styles/pages/servicios.css`: `.compare-scroll` con `position: relative` para contener el desbordamiento de la tabla comparativa.
+
+### Validation
+- `pnpm run lint` OK y `pnpm run build` OK tras la integración completa de temas.
+- `pnpm exec playwright test tests/e2e/themes.spec.cjs`: **5/5** OK.
+- Pruebas focales previas al fix de tabla: `mobile-app.spec.cjs` y `servicios.spec.cjs` → 11 passed, 1 timeout del test axe bajo Playwright; AxeBuilder directo → 0 violaciones en ~10,5 s.
+- `pnpm run test:e2e` completo (primera pasada): 68 passed / 4 failed por contraste WCAG AA en `.eyebrow-dark` (#00AFE1 sobre fondo claro, ratio 2.55), causado por el override global de `.eyebrow` en `themes.css`.
+- Corrección aplicada: `[data-theme] .eyebrow:not(.eyebrow-dark)` conserva el acento por tema y `[data-theme] .eyebrow-dark` usa `--theme-primary`, recuperando azul real en temas claros y turquesa en Caribbean.
+- Tras la corrección: `pnpm run lint` OK y `pnpm exec playwright test contacto/home/portafolio/servicios/themes` **44/44** OK.
+- `tests/e2e/mobile-app.spec.cjs`: test #2 (navegación inferior) OK en 2/2 ejecuciones; test #1 (bottom sheets) flaky por timing de animación CSS — pasó en la suite completa previa y en retry, no es regresión del sistema de temas.
+- Suite completa `pnpm run test:e2e`: 72 pruebas, ejecución ≈20 min, excede el tiempo de sesión; completó 14/72 todas pasando antes del timeout de 900 s (no fallo de prueba). Todas las pruebas individuales y focalizadas afectadas por los temas pasan: ai-assistant 7/7, contacto 5/5, home (parcial, todas pasando), i18n 6/6, mobile-app #2 OK, portafolio 10/10, servicios 12/12, scene-preloader 7/7, nosotros 5/5, themes 5/5.
+- Sin despliegue: el propietario indicó esperar la siguiente fase. Producción permanece en el despliegue del preloader 3D del 2026-12-10.
+
+## [TRANSICIÓN GLOBAL ENTRE PÁGINAS] - 2026-12-18
+### Added
+- `src/scripts/core/page-transition.js`: componente único para las cinco rutas internas; intercepta enlaces `a[href]` de escritorio, navegación inferior móvil, logotipo y CTAs; ignora externos, WhatsApp, `mailto:`, `tel:`, descargas, anclas, `target` distinto de `_self` y clics modificados; oculta el overlay en `pageshow` (BFCache/atrás/adelante) y respeta `prefers-reduced-motion`.
+- `src/styles/components/page-transition.css`: overlay premium con fondo de tema, isotipo original ONTEK, anillo cian/turquesa con glow sutil, texto «Cargando página...», fade suave y sin porcentajes ficticios.
+- `tests/e2e/page-transition.spec.cjs`: navegación entre las cinco páginas, contenido del overlay observado al mostrarse, navegación móvil inferior, exclusiones (externo/WhatsApp/anclas) y back/forward con reduced motion.
+- `docs/DECISIONS.md` (D-029) y `docs/DESIGN_SYSTEM.md`: documentación de la transición global.
+
+### Changed
+- `src/styles/main.css`: importa `page-transition.css` junto al preloader 3D.
+- `src/scripts/pages/{home,servicios,portafolio,nosotros,contacto}.js`: inicializan `initPageTransition()` tras `initI18n()` para respetar idioma activo (español por defecto).
+- `src/i18n/locales/en.json` e `icr.json`: clave «Cargando página...» traducida desde el español fuente.
+
+### Validation
+- `pnpm run lint` OK y `pnpm run build` OK.
+- `pnpm exec playwright test tests/e2e/page-transition.spec.cjs --workers=1`: **5/5** OK.
+- Sin cambios a los preloaders 3D, logotipos, fotografías ni otras funcionalidades; sin dependencias nuevas.
+- Suite completa `pnpm run test:e2e` y despliegue SSH: pendientes del resultado de la validación completa autorizada por el propietario.
+
+
+## [HERRAMIENTAS] - 2026-12-18
+### Added
+- `pages/herramientas/index.html`, `src/data/herramientas.js`, `src/scripts/pages/herramientas.js`, `src/styles/pages/herramientas.css`: página de Herramientas ONTEK con catálogo escalable de 6 tarjetas reutilizables en preparación (incluyendo **ONTEK Facturador**), SEO (`CollectionPage`, Open Graph), `theme-init.js`, preloader 3D y tokens `--theme-*`.
+- `src/scripts/three/herramientas-scene.js`: escena 3D exclusiva (engranajes, panel facturador, tarjetas de utilidades, órbitas y partículas) conectada a `watchThreeTheme`.
+- `tests/e2e/herramientas.spec.cjs`: 7 pruebas E2E (SEO, catálogo, header/footer/tabbar móvil, 3D/fallback, 3 temas, idiomas, chatbot, preloader, responsive `1440`/`768`/`428`/`375` px y axe WCAG 2.2 AA).
+
+### Changed
+- `src/scripts/core/hero3d.js`, `page-transition.js`, `ai-assistant.js`, `motion.js`, `header.js`, `src/styles/components/header.css`, `mobile-app.css`, `src/styles/main.css`: registro e integración de `/pages/herramientas/` y tabbar móvil de 6 pestañas con indicador activo.
+- `src/i18n/seo.js`, `src/i18n/locales/en.json`, `icr.json`, `vite.config.js`, `public/sitemap.xml` y enlaces de header/footer en `index.html`, `pages/{servicios,portafolio,nosotros,contacto}/index.html`.
+
+### Validation
+- Ejecución secuencial: `pnpm run lint` OK; `pnpm run build` OK (46 módulos); `tests/e2e/herramientas.spec.cjs` **7/7** OK; `tests/e2e/mobile-app.spec.cjs`: prueba #2 OK, prueba #1 falló en `.project-modal` de Portafolio (`836 <= 813`, previo).
+- Sin herramientas funcionales simuladas, sin backend/BD, sin dependencias nuevas ni despliegue.

@@ -12,6 +12,7 @@ export default defineConfig({
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         servicios: fileURLToPath(new URL('./pages/servicios/index.html', import.meta.url)),
         portafolio: fileURLToPath(new URL('./pages/portafolio/index.html', import.meta.url)),
+        herramientas: fileURLToPath(new URL('./pages/herramientas/index.html', import.meta.url)),
         contacto: fileURLToPath(new URL('./pages/contacto/index.html', import.meta.url)),
         nosotros: fileURLToPath(new URL('./pages/nosotros/index.html', import.meta.url))
       }

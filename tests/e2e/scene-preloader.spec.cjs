@@ -1,4 +1,5 @@
 const { test, expect } = require('@playwright/test');
+const { useSpanishLocale } = require('./locale-fixture.cjs');
 
 const SCENE_MODULES = /\/assets\/(isotipo|servicios|portafolio|contacto|nosotros)-scene-.*\.js$/;
 
@@ -25,6 +26,10 @@ async function forceHardwareRenderer(page) {
         };
     });
 }
+
+test.beforeEach(async ({ page }) => {
+    await useSpanishLocale(page);
+});
 
 test.describe('ONTEK - preloader de escenas 3D', () => {
     // Cada página se valida en su propio test: SwiftShader tarda decenas de

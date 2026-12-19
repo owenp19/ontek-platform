@@ -1,0 +1,7 @@
+{
+  "name": "ontek-facturador-reference",
+  "private": true,
+  "type": "module",
+  "scripts": {"test": "node --test tests/*.test.js", "examples": "node tests/examples.js"},
+  "dependencies": {"pdf-lib": "1.17.1"}
+}

@@ -19,7 +19,7 @@ export default [
   },
   js.configs.recommended,
   {
-    files: ['src/scripts/**/*.js', 'vite.config.js', 'eslint.config.js'],
+    files: ['src/scripts/**/*.js', 'src/i18n/**/*.js', 'vite.config.js', 'eslint.config.js'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',

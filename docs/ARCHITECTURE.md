@@ -1,6 +1,6 @@
 ﻿# ARCHITECTURE.md — Arquitectura base ONTEK (FASE 2)
 
-> Estado: documentada para planificación/implementación futura controlada. No crea tablas ni código funcional. Última revisión: 2026-12-05.
+> Estado: documentada para planificación/implementación futura controlada. No crea tablas ni código funcional. Última revisión: 2026-12-15 (i18n y shell móvil).
 
 ## 1. Principios
 - Nativo primero, simple, seguro, mantenible, escalable sin sobreingeniería.
@@ -11,7 +11,8 @@
 ## 2. Arquitectura frontend (nativa)
 - **HTML5 semántico:** landmarks (`header/nav/main/section/footer`), una H1 por página, jerarquía clara.
 - **CSS3 modular:** tokens (fuente única) + base/reset + layout + components + pages + utilities. Sin frameworks CSS.
-- **JS ES Modules:** `type="module"`, sin dependencias runtime innecesarias. Módulos por responsabilidad: `core/` (init/config), `components/` (UI), `services/` (fetch/API), `utils/` (helpers puros), `pages/` (entry por vista).
+- **JS ES Modules:** `type="module"`, sin dependencias runtime innecesarias. Módulos por responsabilidad: `core/` (init/config), `components/` (UI), `services/` (fetch/API), `utils/` (helpers puros), `pages/` (entry por vista). Internacionalización nativa en `src/i18n/` (diccionarios `en.json` e `icr.json`, español `es-CO` como fuente, fallback y predeterminado; kriol `icr` como opción secundaria; ver `docs/INTERNATIONALIZATION.md`).
+- **Shell móvil tipo app (`<=900px`):** `src/scripts/core/header.js` inyecta la etiqueta de sección en la barra superior y la navegación inferior fija de cinco destinos (Inicio, Servicios, Portafolio, Nosotros, Contacto) con indicador activo y transiciones de página; `src/styles/components/mobile-app.css` concentra todos los estilos móviles (barra, bottom sheets de Configuración/detalle de servicio/proyecto, adaptación de ONTEK AI, áreas seguras y controles táctiles). La versión de escritorio no se altera y no se añaden frameworks ni dependencias.
 - **Vite:** dev server/build/minificación; salida a `dist/` o integración definida antes de Fase UI; no exponer secretos.
 - **Assets:** SVG preferido; imágenes optimizadas; fuentes WOFF2 locales.
 
