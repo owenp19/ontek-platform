@@ -1,7 +1,11 @@
-﻿# DECISIONS.md (Apuntador)
+# DECISIONS.md (Apuntador)
 Decisiones canónicas: ver `../../docs/DECISIONS.md`.
 - D-026: i18n nativa con `es-CO` fuente/predeterminado/respaldo; `icr` secundario pendiente de revisión nativa raizal; `en` secundario; orden `es-CO`, `icr`, `en`; sin `hreflang`; COP intacto.
 - D-027: shell móvil tipo app `<=900px` con barra superior, navegación inferior de cinco destinos, bottom sheets y áreas seguras; escritorio y 3D intactos.
 - D-028: tres temas globales anteriores (`midnight`, `light`, `caribbean`), superado por D-030.
 - D-029 (2026-12-18): preloader global de transición entre páginas, componente único e independiente del preloader 3D; solo enlaces internos de las cinco rutas; oculto en `pageshow`; ignora externos/WhatsApp/`mailto:`/`tel:`/descargas/anclas; respeta `prefers-reduced-motion`; texto desde el español fuente; sin dependencias nuevas.
 - D-030 (2026-12-18): refactorización de temas: exclusivamente `ONTEK Original` (`original`, predeterminado), `Emerald` (`emerald`) y `Black` (`black`); tokens semánticos `--theme-*` centralizados, contraste WCAG 2.2 AA verificado, colores rígidos eliminados, selector con vistas previas, persistencia anti-FOUC e i18n conservada; sin dependencias nuevas.
+- D-031 (2026-12-19): Facturador en página propia `/pages/herramientas/facturador/`; catálogo de Herramientas reducido a una tarjeta; motor compartido sin duplicación.
+- D-032 (2026-12-19): rediseño UI/UX del Facturador con hoja exclusiva `src/styles/pages/herramientas-facturador.css`, tokens de los tres temas, sprite SVG de Remix Icon 4.9.1, formulario por secciones, vista previa fija en escritorio (≥960 px) y pestañas Formulario/Vista previa en móvil; lógica de cálculo y PDF sin cambios.
+- D-033 (2026-12-20): simplificación del Facturador: hero eliminado, `h1` compacto, header/footer estáticos, paneles `<details>` plegables, campos por modalidad con `hidden`+`disabled`, pagos ocultos en `quote`, botón «Enviar» eliminado y «Descargar PDF» como `submit`; navegación activa por prefijo de ruta en `header.js`.
+- D-034 (2026-12-20): contraste y consistencia visual global mediante tokens semánticos en `src/styles/themes.css`; `.contact-studio` claro en Original/Emerald y oscuro en Black (hero intacto), `.contact-process` con textos blancos e índice/iconos en acento, y sustitución de colores rígidos en Servicios, Nosotros, Portafolio, Home, tipografía y Facturador (`#facturador-open` legible).

@@ -52,10 +52,14 @@ function resolveTabHref(tab) {
   }
 }
 
+function pathMatchesSection(currentPath, targetPath) {
+  return targetPath === currentPath || (targetPath !== '/' && currentPath.startsWith(targetPath));
+}
+
 function getActiveMobileTab() {
   const currentPath = normalizePath(window.location.pathname);
   return (
-    MOBILE_TABS.find((tab) => resolveTabHref(tab) === currentPath) || MOBILE_TABS[0]
+    MOBILE_TABS.find((tab) => pathMatchesSection(currentPath, resolveTabHref(tab))) || MOBILE_TABS[0]
   );
 }
 
@@ -83,7 +87,7 @@ function syncActiveNavLink(nav) {
       return;
     }
 
-    const isMatch = normalizePath(targetUrl.pathname) === currentPath;
+    const isMatch = pathMatchesSection(currentPath, normalizePath(targetUrl.pathname));
     if (isMatch && !(currentPath === '/' && link.getAttribute('href') === '#inicio')) {
       link.setAttribute('aria-current', 'page');
       link.classList.add('is-active');

@@ -1,0 +1,656 @@
+/* ONTEK Facturador: estilos exclusivos de la página. Reutiliza los tokens de los tres temas globales. */
+
+.page-facturador [hidden] {
+  display: none !important;
+}
+
+/* Herramienta */
+.facturador-app {
+  padding-block: calc(var(--header-height) + clamp(1.25rem, 3vw, 2rem)) clamp(2.5rem, 5vw, 4rem);
+  overflow-x: clip;
+  background: var(--theme-page-bg);
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.facturador-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: clamp(1rem, 2vw, 1.25rem);
+}
+
+.facturador-title {
+  margin: 0;
+  color: var(--theme-heading);
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  line-height: 1.15;
+}
+
+.facturador-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.facturador-workspace {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.facturador-form-col {
+  min-width: 0;
+}
+
+.facturador-tabs {
+  display: none;
+}
+
+.facturador-example {
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.875rem;
+}
+
+/* Formulario por secciones plegables */
+.facturador-form {
+  display: grid;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.facturador-panel {
+  min-width: 0;
+  border: 1px solid var(--theme-card-border);
+  border-radius: var(--radius-lg);
+  background: var(--theme-card-bg);
+  box-shadow: var(--shadow-sm);
+}
+
+.facturador-panel-head {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  padding: clamp(0.85rem, 1.8vw, 1.1rem) clamp(1rem, 2.4vw, 1.4rem);
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--transition);
+}
+
+.facturador-panel-head::-webkit-details-marker {
+  display: none;
+}
+
+.facturador-panel-head:hover {
+  background: var(--theme-surface-alt);
+}
+
+.facturador-panel-head:focus-visible {
+  outline: 2px solid var(--theme-focus);
+  outline-offset: -2px;
+}
+
+.facturador-panel-chevron {
+  flex: 0 0 auto;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-left: auto;
+  border-right: 2px solid var(--theme-muted);
+  border-bottom: 2px solid var(--theme-muted);
+  transform: rotate(45deg);
+  transition: transform var(--transition);
+}
+
+.facturador-panel[open] .facturador-panel-chevron {
+  transform: rotate(225deg);
+}
+
+.facturador-panel-body {
+  display: grid;
+  gap: 1.15rem;
+  padding: 0 clamp(1rem, 2.4vw, 1.4rem) clamp(1rem, 2.4vw, 1.4rem);
+}
+
+.facturador-panel-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.7rem;
+  background: var(--theme-primary-soft);
+  color: var(--theme-icon);
+  font-size: 1.2rem;
+}
+
+.facturador-panel-copy {
+  min-width: 0;
+}
+
+.facturador-panel-title {
+  display: block;
+  margin: 0;
+  color: var(--theme-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.facturador-panel-desc {
+  display: block;
+  margin: 0.2rem 0 0;
+  color: var(--theme-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.facturador-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem 1rem;
+  min-width: 0;
+}
+
+.facturador-wide {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.facturador-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.facturador-field-label {
+  color: var(--theme-heading);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.facturador-input {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--theme-input-border);
+  border-radius: var(--radius-md);
+  background: var(--theme-input-bg);
+  color: var(--theme-input-text);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.4;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+.facturador-input::placeholder {
+  color: var(--theme-input-placeholder);
+  opacity: 1;
+}
+
+.facturador-input:hover {
+  border-color: var(--theme-primary);
+}
+
+.facturador-input:focus-visible {
+  border-color: var(--theme-primary);
+  outline: 2px solid var(--theme-focus);
+  outline-offset: 2px;
+}
+
+textarea.facturador-input {
+  min-height: 5.5rem;
+  resize: vertical;
+}
+
+select.facturador-input {
+  padding-right: 2rem;
+}
+
+.facturador-file-input {
+  padding: 0.4rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+.facturador-file-input::file-selector-button {
+  min-height: 2.15rem;
+  margin-right: 0.65rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-sm);
+  background: var(--theme-surface-alt);
+  color: var(--theme-heading);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+.facturador-file-input::file-selector-button:hover {
+  border-color: var(--theme-primary);
+}
+
+.facturador-logo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.facturador-logo-row .facturador-file-input {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.facturador-inline-btn {
+  flex: 0 0 auto;
+  min-height: 2.9rem;
+  padding: 0.55rem 1rem;
+  font-size: 0.875rem;
+}
+
+.facturador-payment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem 1rem;
+  padding: 0.95rem;
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  background: var(--theme-surface-alt);
+}
+
+.facturador-check {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  background: var(--theme-surface-alt);
+  color: var(--theme-page-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.facturador-check input {
+  flex: 0 0 auto;
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--theme-primary);
+}
+
+.facturador-check input:focus-visible {
+  outline: 2px solid var(--theme-focus);
+  outline-offset: 2px;
+}
+
+/* Conceptos */
+.facturador-lines {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.facturador-line {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0.95rem;
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  background: var(--theme-surface-alt);
+}
+
+.facturador-line-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.facturador-line-label {
+  color: var(--theme-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.facturador-remove {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-pill);
+  background: var(--theme-card-bg);
+  color: var(--theme-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.facturador-remove:hover {
+  border-color: var(--theme-error-border);
+  background: var(--theme-error-bg);
+  color: var(--theme-error);
+}
+
+.facturador-remove:focus-visible,
+.facturador-tab:focus-visible {
+  outline: 2px solid var(--theme-focus);
+  outline-offset: 2px;
+}
+
+.facturador-panel-foot {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.facturador-add-line {
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.875rem;
+}
+
+/* Resumen y acciones */
+.facturador-submit {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.05rem, 2.4vw, 1.4rem);
+  border: 1px solid var(--theme-card-border);
+  border-radius: var(--radius-lg);
+  background: var(--theme-card-bg);
+  box-shadow: var(--shadow-md);
+}
+
+.facturador-feedback {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.facturador-total {
+  color: var(--theme-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.facturador-total:empty {
+  display: none;
+}
+
+.facturador-status {
+  margin: 0;
+  color: var(--theme-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.facturador-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+}
+
+.facturador-actions .btn {
+  min-height: 2.9rem;
+  padding: 0.65rem 1.1rem;
+  font-size: 0.9rem;
+}
+
+.facturador-actions .btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Vista previa */
+.facturador-preview {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1.05rem, 2.4vw, 1.4rem);
+  border: 1px solid var(--theme-card-border);
+  border-radius: var(--radius-lg);
+  background: var(--theme-card-bg);
+  box-shadow: var(--shadow-sm);
+}
+
+.facturador-preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.facturador-preview-title-wrap {
+  min-width: 0;
+}
+
+.facturador-open {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-pill);
+  background: var(--theme-surface);
+  color: var(--theme-link);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    border-color var(--transition),
+    color var(--transition),
+    background-color var(--transition);
+}
+
+.facturador-open:not([href]) {
+  border-style: dashed;
+  background: var(--theme-surface-alt);
+  color: var(--theme-muted);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.facturador-open:hover {
+  border-color: var(--theme-primary);
+  background: var(--theme-primary-soft);
+  color: var(--theme-primary-hover);
+}
+
+.facturador-open:focus-visible {
+  outline: 2px solid var(--theme-focus);
+  outline-offset: 2px;
+}
+
+.facturador-preview-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 22rem;
+  padding: 2rem 1.25rem;
+  border: 1px dashed var(--theme-border);
+  border-radius: var(--radius-md);
+  background: var(--theme-surface-alt);
+  color: var(--theme-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.facturador-preview-empty p {
+  max-width: 34ch;
+  margin: 0;
+}
+
+.facturador-preview-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--theme-primary-soft);
+  color: var(--theme-icon);
+  font-size: 1.6rem;
+}
+
+.facturador-preview-frame {
+  display: block;
+  width: 100%;
+  height: clamp(24rem, 68vh, 48rem);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  background: var(--theme-surface);
+}
+
+.facturador-hint {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin: 0;
+  color: var(--theme-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.facturador-hint .icon {
+  margin-top: 0.15rem;
+  color: var(--theme-icon);
+  font-size: 1rem;
+}
+
+/* Móvil: pestañas Formulario / Vista previa */
+@media (width <= 959px) {
+  .facturador-tabs {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--theme-border);
+    border-radius: var(--radius-pill);
+    background: var(--theme-surface-alt);
+  }
+
+  .facturador-tab {
+    display: inline-flex;
+    gap: 0.45rem;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--theme-muted);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color var(--transition),
+      color var(--transition);
+  }
+
+  .facturador-tab[aria-selected="true"] {
+    background: var(--theme-primary);
+    color: var(--theme-primary-text);
+  }
+
+  .facturador-workspace[data-active-tab="form"] .facturador-preview,
+  .facturador-workspace[data-active-tab="preview"] .facturador-form {
+    display: none;
+  }
+}
+
+@media (width >= 560px) {
+  .facturador-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .facturador-payment {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .facturador-line-values .facturador-field:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .facturador-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 720px) {
+  .facturador-line-values {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .facturador-line-values .facturador-field:last-child {
+    grid-column: auto;
+  }
+}
+
+/* Escritorio: formulario a la izquierda y vista previa fija a la derecha */
+@media (width >= 960px) {
+  .facturador-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(1.25rem, 2.4vw, 2rem);
+    align-items: start;
+  }
+
+  .facturador-payment {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 960px) and (height >= 720px) {
+  .facturador-preview {
+    position: sticky;
+    top: calc(var(--header-height) + 1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .facturador-input,
+  .facturador-remove,
+  .facturador-tab,
+  .facturador-open,
+  .facturador-panel-head,
+  .facturador-panel-chevron,
+  .facturador-file-input::file-selector-button {
+    transition: none;
+  }
+
+  .facturador-actions .btn:hover {
+    transform: none;
+  }
+}

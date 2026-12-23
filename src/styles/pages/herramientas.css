@@ -210,3 +210,11 @@
     transform: none;
   }
 }
+
+.page-herramientas h1,
+.page-herramientas h2,
+.page-herramientas h3,
+.page-herramientas p,
+.page-herramientas label,
+.page-herramientas .btn { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.tools-hero .hero-title { white-space: normal; }

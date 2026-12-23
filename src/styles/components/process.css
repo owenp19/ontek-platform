@@ -18,21 +18,21 @@
   height: 2.25rem;
   margin-bottom: 1rem;
   border-radius: 50%;
-  background: var(--color-electric-blue);
-  box-shadow: 0 0 0 6px rgb(10 108 244 / 16%);
-  color: var(--color-white);
+  background: var(--theme-primary);
+  box-shadow: 0 0 0 6px var(--theme-primary-soft);
+  color: var(--theme-primary-text);
   font-size: 0.8125rem;
   font-weight: 700;
 }
 
 .process-title {
   margin-bottom: 0.4rem;
-  color: var(--color-white);
+  color: var(--theme-dark-text);
   font-size: 1.0625rem;
 }
 
 .process-text {
-  color: rgb(255 255 255 / 66%);
+  color: var(--theme-dark-muted);
   font-size: 0.9375rem;
 }
 
@@ -50,6 +50,6 @@
     right: 0;
     left: 0;
     height: 1px;
-    background: linear-gradient(90deg, rgb(0 175 225 / 40%), rgb(7 204 186 / 20%));
+    background: linear-gradient(90deg, var(--theme-accent), transparent);
   }
 }

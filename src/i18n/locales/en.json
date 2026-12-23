@@ -776,7 +776,6 @@
   "Diseño y marca": "Design & brand",
   "Utilidad prevista para comprobar legibilidad entre texto y fondo siguiendo criterios de accesibilidad WCAG AA.": "Planned utility to check text-to-background readability following WCAG AA accessibility criteria.",
   "Guía de formatos web": "Web format guide",
-  "Rendimiento": "Performance",
   "Referencia rápida en preparación sobre medidas y pesos recomendados para piezas publicitarias, banners y sitios web.": "Upcoming quick reference on recommended dimensions and file weights for ads, banners and websites.",
   "Arquitectura escalable": "Scalable architecture",
   "Construcción por fases, sin funciones simuladas.": "Phased rollout, with no simulated features.",
@@ -792,6 +791,7 @@
   "¿Qué es ONTEK Facturador?": "What is ONTEK Facturador?",
   "¿Las herramientas serán gratuitas?": "Will the tools be free?",
   "¿Cuándo estarán disponibles?": "When will they be available?",
-  "Quiero una solución a medida": "I want a custom solution"
+  "Quiero una solución a medida": "I want a custom solution",
+  "Disponible": "Available",
+  "Usar herramienta": "Use tool"
 }
-

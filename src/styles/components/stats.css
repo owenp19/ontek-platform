@@ -2,7 +2,7 @@
 
 .section-stats {
   padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
-  border-block: 1px solid var(--color-light-gray);
+  border-block: 1px solid var(--theme-border);
   background: var(--theme-surface-alt);
 }
 
@@ -22,12 +22,12 @@
 }
 
 .stat + .stat {
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--theme-border);
 }
 
 .stat-number {
   min-width: 2.25ch;
-  color: var(--color-royal-blue);
+  color: var(--theme-primary);
   font-size: clamp(2.5rem, 5vw, 3.5rem);
   font-variant-numeric: tabular-nums;
   font-weight: 800;
@@ -49,7 +49,7 @@
 }
 
 .stat-note {
-  color: #5a6a80;
+  color: var(--theme-muted);
   font-size: 0.75rem;
   line-height: 1.4;
 }
@@ -67,7 +67,7 @@
 
   .stat + .stat {
     border-top: 0;
-    border-left: 1px solid var(--color-border);
+    border-left: 1px solid var(--theme-border);
   }
 
   .stat-number {

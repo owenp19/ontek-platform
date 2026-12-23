@@ -7,8 +7,8 @@
   min-height: 100svh;
   padding-block: clamp(7.5rem, 12vw, 10rem) clamp(4rem, 8vw, 7rem);
   overflow: hidden;
-  background: var(--gradient-dark);
-  color: var(--color-white);
+  background: var(--theme-dark-gradient);
+  color: var(--theme-dark-text);
 }
 
 .hero-bg {
@@ -30,7 +30,7 @@
   right: -10rem;
   width: 40rem;
   height: 40rem;
-  background: radial-gradient(circle, rgb(10 108 244 / 55%), transparent 70%);
+  background: radial-gradient(circle, var(--theme-dark-glow-a), transparent 70%);
 }
 
 .hero-glow-2 {
@@ -38,7 +38,7 @@
   left: -10rem;
   width: 34rem;
   height: 34rem;
-  background: radial-gradient(circle, rgb(7 204 186 / 35%), transparent 70%);
+  background: radial-gradient(circle, var(--theme-dark-glow-b), transparent 70%);
 }
 
 .hero-grid {

@@ -30,8 +30,8 @@
   position: relative;
   padding-block: clamp(4rem, 8vw, 7rem);
   overflow: clip;
-  background: var(--color-midnight-navy);
-  color: var(--color-white);
+  background: var(--theme-surface);
+  color: var(--theme-page-text);
 }
 
 .contact-studio-bg {
@@ -39,9 +39,8 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 12% 8%, rgb(10 108 244 / 30%), transparent 46%),
-    radial-gradient(circle at 88% 82%, rgb(7 204 186 / 22%), transparent 48%),
-    linear-gradient(180deg, rgb(3 21 61 / 0%) 55%, rgb(2 14 41 / 55%) 100%);
+    radial-gradient(circle at 12% 8%, var(--theme-primary-soft), transparent 46%),
+    radial-gradient(circle at 88% 82%, var(--theme-accent-soft), transparent 48%);
 }
 
 .contact-studio-bg::after {
@@ -49,8 +48,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 4%) 1px, transparent 1px);
+    linear-gradient(var(--theme-studio-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--theme-studio-grid) 1px, transparent 1px);
   background-size: 72px 72px;
   mask-image: radial-gradient(circle at 50% 35%, #000 10%, transparent 72%);
 }
@@ -61,19 +60,19 @@
   height: 26rem;
   border-radius: 50%;
   filter: blur(96px);
-  opacity: 0.4;
+  opacity: var(--theme-decor-glow-opacity);
 }
 
 .contact-studio-glow-a {
   top: -10rem;
   left: -8rem;
-  background: var(--color-electric-blue);
+  background: var(--theme-primary);
 }
 
 .contact-studio-glow-b {
   right: -10rem;
   bottom: -12rem;
-  background: var(--color-cyan);
+  background: var(--theme-accent);
 }
 
 .contact-studio-inner {
@@ -98,15 +97,19 @@
 
 .contact-intro-title {
   max-width: 18ch;
-  color: var(--color-white);
+  color: var(--theme-heading);
   font-size: clamp(2rem, 4.2vw, 3.25rem);
   line-height: 1.06;
   letter-spacing: -0.03em;
 }
 
+.contact-intro-title .text-gradient {
+  color: var(--theme-primary);
+}
+
 .contact-intro-lead {
   max-width: 48ch;
-  color: rgb(255 255 255 / 74%);
+  color: var(--theme-muted);
   font-size: clamp(1rem, 1.3vw, 1.0625rem);
   line-height: 1.7;
 }
@@ -125,9 +128,9 @@
   gap: 0.9rem;
   align-items: start;
   padding: 0.95rem 1.1rem;
-  border: 1px solid rgb(255 255 255 / 10%);
+  border: 1px solid var(--theme-card-border);
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, rgb(255 255 255 / 7%), rgb(255 255 255 / 2%));
+  background: var(--theme-surface-alt);
   transition:
     border-color var(--transition),
     background-color var(--transition),
@@ -135,8 +138,8 @@
 }
 
 .contact-info-card:hover {
-  border-color: rgb(0 175 225 / 38%);
-  background: rgb(10 108 244 / 12%);
+  border-color: var(--theme-primary);
+  background: var(--theme-surface-alt);
   transform: translateY(-2px);
 }
 
@@ -146,10 +149,10 @@
   justify-content: center;
   width: 2.6rem;
   height: 2.6rem;
-  border: 1px solid rgb(0 175 225 / 26%);
+  border: 1px solid var(--theme-border);
   border-radius: 0.85rem;
-  background: linear-gradient(135deg, rgb(10 108 244 / 26%), rgb(7 204 186 / 18%));
-  color: var(--color-cyan);
+  background: var(--theme-primary-soft);
+  color: var(--theme-icon);
   flex-shrink: 0;
 }
 
@@ -160,12 +163,12 @@
 
 .contact-info-title {
   margin-bottom: 0.2rem;
-  color: var(--color-white);
+  color: var(--theme-heading);
   font-size: 0.98rem;
 }
 
 .contact-info-text {
-  color: rgb(255 255 255 / 68%);
+  color: var(--theme-muted);
   font-size: 0.9rem;
   line-height: 1.6;
 }
@@ -175,8 +178,8 @@
   gap: 0.7rem;
   align-items: flex-start;
   padding-top: 1.35rem;
-  border-top: 1px solid rgb(255 255 255 / 12%);
-  color: rgb(255 255 255 / 62%);
+  border-top: 1px solid var(--theme-border);
+  color: var(--theme-muted);
   font-size: 0.85rem;
   line-height: 1.6;
 }
@@ -185,7 +188,7 @@
   width: 1.1rem;
   height: 1.1rem;
   margin-top: 0.1rem;
-  color: var(--color-cyan);
+  color: var(--theme-icon);
 }
 
 /* Form panel */
@@ -194,11 +197,11 @@
   position: relative;
   min-width: 0;
   padding: clamp(1.35rem, 3.2vw, 2.5rem);
-  border: 1px solid rgb(255 255 255 / 16%);
+  border: 1px solid var(--theme-card-border);
   border-radius: 1.25rem;
-  background: var(--theme-surface);
-  box-shadow: 0 32px 80px rgb(1 9 27 / 42%);
-  color: var(--color-charcoal);
+  background: var(--theme-card-bg);
+  box-shadow: 0 32px 80px rgb(1 9 27 / 24%);
+  color: var(--theme-page-text);
 }
 
 .contact-form-panel::before {
@@ -247,22 +250,12 @@
 }
 
 .field label,
-.field-legend {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-  align-items: baseline;
-  color: var(--theme-heading);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
 .field:focus-within > label {
-  color: var(--color-royal-blue);
+  color: var(--theme-primary);
 }
 
 .field-required {
-  color: var(--color-royal-blue);
+  color: var(--theme-primary);
   font-weight: 700;
 }
 
@@ -362,7 +355,7 @@
 
 .field.field-check label {
   display: block;
-  color: var(--color-charcoal);
+  color: var(--theme-page-text);
   font-size: 0.875rem;
   line-height: 1.6;
 }
@@ -386,8 +379,8 @@
   display: none;
   width: 1rem;
   height: 1rem;
-  border: 2px solid rgb(255 255 255 / 40%);
-  border-top-color: var(--color-white);
+  border: 2px solid var(--theme-glass-border);
+  border-top-color: var(--theme-primary-text);
   border-radius: 50%;
   animation: contact-spin 700ms linear infinite;
 }
@@ -425,8 +418,8 @@
 }
 
 .form-status.is-info {
-  border: 1px solid rgb(10 108 244 / 25%);
-  background: rgb(10 108 244 / 6%);
+  border: 1px solid var(--theme-border);
+  background: var(--theme-primary-soft);
   color: var(--theme-heading);
 }
 
@@ -457,10 +450,11 @@
   z-index: 1;
   padding: clamp(1.35rem, 2.5vw, 1.9rem);
   overflow: hidden;
-  border: 1px solid var(--theme-border);
+  border: 1px solid var(--theme-glass-border);
   border-radius: var(--radius-lg);
-  background: var(--theme-surface);
+  background: var(--theme-dark-gradient);
   box-shadow: var(--shadow-sm);
+  color: var(--theme-dark-text);
   transition:
     transform var(--transition),
     box-shadow var(--transition),
@@ -476,7 +470,7 @@
 }
 
 .process-card:hover {
-  border-color: rgb(10 108 244 / 30%);
+  border-color: var(--theme-accent);
   box-shadow: var(--shadow-md);
   transform: translateY(-3px);
 }
@@ -489,7 +483,7 @@
 }
 
 .process-index {
-  color: var(--color-royal-blue);
+  color: var(--theme-accent);
   font-size: 1.9rem;
   font-weight: 800;
   line-height: 1;
@@ -502,9 +496,10 @@
   justify-content: center;
   width: 2.6rem;
   height: 2.6rem;
+  border: 1px solid var(--theme-glass-border);
   border-radius: 0.85rem;
-  background: rgb(13 82 226 / 8%);
-  color: var(--color-royal-blue);
+  background: var(--theme-accent-soft);
+  color: var(--theme-icon-dark);
 }
 
 .process-icon .icon {
@@ -519,7 +514,7 @@
 }
 
 .process-card-text {
-  color: var(--theme-muted);
+  color: var(--theme-dark-muted);
   font-size: 0.9375rem;
   line-height: 1.65;
 }
@@ -558,7 +553,7 @@
 }
 
 .faq-item[open] {
-  border-color: rgb(10 108 244 / 30%);
+  border-color: var(--theme-primary);
   background: var(--theme-surface);
   box-shadow: var(--shadow-sm);
 }
@@ -589,8 +584,8 @@
   right: 1.2rem;
   width: 0.55rem;
   height: 0.55rem;
-  border-right: 2px solid var(--color-royal-blue);
-  border-bottom: 2px solid var(--color-royal-blue);
+  border-right: 2px solid var(--theme-primary);
+  border-bottom: 2px solid var(--theme-primary);
   transform: translateY(-65%) rotate(45deg);
   transition: transform var(--transition);
 }
@@ -600,7 +595,7 @@
 }
 
 .faq-item summary:focus-visible {
-  outline: 3px solid rgb(0 175 225 / 45%);
+  outline: 3px solid var(--theme-focus);
   outline-offset: 2px;
   border-radius: var(--radius-md);
 }
@@ -649,7 +644,7 @@
     top: 4.6rem;
     right: 6%;
     left: 6%;
-    border-top: 1px dashed rgb(13 82 226 / 22%);
+    border-top: 1px dashed var(--theme-border);
   }
 }
 
@@ -675,9 +670,9 @@
   gap: 0.25rem;
   padding: 1rem 1.15rem;
   margin-bottom: 1.25rem;
-  border: 1px solid rgb(10 108 244 / 28%);
+  border: 1px solid var(--theme-border);
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, rgb(10 108 244 / 8%), rgb(7 204 186 / 10%));
+  background: linear-gradient(135deg, var(--theme-primary-soft), var(--theme-accent-soft));
 }
 
 .contact-selection[hidden] {
@@ -685,7 +680,7 @@
 }
 
 .contact-selection-kicker {
-  color: var(--color-royal-blue);
+  color: var(--theme-primary);
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -699,7 +694,7 @@
 }
 
 .contact-selection-price {
-  color: var(--color-charcoal);
+  color: var(--theme-page-text);
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.5;

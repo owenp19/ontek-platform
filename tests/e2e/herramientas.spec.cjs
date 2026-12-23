@@ -47,17 +47,25 @@ test.describe('ONTEK - página de herramientas', () => {
         );
 
         const cards = page.locator('.tool-card');
-        await expect(cards).toHaveCount(6);
+        await expect(cards).toHaveCount(1);
         await expect(cards.first()).toContainText('ONTEK Facturador');
-        await expect(cards.first().locator('.tool-link')).toHaveAttribute(
-            'href',
-            '#estado-desarrollo'
-        );
+        const useLink = cards.first().locator('a.tool-link');
+        await expect(useLink).toHaveAttribute('href', '/pages/herramientas/facturador/');
+        await expect(useLink).toContainText('Usar herramienta');
 
         const schemaText = await page.locator('script[type="application/ld+json"]').textContent();
         const schema = JSON.parse(schemaText);
         expect(schema['@type']).toBe('CollectionPage');
         expect(schema.publisher.name).toBe('ONTEK');
+    });
+
+    test('enlaza la herramienta disponible con su pagina independiente', async ({ page }) => {
+        await disableWebGl(page);
+        await page.goto('/pages/herramientas/');
+        await expect(page.locator('.tool-card')).toHaveCount(1);
+        await page.locator('.tool-card a.tool-link').click();
+        await expect(page).toHaveURL(/\/pages\/herramientas\/facturador\/$/);
+        await expect(page.locator('#facturador-title')).toBeVisible();
     });
 
     test('integra Herramientas en header, footer y navegación móvil con estado activo', async ({

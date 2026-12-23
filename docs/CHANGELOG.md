@@ -1,5 +1,24 @@
 # CHANGELOG.md — ONTEK
 
+## 2026-12-20
+- Contraste y consistencia visual global en los tres temas: nuevos tokens semánticos en `src/styles/themes.css` (`--theme-surface-gradient`, `--theme-card-gradient`, `--theme-text-gradient`, `--theme-studio-grid`, `--theme-decor-glow-opacity`, `--theme-dark-glow-a/b`) y reglas de títulos/textos blancos en superficies oscuras (paquetes, proceso, tarjetas oscuras, CTA, hero).
+- Contacto: `.contact-studio` adapta su superficie al tema (blanco en Original y Emerald, oscuro en Black) con títulos, párrafos, tarjetas, iconos, formulario y nota de respuesta tokenizados; el hero no se modificó. `.contact-process` usa títulos y descripciones blancos, índice en acento y fondos de icono de alto contraste.
+- Tokenizados Servicios (paquetes, beneficios, catálogo, diálogo y tabla comparativa), Nosotros (story, misión/visión, valores, diferencias, cómo trabajamos), Portafolio (medios, insignias, acciones y modal), Home (confianza, proceso, CTA, hero), tipografía base y el botón `#facturador-open` sin `href` (sin opacidad, con texto legible). Sin cambios de estructura, funcionalidad ni dependencias.
+- Validado: axe color-contrast 0 violaciones en 7 rutas × 3 temas; `pnpm run lint` OK; `pnpm run build` OK; Playwright focalizado 61/65 (2 fallos transitorios verdes al repetir aislados; 2 pruebas obsoletas de `home.spec.cjs` esperan 5 pestañas móviles cuando ya son 6). Sin deploy ni commit.
+- Simplificada la UI/UX de `/pages/herramientas/facturador/`: eliminado el hero azul y sus CTAs; la página abre directo en la herramienta con `h1` compacto. Header/footer globales pasan a markup estático compartido.
+- Formulario reorganizado en paneles plegables `<details>/<summary>` (solo «Documento» abierto por defecto), estilos exclusivos en `src/styles/pages/herramientas-facturador.css`.
+- `applyType()` de `src/scripts/pages/herramientas-facturador.js` oculta y deshabilita los campos de modalidades no activas y los pagos en `quote`, evitando mezclar datos entre documentos. Eliminado el botón oculto «Enviar»; «Descargar PDF» es ahora `type="submit"` (`wcag/h32`).
+- `src/scripts/core/header.js`: la sección activa de navegación (escritorio, tabbar móvil y enlaces del footer) se resuelve también por prefijo de ruta, de modo que Herramientas queda activo en `/pages/herramientas/facturador/`.
+- Actualizado `tests/e2e/facturador.spec.cjs` con cobertura de hero ausente, paneles plegables, campos habilitados/deshabilitados por modalidad, `FormData` sin campos residuales y pago oculto en cotización. Validado: lint OK, build OK, Playwright `facturador.spec.cjs` + `herramientas.spec.cjs` **9/9** OK. Cálculos, validaciones y plantilla PDF sin cambios; sin despliegue.
+
+## 2026-12-19
+- Reestructurado `/pages/herramientas/`: catálogo reducido a ONTEK Facturador; creada la ruta `/pages/herramientas/facturador/` con el formulario, vista previa, cálculos, logos y PDF reutilizando `src/scripts/tools/facturador/`.
+- Rediseñada la UI/UX del Facturador: hoja exclusiva `src/styles/pages/herramientas-facturador.css`, hero compacto, formulario por secciones, sprite SVG de Remix Icon 4.9.1, vista previa fija a la derecha en escritorio y pestañas Formulario/Vista previa en móvil con lógica accesible en `src/scripts/pages/herramientas-facturador.js`. Cálculos y plantilla PDF intactos; CSS compartido sin cambios.
+- Corregidos recursos rotos del Facturador (favicons, apple-touch-icon, manifest, imagen Open Graph/Twitter y fuentes woff2 de Poppins) y tildes del HTML.
+- Revisión de codificación: diagnóstico del fallback de consola, UTF-8 confirmado en el código web, BOM eliminado en archivos editados y mojibake corregido en memoria. Sin conversiones masivas ni dependencias nuevas.
+- SEO actualizado: metadatos de la nueva ruta en `src/i18n/seo.js` y entrada en `public/sitemap.xml`; textos del catálogo alineados con la herramienta disponible.
+- Validado secuencialmente: lint OK, build OK, Playwright 9/9 (1 worker; timeout del facturador ampliado a 180 s por CPU limitada). Verificación UI adicional en 1440×900 y 390×844 con los tres temas: sin desbordamiento, 404 ni errores JS; pestañas móviles operativas. Sin despliegue.
+
 ## [FASE 0] - 2026-12-04
 ### Added
 - `AGENTS.md` con reglas centrales y flujo de activación de skills.
@@ -268,3 +287,8 @@ emixicon@4.9.1 (pnpm) para iconografía oficial.
 ### Validation
 - Ejecución secuencial: `pnpm run lint` OK; `pnpm run build` OK (46 módulos); `tests/e2e/herramientas.spec.cjs` **7/7** OK; `tests/e2e/mobile-app.spec.cjs`: prueba #2 OK, prueba #1 falló en `.project-modal` de Portafolio (`836 <= 813`, previo).
 - Sin herramientas funcionales simuladas, sin backend/BD, sin dependencias nuevas ni despliegue.
+## 2026-12-21/23
+- Auditoría de referencias directas/dinámicas (HTML, JS ES Modules, CSS, pruebas, configuración) sobre 252 archivos fuente. No se eliminaron archivos, carpetas, dependencias, bases de datos, credenciales ni configuraciones: no existían recursos huérfanos confirmados con certeza absoluta; `tests/e2e/playwright-smoke.spec.cjs` se conservó por la regla de conservar pruebas ante duda.
+- Se eliminaron **estilos CSS huérfanos** (sin clase/selector en HTML ni JS activo): en `src/styles/pages/servicios.css` los bloques `.service-feature-alt`, `.service-feature-grid`, `.service-feature-lead`, `.service-art-lg`, `.svg-float-{a,b,c}`, `.svg-spin-slow`, `.svg-tilt-gentle`, `.svg-blink`, `.svg-pulse`, el grupo `.service-feature-art.is-in-view .svg-*` y sus 7 `@keyframes` asociados, más reglas `@media` y `prefers-reduced-motion` correspondientes; en `src/styles/components/cards.css` `.service-icon` y `.service-card:hover .service-icon`; en `src/styles/pages/contacto.css` `.field-legend`; en `src/styles/themes.css` los selectores `[data-theme] .field-legend`, `[data-theme] .service-icon` y `[data-theme] .service-dialog-backdrop`. Espacio recuperado: **5.602 bytes (~5,5 KB)**.
+- Dependencias retiradas: **ninguna** (todas las de `package.json` tienen uso real; `remixicon` se conserva como fuente de los paths SVG Remix Icon 4.9.1 y por decisión del propietario).
+- Validación secuencial: `pnpm run lint` OK; `pnpm run build` OK; Playwright focal 15/16 + reintento aislado del único timeout transitorio de `contacto.spec.cjs` (1/1 OK) = **16/16**, y `themes.spec.cjs` focal **2/2** OK. Sin despliegue ni dependencias nuevas.

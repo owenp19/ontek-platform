@@ -31,10 +31,10 @@
 .portfolio-intro-note {
   margin-top: 1.15rem;
   padding: 1rem 1.25rem;
-  border-left: 3px solid var(--color-cyan);
+  border-left: 3px solid var(--theme-primary);
   border-radius: var(--radius-md);
   background: var(--theme-surface-alt);
-  color: var(--color-charcoal);
+  color: var(--theme-page-text);
   font-size: 0.9375rem;
   line-height: 1.6;
 }
@@ -109,7 +109,7 @@
   border: 1px solid var(--theme-border);
   border-radius: var(--radius-pill);
   background: var(--theme-surface);
-  color: var(--color-charcoal);
+  color: var(--theme-page-text);
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
@@ -122,8 +122,8 @@
 }
 
 .filter-btn:hover {
-  border-color: var(--color-electric-blue);
-  color: var(--color-royal-blue);
+  border-color: var(--theme-primary);
+  color: var(--theme-primary);
   transform: translateY(-2px);
 }
 
@@ -166,7 +166,7 @@
 }
 
 .project-card:hover {
-  border-color: rgb(10 108 244 / 32%);
+  border-color: var(--theme-primary);
   box-shadow: var(--shadow-lg);
 }
 
@@ -190,14 +190,14 @@
   position: relative;
   padding: 1.1rem;
   overflow: hidden;
-  background: linear-gradient(155deg, #04153b, #082761);
+  background: var(--theme-dark-gradient);
 }
 
 .project-media::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 80% 15%, rgb(0 175 225 / 24%), transparent 56%);
+  background: radial-gradient(circle at 80% 15%, var(--theme-accent-soft), transparent 56%);
   pointer-events: none;
 }
 
@@ -233,10 +233,10 @@
   display: inline-flex;
   align-items: center;
   padding: 0.28rem 0.7rem;
-  border: 1px solid rgb(13 82 226 / 22%);
+  border: 1px solid var(--theme-border);
   border-radius: var(--radius-pill);
-  background: rgb(13 82 226 / 8%);
-  color: var(--color-royal-blue);
+  background: var(--theme-primary-soft);
+  color: var(--theme-primary);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -269,7 +269,7 @@
   justify-content: space-between;
   margin-top: 0.35rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--color-light-gray);
+  border-top: 1px solid var(--theme-border);
 }
 
 .project-action {
@@ -277,10 +277,10 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.5rem 0.95rem;
-  border: 1px solid rgb(13 82 226 / 25%);
+  border: 1px solid var(--theme-border);
   border-radius: var(--radius-pill);
   background: var(--theme-surface-alt);
-  color: var(--color-royal-blue);
+  color: var(--theme-primary);
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
@@ -292,9 +292,9 @@
 }
 
 .project-action:hover {
-  border-color: var(--color-royal-blue);
-  background: var(--color-royal-blue);
-  color: var(--color-white);
+  border-color: var(--theme-primary);
+  background: var(--theme-primary);
+  color: var(--theme-primary-text);
   transform: translateY(-1px);
 }
 
@@ -307,7 +307,7 @@
 }
 
 .project-service-link:hover {
-  color: var(--color-royal-blue);
+  color: var(--theme-primary);
 }
 
 /* Individual project presentation modal */
@@ -318,10 +318,10 @@
   padding: 0;
   margin: auto;
   overflow-y: auto;
-  border: 1px solid rgb(0 175 225 / 35%);
+  border: 1px solid var(--theme-border);
   border-radius: var(--radius-xl);
   background: var(--theme-surface);
-  color: var(--color-charcoal);
+  color: var(--theme-page-text);
   box-shadow: var(--shadow-lg);
 }
 
@@ -361,14 +361,14 @@
 }
 
 .project-modal-close:hover {
-  border-color: var(--color-royal-blue);
+  border-color: var(--theme-primary);
   background: var(--theme-surface-alt);
 }
 
 .project-modal-preview {
   padding: 1rem;
   border-radius: var(--radius-lg);
-  background: linear-gradient(155deg, #04153b, #082761);
+  background: var(--theme-dark-gradient);
 }
 
 .modal-art {
@@ -402,7 +402,7 @@
   gap: 0.5rem;
   padding-left: 1.25rem;
   list-style: disc;
-  color: var(--color-charcoal);
+  color: var(--theme-page-text);
 }
 
 .project-modal-actions {
@@ -411,7 +411,7 @@
   gap: 0.75rem 1rem;
   align-items: center;
   padding-top: 1rem;
-  border-top: 1px solid var(--color-light-gray);
+  border-top: 1px solid var(--theme-border);
 }
 
 @media (width >= 640px) {

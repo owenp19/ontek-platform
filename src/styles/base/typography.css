@@ -30,7 +30,7 @@ strong {
   letter-spacing: 0.16em;
   line-height: 1.4;
   text-transform: uppercase;
-  color: var(--color-cyan);
+  color: var(--theme-accent);
 }
 
 .eyebrow::before {
@@ -42,13 +42,13 @@ strong {
 }
 
 .eyebrow-dark {
-  color: var(--color-royal-blue);
+  color: var(--theme-primary);
 }
 
 .eyebrow-light {
-  color: var(--color-cyan);
+  color: var(--theme-accent);
 }
 
 .text-gradient {
-  color: var(--color-cyan);
+  color: var(--theme-accent);
 }

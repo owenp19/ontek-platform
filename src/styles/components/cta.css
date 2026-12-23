@@ -4,16 +4,16 @@
   position: relative;
   padding-block: clamp(5rem, 10vw, 8rem);
   overflow: hidden;
-  background: var(--gradient-dark);
-  color: var(--color-white);
+  background: var(--theme-dark-gradient);
+  color: var(--theme-dark-text);
 }
 
 .cta-bg {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 20% 20%, rgb(10 108 244 / 35%), transparent 45%),
-    radial-gradient(circle at 80% 80%, rgb(7 204 186 / 25%), transparent 45%);
+    radial-gradient(circle at 20% 20%, var(--theme-dark-glow-a), transparent 45%),
+    radial-gradient(circle at 80% 80%, var(--theme-dark-glow-b), transparent 45%);
   pointer-events: none;
 }
 
@@ -24,9 +24,9 @@
   text-align: center;
 }
 
-.cta-title {
+.cta-title { max-width: 100%; overflow-wrap: anywhere; white-space: normal;
   margin-top: 1rem;
-  color: var(--color-white);
+  color: var(--theme-dark-text);
   font-size: clamp(2rem, 4.5vw, 3.5rem);
   line-height: 1.05;
 }
@@ -34,12 +34,12 @@
 .cta-lead {
   max-width: 52ch;
   margin: 1rem auto 2rem;
-  color: rgb(255 255 255 / 76%);
+  color: var(--theme-dark-muted);
   font-size: clamp(1rem, 1.4vw, 1.125rem);
 }
 
 .cta-note {
   margin-top: 1.25rem;
-  color: rgb(255 255 255 / 55%);
+  color: var(--theme-dark-muted);
   font-size: 0.8125rem;
 }

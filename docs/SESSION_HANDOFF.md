@@ -1,5 +1,34 @@
 # SESSION_HANDOFF.md
 
+## Última sesión (2026-12-21/23)
+- **Tipo:** limpieza profunda y segura (código muerto y estilos huérfanos).
+- **Hecho:** eliminados únicamente estilos CSS sin ninguna referencia en HTML/JS activo en `servicios.css` (bloques `service-feature-alt/grid/lead`, `service-art-lg`, `.svg-*`, 7 `@keyframes` y reglas `@media`/`reduced-motion` asociadas), `cards.css` (`.service-icon`), `contacto.css` (`.field-legend`) y `themes.css` (3 selectores huérfanos). 5.602 bytes recuperados. Sin archivos, carpetas ni dependencias retiradas; `playwright-smoke.spec.cjs` conservado por la regla «ante duda, conservar».
+- **Archivos:** `src/styles/pages/{servicios,contacto}.css`, `src/styles/components/cards.css`, `src/styles/themes.css`; memoria en `docs/` y `.ontek/memory/`.
+- **Validación:** `pnpm run lint` OK; `pnpm run build` OK; Playwright `servicios`+`contacto`+`smoke` 15/16 (único timeout transitorio de Contacto pasó aislado 1/1) y `themes` focal 2/2 OK.
+- **Pendiente/riesgos:** commit/push de cambios locales (incluye D-033/D-034); `home.spec.cjs` aún espera 5 pestañas móviles (ahora 6); `mobile-app.spec.cjs` con fallo previo del modal de Portafolio; **no desplegar**.
+
+## Última sesión (2026-12-20)
+- **Tipo:** corrección de contraste y consistencia visual global en los tres temas.
+- **Hecho:** tokens semánticos nuevos en `src/styles/themes.css` (superficies suaves, gradientes de texto, rejilla/brillo de Contacto, glows oscuros) y reglas de texto blanco en superficies oscuras. Contacto: `.contact-studio` con superficie clara/blanca en Original y Emerald (oscura en Black), formulario/tarjetas/iconos adaptados y hero intacto; `.contact-process` con títulos y descripciones blancos, números e iconos en acento de alto contraste. Tokenizados Servicios (paquetes, catálogo, beneficios, diálogo, tablas), Nosotros, Portafolio, Home, tipografía base, hero/CTA/proceso/tarjetas/estadísticas y `#facturador-open` sin `href` legible sin opacidad.
+- **Archivos:** `src/styles/themes.css`, `src/styles/base/typography.css`, `src/styles/pages/{contacto,servicios,nosotros,portafolio,herramientas-facturador}.css`, `src/styles/components/{cards,trust,stats,cta,process,hero}.css`, memoria en `docs/` y `.ontek/memory/`.
+- **Validación:** axe (solo color-contrast) 0 violaciones en 7 rutas × 3 temas; `pnpm run lint` OK; `pnpm run build` OK; Playwright focalizado 61/65: dos fallos transitorios (`themes` original Servicios y `nosotros` carga) pasan al repetirse aislados; dos fallos preexistentes de `home.spec.cjs` por expectativa obsoleta de 5 pestañas móviles (ahora 6). Capturas visuales revisadas en contacto y paquetes (Original/Emerald/Black).
+- **Riesgos/pendiente:** actualizar `home.spec.cjs` (5→6 pestañas) y `mobile-app.spec.cjs` (fallo previo del modal de Portafolio); commit/push de cambios locales; **no desplegar**.
+
+## Sesión anterior (2026-12-20)
+- **Tipo:** simplificación UI/UX del Facturador independiente.
+- **Hecho:** eliminado el hero azul y sus CTAs; la página abre directo en la herramienta con `h1` compacto «ONTEK Facturador». Header/footer globales pasan a markup estático compartido (sin placeholders). Formulario reorganizado en paneles `<details>/<summary>` (solo «Documento» abierto), campos exclusivos por modalidad ocultos y deshabilitados (`applyType()`), pagos ocultos en `quote`; eliminado el botón oculto «Enviar» y «Descargar PDF» es ahora `type="submit"` (wcag/h32). `header.js` marca la sección activa en rutas hijas, por lo que Herramientas queda activo en `/pages/herramientas/facturador/`.
+- **Archivos:** `pages/herramientas/facturador/index.html`, `src/styles/pages/herramientas-facturador.css`, `src/scripts/pages/herramientas-facturador.js`, `src/scripts/core/header.js`, `tests/e2e/facturador.spec.cjs`.
+- **Validación:** `pnpm run lint` OK; `pnpm run build` OK; Playwright `facturador.spec.cjs` + `herramientas.spec.cjs` con `--workers=1`: **9/9** OK. La prueba del facturador verifica hero ausente, 7 paneles plegables, campos `disabled` por modalidad sin datos residuales en `FormData`, pago oculto en cotización, descarga PDF y overflow móvil ≤2 px.
+- **Riesgos/pendiente:** commit/push de cambios locales; **no desplegar** en Hostinger. El motor de cálculo y la plantilla PDF no se modificaron.
+
+## Última sesión (2026-12-19)
+- **Tipo:** reestructuración de Herramientas, página independiente del Facturador, revisión de codificación y rediseño UI/UX del Facturador.
+- **Hecho:** `/pages/herramientas/` solo ofrece ONTEK Facturador; «Usar herramienta» abre `/pages/herramientas/facturador/` con formulario, vista previa, cálculos, logos y descarga PDF. Motor compartido en `src/scripts/tools/facturador/`; sin duplicación.
+- **Rediseño UI:** hoja exclusiva `src/styles/pages/herramientas-facturador.css`, hero compacto, secciones del formulario, sprite SVG inline con paths Remix Icon 4.9.1, vista previa fija en escritorio y pestañas accesibles en móvil (`data-active-tab`, roving tabindex). Se corrigieron favicons, manifest, Open Graph, fuentes woff2 y tildes del HTML. Lógica de cálculo y PDF sin cambios.
+- **Codificación:** diagnóstico real — los caracteres «ilegibles» vistos en consola eran fallback de codificación del terminal; el código web ya era UTF-8. Se quitó BOM solo en archivos web editados y se corrigió mojibake puntual en memoria. Sin conversión masiva.
+- **Validación:** `pnpm run lint` OK; `pnpm run build` OK; Playwright `herramientas.spec.cjs` + `facturador.spec.cjs` con `--workers=1`: **9/9** OK; verificación visual/temática adicional en 1440×900 y 390×844 (original, emerald, black): sin desbordamiento, 404 ni errores JS; pestañas móviles funcionales.
+- **Riesgos/pendiente:** confirmar textos kriol con hablante raizal; commit/push de cambios locales; **no desplegar** en Hostinger.
+
 ## Última sesión
 - **Fecha:** 2026-12-18
 - **Tipo:** Construcción de la página **Herramientas ONTEK** (`/pages/herramientas/`).

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es-CO" class="no-js">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="ONTEK Facturador: genera recibos, cuentas de cobro, cotizaciones y documentos turísticos en PDF desde tu navegador, sin instalar nada.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#1d63d8">
+    <meta name="author" content="ONTEK">
+    <title>ONTEK Facturador | Genera documentos en PDF | ONTEK</title>
+    <link rel="canonical" href="https://ontek.com.co/pages/herramientas/facturador/">
+    <link rel="alternate" hreflang="es-CO" href="https://ontek.com.co/pages/herramientas/facturador/">
+    <link rel="alternate" hreflang="x-default" href="https://ontek.com.co/pages/herramientas/facturador/">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ONTEK">
+    <meta property="og:title" content="ONTEK Facturador | Documentos en PDF">
+    <meta property="og:description" content="Crea documentos comerciales en PDF desde el navegador. Sin registro ni instalaciones.">
+    <meta property="og:url" content="https://ontek.com.co/pages/herramientas/facturador/">
+    <meta property="og:image" content="https://ontek.com.co/assets/brand/web/ontek-og-1200x630.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ONTEK Facturador | ONTEK">
+    <meta name="twitter:description" content="Genera documentos comerciales en PDF desde tu navegador.">
+    <meta name="twitter:image" content="https://ontek.com.co/assets/brand/web/ontek-og-1200x630.png">
+    <link rel="preload" href="/assets/fonts/poppins/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/poppins/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/src/styles/main.css">
+    <link rel="stylesheet" href="/src/styles/pages/herramientas.css">
+    <link rel="stylesheet" href="/src/styles/pages/herramientas-facturador.css">
+    <link rel="icon" type="image/png" href="/assets/brand/ontek-isotipo-color.png">
+    <link rel="apple-touch-icon" href="/assets/brand/web/ontek-isotipo-color-192.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <script src="/theme-init.js"></script>
+    <script>document.documentElement.classList.remove('no-js');</script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "ONTEK Facturador",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://ontek.com.co/pages/herramientas/facturador/",
+      "description": "Generador de documentos comerciales en PDF desde el navegador.",
+      "publisher": { "@type": "Organization", "name": "ONTEK", "url": "https://ontek.com.co" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "COP" }
+    }
+    </script>
+</head>
+
+<body class="page-herramientas page-facturador">
+    <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-doc" viewBox="0 0 24 24"><path d="M19 22H5C3.34315 22 2 20.6569 2 19V3C2 2.44772 2.44772 2 3 2H17C17.5523 2 18 2.44772 18 3V15H22V19C22 20.6569 20.6569 22 19 22ZM18 17V19C18 19.5523 18.4477 20 19 20C19.5523 20 20 19.5523 20 19V17H18ZM16 20V4H4V19C4 19.5523 4.44772 20 5 20H16ZM6 7H14V9H6V7ZM6 11H14V13H6V11ZM6 15H11V17H6V15Z"/></symbol>
+      <symbol id="i-issuer" viewBox="0 0 24 24"><path d="M5.23379 7.72989C6.65303 5.48625 9.15342 4 12.0002 4C14.847 4 17.3474 5.48625 18.7667 7.72989L20.4569 6.66071C18.6865 3.86199 15.5612 2 12.0002 2C8.43928 2 5.31393 3.86199 3.54356 6.66071L5.23379 7.72989ZM12.0002 20C9.15342 20 6.65303 18.5138 5.23379 16.2701L3.54356 17.3393C5.31393 20.138 8.43928 22 12.0002 22C15.5612 22 18.6865 20.138 20.4569 17.3393L18.7667 16.2701C17.3474 18.5138 14.847 20 12.0002 20ZM12 8C12.5523 8 13 8.44772 13 9C13 9.55228 12.5523 10 12 10C11.4477 10 11 9.55228 11 9C11 8.44772 11.4477 8 12 8ZM12 12C13.6569 12 15 10.6569 15 9C15 7.34315 13.6569 6 12 6C10.3431 6 9 7.34315 9 9C9 10.6569 10.3431 12 12 12ZM12 15C10.8954 15 10 15.8954 10 17H8C8 14.7909 9.79086 13 12 13C14.2091 13 16 14.7909 16 17H14C14 15.8954 13.1046 15 12 15ZM3 11C2.44772 11 2 11.4477 2 12C2 12.5523 2.44772 13 3 13C3.55228 13 4 12.5523 4 12C4 11.4477 3.55228 11 3 11ZM0 12C0 10.3431 1.34315 9 3 9C4.65685 9 6 10.3431 6 12C6 13.6569 4.65685 15 3 15C1.34315 15 0 13.6569 0 12ZM20 12C20 11.4477 20.4477 11 21 11C21.5523 11 22 11.4477 22 12C22 12.5523 21.5523 13 21 13C20.4477 13 20 12.5523 20 12ZM21 9C19.3431 9 18 10.3431 18 12C18 13.6569 19.3431 15 21 15C22.6569 15 24 13.6569 24 12C24 10.3431 22.6569 9 21 9Z"/></symbol>
+      <symbol id="i-client" viewBox="0 0 24 24"><path d="M20 22H18V20C18 18.3431 16.6569 17 15 17H9C7.34315 17 6 18.3431 6 20V22H4V20C4 17.2386 6.23858 15 9 15H15C17.7614 15 20 17.2386 20 20V22ZM12 13C8.68629 13 6 10.3137 6 7C6 3.68629 8.68629 1 12 1C15.3137 1 18 3.68629 18 7C18 10.3137 15.3137 13 12 13ZM12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z"/></symbol>
+      <symbol id="i-property" viewBox="0 0 24 24"><path d="M17.998 3C18.5503 3 18.998 3.44772 18.998 4V20C18.998 20.5523 18.5503 21 17.998 21H5.99805C5.44576 21 4.99805 20.5523 4.99805 20V4C4.99805 3.44772 5.44576 3 5.99805 3H17.998ZM16.998 5H6.99805V19H16.998V5ZM14.998 11V13H12.998V11H14.998Z"/></symbol>
+      <symbol id="i-tourism" viewBox="0 0 24 24"><path d="M15 1C15.5523 1 16 1.44772 16 2V7H17V6H19V7H20C20.5523 7 21 7.44772 21 8V20C21 20.5523 20.5523 21 20 21H19V22H17V21H7V22H5V21H4C3.44772 21 3 20.5523 3 20V8C3 7.44772 3.44772 7 4 7H5V6H7V7H8V2C8 1.44772 8.44772 1 9 1H15ZM19 9H5V19H19V9ZM9 10V18H7V10H9ZM13 10V18H11V10H13ZM17 10V18H15V10H17ZM14 3H10V7H14V3Z"/></symbol>
+      <symbol id="i-products" viewBox="0 0 24 24"><path d="M6.50488 2H17.5049C17.8196 2 18.116 2.14819 18.3049 2.4L21.0049 6V21C21.0049 21.5523 20.5572 22 20.0049 22H4.00488C3.4526 22 3.00488 21.5523 3.00488 21V6L5.70488 2.4C5.89374 2.14819 6.19013 2 6.50488 2ZM19.0049 8H5.00488V20H19.0049V8ZM18.5049 6L17.0049 4H7.00488L5.50488 6H18.5049ZM9.00488 10V12C9.00488 13.6569 10.348 15 12.0049 15C13.6617 15 15.0049 13.6569 15.0049 12V10H17.0049V12C17.0049 14.7614 14.7663 17 12.0049 17C9.24346 17 7.00488 14.7614 7.00488 12V10H9.00488Z"/></symbol>
+      <symbol id="i-values" viewBox="0 0 24 24"><path d="M12.0049 22.0027C6.48204 22.0027 2.00488 17.5256 2.00488 12.0027C2.00488 6.4799 6.48204 2.00275 12.0049 2.00275C17.5277 2.00275 22.0049 6.4799 22.0049 12.0027C22.0049 17.5256 17.5277 22.0027 12.0049 22.0027ZM12.0049 20.0027C16.4232 20.0027 20.0049 16.421 20.0049 12.0027C20.0049 7.58447 16.4232 4.00275 12.0049 4.00275C7.5866 4.00275 4.00488 7.58447 4.00488 12.0027C4.00488 16.421 7.5866 20.0027 12.0049 20.0027ZM8.50488 14.0027H14.0049C14.281 14.0027 14.5049 13.7789 14.5049 13.5027C14.5049 13.2266 14.281 13.0027 14.0049 13.0027H10.0049C8.62417 13.0027 7.50488 11.8835 7.50488 10.5027C7.50488 9.12203 8.62417 8.00275 10.0049 8.00275H11.0049V6.00275H13.0049V8.00275H15.5049V10.0027H10.0049C9.72874 10.0027 9.50488 10.2266 9.50488 10.5027C9.50488 10.7789 9.72874 11.0027 10.0049 11.0027H14.0049C15.3856 11.0027 16.5049 12.122 16.5049 13.5027C16.5049 14.8835 15.3856 16.0027 14.0049 16.0027H13.0049V18.0027H11.0049V16.0027H8.50488V14.0027Z"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12.0003 3C17.3924 3 21.8784 6.87976 22.8189 12C21.8784 17.1202 17.3924 21 12.0003 21C6.60812 21 2.12215 17.1202 1.18164 12C2.12215 6.87976 6.60812 3 12.0003 3ZM12.0003 19C16.2359 19 19.8603 16.052 20.7777 12C19.8603 7.94803 16.2359 5 12.0003 5C7.7646 5 4.14022 7.94803 3.22278 12C4.14022 16.052 7.7646 19 12.0003 19ZM12.0003 16.5C9.51498 16.5 7.50026 14.4853 7.50026 12C7.50026 9.51472 9.51498 7.5 12.0003 7.5C14.4855 7.5 16.5003 9.51472 16.5003 12C16.5003 14.4853 14.4855 16.5 12.0003 16.5ZM12.0003 14.5C13.381 14.5 14.5003 13.3807 14.5003 12C14.5003 10.6193 13.381 9.5 12.0003 9.5C10.6196 9.5 9.50026 10.6193 9.50026 12C9.50026 13.3807 10.6196 14.5 12.0003 14.5Z"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M13 10H18L12 16L6 10H11V3H13V10ZM4 19H20V12H22V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V12H4V19Z"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M13 14H11C7.54202 14 4.53953 15.9502 3.03239 18.8107C3.01093 18.5433 3 18.2729 3 18C3 12.4772 7.47715 8 13 8V2.5L23.5 11L13 19.5V14ZM11 12H15V15.3078L20.3214 11L15 6.69224V10H13C10.5795 10 8.41011 11.0749 6.94312 12.7735C8.20873 12.2714 9.58041 12 11 12Z"/></symbol>
+      <symbol id="i-add" viewBox="0 0 24 24"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M17 6H22V8H20V21C20 21.5523 19.5523 22 19 22H5C4.44772 22 4 21.5523 4 21V8H2V6H7V3C7 2.44772 7.44772 2 8 2H16C16.5523 2 17 2.44772 17 3V6ZM18 8H6V20H18V8ZM9 11H11V17H9V11ZM13 11H15V17H13V11ZM9 4V6H15V4H9Z"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 1L20.2169 2.82598C20.6745 2.92766 21 3.33347 21 3.80217V13.7889C21 15.795 19.9974 17.6684 18.3282 18.7812L12 23L5.6718 18.7812C4.00261 17.6684 3 15.795 3 13.7889V3.80217C3 3.33347 3.32553 2.92766 3.78307 2.82598L12 1ZM12 3.04879L5 4.60434V13.7889C5 15.1263 5.6684 16.3752 6.7812 17.1171L12 20.5963L17.2188 17.1171C18.3316 16.3752 19 15.1263 19 13.7889V4.60434L12 3.04879ZM16.4524 8.22183L17.8666 9.63604L11.5026 16L7.25999 11.7574L8.67421 10.3431L11.5019 13.1709L16.4524 8.22183Z"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M14 4.4375C15.3462 4.4375 16.4375 3.34619 16.4375 2H17.5625C17.5625 3.34619 18.6538 4.4375 20 4.4375V5.5625C18.6538 5.5625 17.5625 6.65381 17.5625 8H16.4375C16.4375 6.65381 15.3462 5.5625 14 5.5625V4.4375ZM1 11C4.31371 11 7 8.31371 7 5H9C9 8.31371 11.6863 11 15 11V13C11.6863 13 9 15.6863 9 19H7C7 15.6863 4.31371 13 1 13V11ZM4.87601 12C6.18717 12.7276 7.27243 13.8128 8 15.124 8.72757 13.8128 9.81283 12.7276 11.124 12 9.81283 11.2724 8.72757 10.1872 8 8.87601 7.27243 10.1872 6.18717 11.2724 4.87601 12ZM17.25 14C17.25 15.7949 15.7949 17.25 14 17.25V18.75C15.7949 18.75 17.25 20.2051 17.25 22H18.75C18.75 20.2051 20.2051 18.75 22 18.75V17.25C20.2051 17.25 18.75 15.7949 18.75 14H17.25Z"/></symbol>
+      <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M5 4H15V8H19V20H5V4ZM3.9985 2C3.44749 2 3 2.44405 3 2.9918V21.0082C3 21.5447 3.44476 22 3.9934 22H20.0066C20.5551 22 21 21.5489 21 20.9925L20.9997 7L16 2H3.9985ZM10.4999 7.5C10.4999 9.07749 10.0442 10.9373 9.27493 12.6534C8.50287 14.3757 7.46143 15.8502 6.37524 16.7191L7.55464 18.3321C10.4821 16.3804 13.7233 15.0421 16.8585 15.49L17.3162 13.5513C14.6435 12.6604 12.4999 9.98994 12.4999 7.5H10.4999ZM11.0999 13.4716C11.3673 12.8752 11.6042 12.2563 11.8037 11.6285C12.2753 12.3531 12.8553 13.0182 13.5101 13.5953C12.5283 13.7711 11.5665 14.0596 10.6352 14.4276C10.7999 14.1143 10.9551 13.7948 11.0999 13.4716Z"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M10 6V8H5V19H16V14H18V20C18 20.5523 17.5523 21 17 21H4C3.44772 21 3 20.5523 3 20V7C3 6.44772 3.44772 6 4 6H10ZM21 3V11H19L18.9999 6.413L11.2071 14.2071L9.79289 12.7929L17.5849 5H13V3H21Z"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M21 6.75736L19 8.75736V4H10V9H5V20H19V17.2426L21 15.2426V21.0082C21 21.556 20.5551 22 20.0066 22H3.9934C3.44476 22 3 21.5501 3 20.9932V8L9.00319 2H19.9978C20.5513 2 21 2.45531 21 2.9918V6.75736ZM21.7782 8.80761L23.1924 10.2218L15.4142 18L13.9979 17.9979L14 16.5858L21.7782 8.80761Z"/></symbol>
+    </svg>
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="ONTEK, ir al inicio">
+          <img class="brand-logo" src="/assets/brand/web/ontek-logo-horizontal-blanco-320.png" alt="ONTEK" width="320" height="107" fetchpriority="high">
+        </a>
+
+        <nav class="nav" id="primary-nav" aria-label="Navegación principal" data-nav>
+          <ul class="nav-list">
+            <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="/pages/servicios/">Servicios</a></li>
+            <li class="nav-item"><a class="nav-link" href="/pages/portafolio/">Portafolio</a></li>
+            <li class="nav-item"><a class="nav-link" href="/pages/herramientas/" aria-current="page">Herramientas</a></li>
+            <li class="nav-item"><a class="nav-link" href="/pages/nosotros/">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="/pages/contacto/">Contacto</a></li>
+            <li class="nav-item nav-item-cta"><a class="btn btn-primary" href="/pages/contacto/#formulario-contacto">Solicitar cotización</a></li>
+          </ul>
+        </nav>
+
+        <a class="btn btn-primary header-cta" href="/pages/contacto/#formulario-contacto">Solicitar cotización</a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú" data-nav-toggle>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+    </header>
+    <div class="page-ambient" aria-hidden="true"><span class="page-ambient-orb page-ambient-orb-a"></span><span class="page-ambient-orb page-ambient-orb-b"></span></div>
+
+    <main id="contenido" tabindex="-1">
+      <section class="facturador-app" id="facturador" aria-labelledby="facturador-title">
+        <div class="container">
+          <div class="facturador-toolbar">
+            <h1 class="facturador-title" id="facturador-title">ONTEK Facturador</h1>
+            <div class="facturador-toolbar-actions">
+              <div class="facturador-tabs" role="tablist" aria-label="Vistas del facturador">
+                <button type="button" class="facturador-tab" id="facturador-tab-form" role="tab" aria-selected="true" aria-controls="facturador-form" data-facturador-tab="form">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-edit"></use></svg>
+                  <span>Formulario</span>
+                </button>
+                <button type="button" class="facturador-tab" id="facturador-tab-preview" role="tab" aria-selected="false" aria-controls="facturador-preview-panel" tabindex="-1" data-facturador-tab="preview">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg>
+                  <span>Vista previa</span>
+                </button>
+              </div>
+              <button type="button" id="facturador-example" class="btn btn-secondary facturador-example">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sparkle"></use></svg>
+                Cargar ejemplo
+              </button>
+            </div>
+          </div>
+
+          <div class="facturador-workspace" data-facturador-workspace>
+            <div class="facturador-form-col">
+              <form id="facturador-form" class="facturador-form" autocomplete="off" novalidate>
+                <details class="facturador-panel" open>
+                  <summary class="facturador-panel-head">
+                    <span class="facturador-panel-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-doc"></use></svg></span>
+                    <span class="facturador-panel-copy">
+                      <span class="facturador-panel-title">Documento</span>
+                      <span class="facturador-panel-desc">Elige el tipo de documento y sus datos básicos.</span>
+                    </span>
+                    <span class="facturador-panel-chevron" aria-hidden="true"></span>
+                  </summary>
+                  <div class="facturador-panel-body">
+                    <div class="facturador-grid">
+                      <label class="facturador-field facturador-wide">
+                        <span class="facturador-field-label">Tipo de documento</span>
+                        <select name="type" id="document-type" class="facturador-input"></select>
+                      </label>
+                      <label class="facturador-field">
+                        <span class="facturador-field-label">Número</span>
+                        <input name="number" type="text" class="facturador-input" maxlength="35" placeholder="0001">
+                      </label>
+                      <label class="facturador-field">
+                        <span class="facturador-field-label">Fecha de expedición</span>
+                        <input type="date" name="issueDate" class="facturador-input" required>
+                      </label>
+                      <label class="facturador-field">
+                        <span class="facturador-field-label">Moneda</span>
+                        <select name="currency" class="facturador-input"><option>COP</option><option>USD</option><option>EUR</option></select>
+                      </label>
+                      <label class="facturador-field">
+                        <span class="facturador-field-label">Idioma del PDF</span>
+                        <select name="language" class="facturador-input"><option value="es">Español</option><option value="en">Inglés</option></select>
+                      </label>
+                      <label class="facturador-field facturador-wide" data-types="collection quote">
+                        <span class="facturador-field-label">Vencimiento / vigencia</span>
+                        <input name="dueDate" type="date" class="facturador-input">
+                      </label>
+                    </div>
+                  </div>
+                </details>
+
+                <details class="facturador-panel">
+                  <summary class="facturador-panel-head">
+                    <span class="facturador-panel-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-issuer"></use></svg></span>
+                    <span class="facturador-panel-copy">
+                      <span class="facturador-panel-title">Emisor</span>
+                      <span class="facturador-panel-desc">Datos de quien emite el documento.</span>
+                    </span>
+                    <span class="facturador-panel-chevron" aria-hidden="true"></span>
+                  </summary>
+                  <div class="facturador-panel-body">
+                    <div class="facturador-grid">
+                      <label class="facturador-field facturador-wide">
+                        <span class="facturador-field-label">Nombre o razón social</span>
+                        <input name="issuer.name" type="text" class="facturador-input" maxlength="100" required>
+                      </label>
+                      <label class="facturador-field">
+                        <span class="facturador-field-label">CC/NIT</span>
+                        <input name="issuer.id" type="text" class="facturador-input" maxlength="50">
+                      </label>
+                      <label class="facturador-field">
+                        <span class="facturador-field-label">Teléfono</span>
+                        <input name="issuer.phone" class="facturador-input" maxlength="50" type="tel">
+                      </label>
+                      <label class="facturador-field">
+                        <span class="facturador-field-label">Correo</span>
+                        <input name="issuer.email" class="facturador-input" maxlength="100" type="email">
+                      </label>
+                      <label class="facturador-field">
+                        <span class="facturador-field-label">Ciudad y país</span>
+                        <input name="issuer.city" type="text" class="facturador-input" maxlength="80">
+                      </label>
+                      <label class="facturador-field facturador-wide">
+                        <span class="facturador-field-label">Dirección</span>
+                        <input name="issuer.address" type="text" class="facturador-input" maxlength="140">
+                      </label>
+                      <div class="facturador-field facturador-wide facturador-logo-field">
+                        <label class="facturador-field-label" for="facturador-logo">Logo (PNG/JPG, opcional)</label>
+                        <div class="facturador-logo-row">
+                          <input id="facturador-logo" type="file" accept="image/png,image/jpeg" class="facturador-input facturador-file-input">
+                          <button type="button" id="facturador-clear-logo" class="btn btn-secondary facturador-inline-btn">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"></use></svg>
+                            Quitar logo
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+
+                <details class="facturador-panel">
+                  <summary class="facturador-panel-head">
+                    <span class="facturador-panel-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-client"></use></svg></span>
+                    <span class="facturador-panel-copy">
+                      <span class="facturador-panel-title">Cliente</span>
+                      <span class="facturador-panel-desc">Datos de quien recibe el documento.</span>
+                    </span>
+                    <span class="facturador-panel-chevron" aria-hidden="true"></span>
+                  </summary>
+                  <div class="facturador-panel-body">
+                    <div class="facturador-grid">
+                      <label class="facturador-field facturador-wide">
+                        <span class="facturador-field-label">Nombre o razón social</span>
+                        <input name="client.name" type="text" class="facturador-input" maxlength="100" required>
+                      </label>
+                      <label class="facturador-field">
+                        <span class="facturador-field-label">CC/NIT</span>
+                        <input name="client.id" type="text" class="facturador-input" maxlength="50">
+                      </label>
+                      <label class="facturador-field">
+                        <span class="facturador-field-label">Teléfono</span>
+                        <input name="client.phone" class="facturador-input" maxlength="50" type="tel">
+                      </label>
+                      <label class="facturador-field">
+                        <span class="facturador-field-label">Correo</span>
+                        <input name="client.email" class="facturador-input" maxlength="100" type="email">
+                      </label>
+                      <label class="facturador-field">
+                        <span class="facturador-field-label">Ciudad y país</span>
+                        <input name="client.city" type="text" class="facturador-input" maxlength="80">
+                      </label>
+                      <label class="facturador-field facturador-wide">
+                        <span class="facturador-field-label">Dirección</span>
+                        <input name="client.address" type="text" class="facturador-input" maxlength="140">
+                      </label>
+                    </div>
+                  </div>
+                </details>
+
+                <details class="facturador-panel" data-types="rental">
+                  <summary class="facturador-panel-head">
+                    <span class="facturador-panel-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-property"></use></svg></span>
+                    <span class="facturador-panel-copy">
+                      <span class="facturador-panel-title">Inmueble</span>
+                      <span class="facturador-panel-desc">Datos del arrendamiento, si aplica.</span>
+                    </span>
+                    <span class="facturador-panel-chevron" aria-hidden="true"></span>
+                  </summary>
+                  <div class="facturador-panel-body">
+                    <div class="facturador-grid">
+                      <label class="facturador-field facturador-wide">
+                        <span class="facturador-field-label">Dirección del inmueble</span>
+                        <input name="property" type="text" class="facturador-input" maxlength="180">
+                      </label>
+                      <label class="facturador-field facturador-wide">
+                        <span class="facturador-field-label">Período del arrendamiento</span>
+                        <input name="period" type="text" class="facturador-input" maxlength="80">
+                      </label>
+                    </div>
+                  </div>
+                </details>
+
+                <details class="facturador-panel" data-types="tourism">
+                  <summary class="facturador-panel-head">
+                    <span class="facturador-panel-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tourism"></use></svg></span>
+                    <span class="facturador-panel-copy">
+                      <span class="facturador-panel-title">Servicio turístico</span>
+                      <span class="facturador-panel-desc">Detalles de la reserva o actividad.</span>
+                    </span>
+                    <span class="facturador-panel-chevron" aria-hidden="true"></span>
+                  </summary>
+                  <div class="facturador-panel-body">
+                    <div class="facturador-grid">
+                      <label class="facturador-field">
+                        <span class="facturador-field-label">RNT</span>
+                        <input name="rnt" type="text" class="facturador-input" maxlength="40">
+                      </label>
+                      <label class="facturador-field">
+                        <span class="facturador-field-label">Referencia del servicio</span>
+                        <input name="booking" type="text" class="facturador-input" maxlength="50">
+                      </label>
+                      <label class="facturador-field">
+                        <span class="facturador-field-label">Fecha del servicio</span>
+                        <input name="serviceStart" type="date" class="facturador-input">
+                      </label>
+                      <label class="facturador-field">
+                        <span class="facturador-field-label">Hora de inicio</span>
+                        <input name="startTime" type="time" class="facturador-input">
+                      </label>
+                      <label class="facturador-field">
+                        <span class="facturador-field-label">Fecha de finalización / devolución</span>
+                        <input name="serviceEnd" type="date" class="facturador-input">
+                      </label>
+                      <label class="facturador-field">
+                        <span class="facturador-field-label">Hora final</span>
+                        <input name="endTime" type="time" class="facturador-input">
+                      </label>
+                      <label class="facturador-field facturador-wide">
+                        <span class="facturador-field-label">Punto de encuentro o entrega</span>
+                        <input name="meetingPoint" type="text" class="facturador-input" maxlength="150">
+                      </label>
+                      <label class="facturador-field">
+                        <span class="facturador-field-label">Adultos (opcional)</span>
+                        <input name="adults" type="number" min="0" max="99999" step="1" class="facturador-input">
+                      </label>
+                      <label class="facturador-field">
+                        <span class="facturador-field-label">Niños (opcional)</span>
+                        <input name="children" type="number" min="0" max="99999" step="1" class="facturador-input">
+                      </label>
+                    </div>
+                  </div>
+                </details>
+
+                <details class="facturador-panel">
+                  <summary class="facturador-panel-head">
+                    <span class="facturador-panel-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-products"></use></svg></span>
+                    <span class="facturador-panel-copy">
+                      <span class="facturador-panel-title">Productos o servicios</span>
+                      <span class="facturador-panel-desc">Agrega cada concepto con su cantidad y valor.</span>
+                    </span>
+                    <span class="facturador-panel-chevron" aria-hidden="true"></span>
+                  </summary>
+                  <div class="facturador-panel-body">
+                    <div id="facturador-lines" class="facturador-lines"></div>
+                    <div class="facturador-panel-foot">
+                      <button id="facturador-add-line" class="btn btn-secondary facturador-add-line" type="button">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-add"></use></svg>
+                        Agregar concepto
+                      </button>
+                    </div>
+                  </div>
+                </details>
+
+                <details class="facturador-panel">
+                  <summary class="facturador-panel-head">
+                    <span class="facturador-panel-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-values"></use></svg></span>
+                    <span class="facturador-panel-copy">
+                      <span class="facturador-panel-title">Valores y observaciones</span>
+                      <span class="facturador-panel-desc">Descuentos, pago y notas para el documento.</span>
+                    </span>
+                    <span class="facturador-panel-chevron" aria-hidden="true"></span>
+                  </summary>
+                  <div class="facturador-panel-body">
+                    <div class="facturador-grid">
+                      <label class="facturador-field">
+                        <span class="facturador-field-label">Tipo de descuento</span>
+                        <select name="discountType" class="facturador-input"><option value="percent">Porcentaje (%)</option><option value="fixed">Valor fijo</option></select>
+                      </label>
+                      <label class="facturador-field">
+                        <span class="facturador-field-label">Descuento</span>
+                        <input name="discount" type="number" min="0" step="0.01" value="0" class="facturador-input">
+                      </label>
+                      <div class="facturador-wide facturador-payment" id="facturador-payment" data-types="rental commerce collection tourism">
+                        <label class="facturador-field">
+                          <span class="facturador-field-label">Valor recibido</span>
+                          <input name="received" type="number" min="0" step="0.01" value="0" class="facturador-input">
+                        </label>
+                        <label class="facturador-field">
+                          <span class="facturador-field-label">Medio de pago</span>
+                          <input name="paymentMethod" type="text" maxlength="40" class="facturador-input" placeholder="Efectivo, transferencia">
+                        </label>
+                        <label class="facturador-field">
+                          <span class="facturador-field-label">Fecha de pago</span>
+                          <input type="date" name="paymentDate" class="facturador-input">
+                        </label>
+                      </div>
+                      <label class="facturador-field facturador-wide">
+                        <span class="facturador-field-label">Observaciones</span>
+                        <textarea name="notes" maxlength="900" rows="3" class="facturador-input"></textarea>
+                      </label>
+                      <label class="facturador-field facturador-wide">
+                        <span class="facturador-field-label">Mensaje al pie (opcional)</span>
+                        <input name="footer" type="text" class="facturador-input" maxlength="180">
+                      </label>
+                      <label class="facturador-check facturador-wide">
+                        <input name="signature" type="checkbox" checked>
+                        <span>Incluir espacio para la firma</span>
+                      </label>
+                    </div>
+                  </div>
+                </details>
+
+                <div class="facturador-submit">
+                  <div class="facturador-feedback">
+                    <output id="facturador-total" class="facturador-total" aria-live="polite"></output>
+                    <p id="facturador-status" class="facturador-status" role="status" aria-live="polite">Completa los datos requeridos.</p>
+                  </div>
+                  <div class="facturador-actions">
+                    <button type="submit" id="facturador-download" class="btn btn-primary" disabled>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg>
+                      Descargar PDF
+                    </button>
+                    <button type="button" id="facturador-share" class="btn btn-secondary" disabled>
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-share"></use></svg>
+                      Compartir PDF
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <section class="facturador-preview" id="facturador-preview-panel" aria-labelledby="facturador-preview-title">
+              <div class="facturador-preview-head">
+                <div class="facturador-panel-head facturador-preview-title-wrap">
+                  <span class="facturador-panel-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pdf"></use></svg></span>
+                  <div class="facturador-panel-copy">
+                    <h3 class="facturador-panel-title" id="facturador-preview-title">Vista previa</h3>
+                    <p class="facturador-panel-desc">Tu documento se actualiza automáticamente.</p>
+                  </div>
+                </div>
+                <a id="facturador-open" class="facturador-open">
+                  Abrir PDF
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"></use></svg>
+                </a>
+              </div>
+              <div class="facturador-preview-stage">
+                <div id="facturador-preview-empty" class="facturador-preview-empty">
+                  <span class="facturador-preview-empty-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pdf"></use></svg></span>
+                  <p>Completa el emisor, cliente y al menos un concepto para visualizar el documento.</p>
+                </div>
+                <iframe id="facturador-preview" class="facturador-preview-frame" title="Documento PDF generado" hidden></iframe>
+              </div>
+              <p class="facturador-hint">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg>
+                <span>El documento se procesa en este navegador. Si el visor de tu dispositivo no muestra el PDF, descárgalo o ábrelo directamente.</span>
+              </p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <template id="facturador-line-template">
+        <div class="facturador-line">
+          <div class="facturador-line-head">
+            <span class="facturador-line-label">Concepto</span>
+            <button type="button" class="facturador-remove" data-remove-line>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"></use></svg>
+              Eliminar concepto
+            </button>
+          </div>
+          <label class="facturador-field">
+            <span class="facturador-field-label">Descripción</span>
+            <textarea data-field="description" class="facturador-input" maxlength="500" rows="2"></textarea>
+          </label>
+          <div class="facturador-grid facturador-line-values">
+            <label class="facturador-field">
+              <span class="facturador-field-label">Cantidad</span>
+              <input data-field="quantity" type="number" min="0.001" step="0.001" value="1" class="facturador-input">
+            </label>
+            <label class="facturador-field">
+              <span class="facturador-field-label">Unidad</span>
+              <input data-field="unit" type="text" class="facturador-input" maxlength="20" placeholder="Persona, día">
+            </label>
+            <label class="facturador-field">
+              <span class="facturador-field-label">Valor unitario</span>
+              <input data-field="unitPrice" type="number" min="0" step="0.01" class="facturador-input">
+            </label>
+          </div>
+        </div>
+      </template>
+    </main>
+
+    <footer class="site-footer" id="contacto">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="ONTEK, ir al inicio">
+            <img class="brand-logo" src="/assets/brand/web/ontek-logo-horizontal-blanco-320.png" alt="ONTEK" width="320" height="107" loading="lazy">
+          </a>
+          <p class="footer-desc">Estudio digital en San Andrés, Colombia. Creamos software, sitios web y diseño digital para proyectos que quieren crecer.</p>
+        </div>
+
+        <nav class="footer-col" aria-label="Navegación del pie de página">
+          <h2 class="footer-title">Navegación</h2>
+          <ul class="footer-list">
+            <li><a class="footer-link" href="/">Inicio</a></li>
+            <li><a class="footer-link" href="/pages/servicios/">Servicios</a></li>
+            <li><a class="footer-link" href="/pages/portafolio/">Portafolio</a></li>
+            <li><a class="footer-link" href="/pages/herramientas/" aria-current="page">Herramientas</a></li>
+            <li><a class="footer-link" href="/pages/nosotros/">Nosotros</a></li>
+            <li><a class="footer-link" href="/pages/contacto/">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h2 class="footer-title">Servicios</h2>
+          <ul class="footer-list">
+            <li><a class="footer-link" href="/pages/servicios/#desarrollo-software">Desarrollo de software</a></li>
+            <li><a class="footer-link" href="/pages/servicios/#diseno-web">Diseño y desarrollo web</a></li>
+            <li><a class="footer-link" href="/pages/servicios/#diseno-grafico">Diseño gráfico digital</a></li>
+            <li><a class="footer-link" href="/pages/servicios/#folletos-pdf">Folletos y portafolios PDF</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-title">Contacto</h2>
+          <ul class="footer-list">
+            <li>San Andrés Islas, Colombia</li>
+            <li>Canales oficiales: próximamente.</li>
+            <li><a class="footer-link" href="/pages/contacto/#formulario-contacto">Solicitar cotización</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p class="footer-copy">© <span data-year>2026</span> ONTEK. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+    <script type="module" src="/src/scripts/pages/herramientas-facturador-page.js"></script>
+</body>
+</html>

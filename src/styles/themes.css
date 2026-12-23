@@ -49,6 +49,15 @@
   --theme-dark-text: var(--color-white);
   --theme-dark-muted: rgb(255 255 255 / 78%);
 
+  /* Superficies suaves, texto destacado y decoración */
+  --theme-surface-gradient: linear-gradient(180deg, var(--theme-surface), var(--theme-surface-alt));
+  --theme-card-gradient: linear-gradient(120deg, var(--theme-surface), var(--theme-surface-alt));
+  --theme-text-gradient: linear-gradient(120deg, var(--color-royal-blue), var(--color-teal));
+  --theme-studio-grid: rgb(13 82 226 / 5%);
+  --theme-decor-glow-opacity: 0.16;
+  --theme-dark-glow-a: rgb(10 108 244 / 42%);
+  --theme-dark-glow-b: rgb(7 204 186 / 30%);
+
   /* Contadores */
   --theme-counter-bg: var(--color-snow);
   --theme-counter-text: var(--color-midnight-navy);
@@ -116,6 +125,15 @@
   --theme-dark-gradient: linear-gradient(135deg, #022c22 0%, #065f46 100%);
   --theme-dark-text: #fff;
   --theme-dark-muted: rgb(236 253 245 / 82%);
+
+  /* Superficies suaves, texto destacado y decoración */
+  --theme-surface-gradient: linear-gradient(180deg, var(--theme-surface), var(--theme-surface-alt));
+  --theme-card-gradient: linear-gradient(120deg, var(--theme-surface), var(--theme-surface-alt));
+  --theme-text-gradient: linear-gradient(120deg, #047857, #0f766e);
+  --theme-studio-grid: rgb(4 120 87 / 6%);
+  --theme-decor-glow-opacity: 0.14;
+  --theme-dark-glow-a: rgb(52 211 153 / 32%);
+  --theme-dark-glow-b: rgb(4 120 87 / 36%);
 
   /* Contadores */
   --theme-counter-bg: #e8f5ef;
@@ -185,6 +203,15 @@
   --theme-dark-text: #f5f9ff;
   --theme-dark-muted: rgb(213 226 245 / 82%);
 
+  /* Superficies suaves, texto destacado y decoración */
+  --theme-surface-gradient: linear-gradient(180deg, var(--theme-surface), var(--theme-surface-alt));
+  --theme-card-gradient: linear-gradient(120deg, var(--theme-surface), var(--theme-surface-alt));
+  --theme-text-gradient: linear-gradient(120deg, var(--color-cyan), var(--color-mint-green));
+  --theme-studio-grid: rgb(255 255 255 / 4%);
+  --theme-decor-glow-opacity: 0.4;
+  --theme-dark-glow-a: rgb(34 211 238 / 30%);
+  --theme-dark-glow-b: rgb(94 234 212 / 18%);
+
   /* Contadores */
   --theme-counter-bg: #141d2c;
   --theme-counter-text: #fff;
@@ -217,6 +244,7 @@ html[data-theme] body {
 [data-theme] .conditions-section,
 [data-theme] .section-trust,
 [data-theme] .section-stats,
+[data-theme] .contact-studio,
 [data-theme] .contact-form-panel,
 [data-theme] .compare-scroll,
 [data-theme] .service-dialog,
@@ -238,7 +266,6 @@ html[data-theme] body {
 [data-theme] .contact-info-title,
 [data-theme] .stat-label,
 [data-theme] .field label,
-[data-theme] .field-legend,
 [data-theme] .settings-label,
 [data-theme] .settings-title,
 [data-theme] .service-dialog-title {
@@ -249,9 +276,14 @@ html[data-theme] body {
 [data-theme] .page-hero,
 [data-theme] .section-dark,
 [data-theme] .section-cta,
+[data-theme] .packages-section,
 [data-theme] .audience-card,
 [data-theme] .process-card {
   background: var(--theme-dark-gradient);
+  color: var(--theme-dark-text);
+}
+
+[data-theme] :is(.hero, .page-hero, .section-dark, .section-cta, .packages-section, .audience-card, .process-card, .service-card, .story-card) :is(h1, h2, h3, h4) {
   color: var(--theme-dark-text);
 }
 
@@ -259,6 +291,9 @@ html[data-theme] body {
 [data-theme] .page-hero-title,
 [data-theme] .cta-title,
 [data-theme] .process-title,
+[data-theme] .process-card-title,
+[data-theme] .package-name,
+[data-theme] .service-title,
 [data-theme] .audience-title,
 [data-theme] .section-title-light,
 [data-theme] .section-dark h1,
@@ -271,7 +306,6 @@ html[data-theme] body {
 }
 
 [data-theme] .section-lead:not(.section-lead-light),
-[data-theme] .service-text,
 [data-theme] .benefit-text,
 [data-theme] .trust-text,
 [data-theme] .project-desc,
@@ -290,7 +324,9 @@ html[data-theme] body {
 [data-theme] .cta-lead,
 [data-theme] .cta-note,
 [data-theme] .audience-text,
-[data-theme] .process-text {
+[data-theme] .process-text,
+[data-theme] .process-card-text,
+[data-theme] .service-text {
   color: var(--theme-dark-muted);
 }
 
@@ -349,7 +385,10 @@ html[data-theme] body {
   color: var(--theme-accent);
 }
 
-[data-theme] .service-link,
+[data-theme] .service-link {
+  color: var(--theme-icon-dark);
+}
+
 [data-theme] .service-dialog-price {
   color: var(--theme-link);
 }
@@ -374,10 +413,10 @@ html[data-theme] body {
   color: var(--theme-icon);
 }
 
-[data-theme] .service-icon,
 [data-theme] .service-link .icon,
 [data-theme] .floating-card .icon,
 [data-theme] .process-icon,
+[data-theme] .process-index,
 [data-theme] .package-icon,
 [data-theme] .story-fact-icon,
 [data-theme] .essence-icon,
@@ -557,7 +596,6 @@ html[data-theme] .mobile-tab.is-active .mobile-tab-icon {
   color: var(--theme-page-text);
 }
 
-[data-theme] .service-dialog-backdrop,
 [data-theme] .service-dialog-close,
 [data-theme] .service-dialog-list li {
   border-color: var(--theme-border);
@@ -634,4 +672,131 @@ html[data-theme] .mobile-tab.is-active .mobile-tab-icon {
 
 [data-theme] .ai-suggestion {
   color: var(--theme-chat-text);
+}
+
+/* Contacto: estudio de formulario, proceso y FAQ sobre superficies del tema. */
+[data-theme] .contact-studio .eyebrow {
+  color: var(--theme-primary);
+}
+
+[data-theme] .contact-intro-title {
+  color: var(--theme-heading);
+}
+
+[data-theme] .contact-intro-title .text-gradient {
+  color: var(--theme-primary);
+}
+
+[data-theme] .contact-intro-lead {
+  color: var(--theme-muted);
+}
+
+[data-theme] .contact-info-card {
+  border-color: var(--theme-card-border);
+  background: var(--theme-surface-alt);
+  color: var(--theme-page-text);
+}
+
+[data-theme] .contact-info-card:hover {
+  border-color: var(--theme-primary);
+  background: var(--theme-surface-alt);
+}
+
+[data-theme] .contact-info-icon {
+  border-color: var(--theme-border);
+  background: var(--theme-primary-soft);
+  color: var(--theme-icon);
+}
+
+[data-theme] .contact-info-title {
+  color: var(--theme-heading);
+}
+
+[data-theme] .contact-response-note {
+  border-top-color: var(--theme-border);
+  color: var(--theme-muted);
+}
+
+[data-theme] .contact-response-note .icon {
+  color: var(--theme-icon);
+}
+
+[data-theme] .contact-studio-bg {
+  background:
+    radial-gradient(circle at 12% 8%, var(--theme-primary-soft), transparent 46%),
+    radial-gradient(circle at 88% 82%, var(--theme-accent-soft), transparent 48%);
+}
+
+[data-theme] .contact-studio-bg::after {
+  background-image:
+    linear-gradient(var(--theme-studio-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--theme-studio-grid) 1px, transparent 1px);
+}
+
+[data-theme] .contact-studio-glow {
+  opacity: var(--theme-decor-glow-opacity);
+}
+
+[data-theme] .contact-form-panel {
+  border-color: var(--theme-card-border);
+  background: var(--theme-card-bg);
+  color: var(--theme-page-text);
+}
+
+[data-theme] .contact-selection {
+  border-color: var(--theme-border);
+  background: linear-gradient(135deg, var(--theme-primary-soft), var(--theme-accent-soft));
+}
+
+[data-theme] .contact-selection-price {
+  color: var(--theme-page-text);
+}
+
+[data-theme] .form-status.is-info {
+  border-color: var(--theme-border);
+  background: var(--theme-primary-soft);
+  color: var(--theme-heading);
+}
+
+[data-theme] .process-card {
+  border-color: var(--theme-glass-border);
+}
+
+[data-theme] .process-card:hover {
+  border-color: var(--theme-accent);
+}
+
+[data-theme] .process-card-title {
+  color: var(--theme-dark-text);
+}
+
+[data-theme] .process-card-text {
+  color: var(--theme-dark-muted);
+}
+
+[data-theme] .process-index {
+  color: var(--theme-accent);
+}
+
+[data-theme] .process-icon {
+  border: 1px solid var(--theme-glass-border);
+  background: var(--theme-accent-soft);
+  color: var(--theme-icon-dark);
+}
+
+[data-theme] .contact-process-grid::before {
+  border-top-color: var(--theme-border);
+}
+
+[data-theme] .faq-item[open] {
+  border-color: var(--theme-primary);
+}
+
+[data-theme] .faq-item summary::after {
+  border-right-color: var(--theme-primary);
+  border-bottom-color: var(--theme-primary);
+}
+
+[data-theme] .faq-item summary:focus-visible {
+  outline-color: var(--theme-focus);
 }

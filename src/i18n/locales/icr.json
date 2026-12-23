@@ -776,7 +776,6 @@
   "Diseño y marca": "Dizain an bran",
   "Utilidad prevista para comprobar legibilidad entre texto y fondo siguiendo criterios de accesibilidad WCAG AA.": "Plan tuul fi chek riidabiliti bitwiin teks an bakgroun akordin tu WCAG AA aksesibiliti.",
   "Guía de formatos web": "Web format gaid",
-  "Rendimiento": "Performans",
   "Referencia rápida en preparación sobre medidas y pesos recomendados para piezas publicitarias, banners y sitios web.": "Kwik refrens iina priparieshan bout saiz an wiet fi ad piis, baner an websait dem.",
   "Arquitectura escalable": "Akitekcha we kyan gruo",
   "Construcción por fases, sin funciones simuladas.": "Bil bai fies dem, widout fiek fongshan.",
@@ -792,5 +791,7 @@
   "¿Qué es ONTEK Facturador?": "Wa a ONTEK Facturador?",
   "¿Las herramientas serán gratuitas?": "Di tuul dem gwain bi frii?",
   "¿Cuándo estarán disponibles?": "Wen dem gwain redi?",
-  "Quiero una solución a medida": "Mi waan wan kastom soluushan"
+  "Quiero una solución a medida": "Mi waan wan kastom soluushan",
+  "Disponible": "Reddi",
+  "Usar herramienta": "Yuz di tuul"
 }

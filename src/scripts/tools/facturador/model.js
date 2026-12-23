@@ -13,6 +13,7 @@ const MAX_CENTS = 999_999_999_999n;
 const MAX_QUANTITY = 100_000_000n; // 100.000 unidades con tres decimales.
 
 function text(value, label, max, required = false) {
+  // eslint-disable-next-line no-control-regex -- sanitiza controles preservando texto latino
   const result = String(value ?? '').trim().replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '');
   if (required && !result) throw new Error(`Completa: ${label}.`);
   if (result.length > max) throw new Error(`${label}: máximo ${max} caracteres.`);

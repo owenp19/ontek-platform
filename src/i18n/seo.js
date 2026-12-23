@@ -57,13 +57,24 @@ export const PAGE_META = {
   herramientas: {
     title: 'Herramientas digitales gratuitas | ONTEK',
     description:
-      'Espacio de herramientas digitales gratuitas de ONTEK en San Andrés, Colombia: utilidades web en preparación como ONTEK Facturador y recursos para negocios y emprendimientos.',
+      'Utilidades digitales gratuitas de ONTEK en San Andrés, Colombia. Usa ONTEK Facturador para generar documentos en PDF desde tu navegador, sin instalaciones.',
     ogTitle: 'Herramientas digitales gratuitas | ONTEK',
     ogDescription:
       'Conoce las futuras herramientas digitales gratuitas de ONTEK para empresas, emprendimientos y negocios, comenzando por ONTEK Facturador.',
     twitterTitle: 'Herramientas digitales gratuitas | ONTEK',
     twitterDescription:
-      'Espacio escalable para futuras herramientas digitales gratuitas de ONTEK, incluyendo ONTEK Facturador.'
+      'Herramientas digitales gratuitas de ONTEK en San Andrés, Colombia: usa ONTEK Facturador para generar documentos en PDF desde tu navegador.'
+  },
+  herramientasFacturador: {
+    title: 'ONTEK Facturador | Documentos en PDF | ONTEK',
+    description:
+      'Genera recibos, cuentas de cobro, cotizaciones y documentos turísticos en PDF desde tu navegador, sin instalar nada.',
+    ogTitle: 'ONTEK Facturador | Documentos en PDF',
+    ogDescription:
+      'Crea documentos comerciales en PDF desde el navegador. Sin registro ni instalaciones.',
+    twitterTitle: 'ONTEK Facturador | ONTEK',
+    twitterDescription:
+      'Genera documentos comerciales en PDF desde tu navegador.'
   }
 };
 
@@ -71,6 +82,9 @@ export function resolvePageKey(pathname) {
   const cleaned = pathname.replace(/\/index\.html$/i, '/').replace(/\/+$/, '');
   if (!cleaned || cleaned === '') {
     return 'home';
+  }
+  if (/\/pages\/herramientas\/facturador$/i.test(cleaned)) {
+    return 'herramientasFacturador';
   }
   const segment = cleaned.split('/').filter(Boolean).pop();
   return Object.prototype.hasOwnProperty.call(PAGE_META, segment) ? segment : 'home';
