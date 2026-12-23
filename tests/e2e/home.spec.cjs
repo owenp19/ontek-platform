@@ -57,7 +57,7 @@ test.describe('ONTEK - página principal', () => {
 
         const nav = page.getByRole('navigation', { name: 'Navegación inferior' });
         await expect(nav).toBeVisible();
-        await expect(nav.getByRole('link')).toHaveCount(5);
+        await expect(nav.getByRole('link')).toHaveCount(6);
         await expect(nav.getByRole('link', { name: 'Inicio' })).toHaveAttribute('aria-current', 'page');
         expect(await tabbar.evaluate((element) => element.style.getPropertyValue('--active-index'))).toBe('0');
 
@@ -111,7 +111,7 @@ test.describe('ONTEK - página principal', () => {
             expect(metrics.rect.x + metrics.rect.width).toBeLessThanOrEqual(width + 1);
             expect(metrics.rect.y + metrics.rect.height).toBeLessThanOrEqual(metrics.viewport.height + 1);
             expect(metrics.rect.y).toBeGreaterThan(metrics.viewport.height - 140);
-            expect(metrics.tabs).toHaveLength(5);
+            expect(metrics.tabs).toHaveLength(6);
             for (const tab of metrics.tabs) {
                 expect(tab.width).toBeGreaterThan(40);
                 expect(tab.height).toBeGreaterThanOrEqual(44);

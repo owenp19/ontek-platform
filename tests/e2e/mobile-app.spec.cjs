@@ -13,6 +13,12 @@ async function disableWebGl(page) {
     });
 }
 
+async function waitForSheetAnimation(locator) {
+    await locator.evaluate((element) =>
+        Promise.all(element.getAnimations().map((animation) => animation.finished.catch(() => {})))
+    );
+}
+
 test.beforeEach(async ({ page }) => {
     await useSpanishLocale(page);
     await disableWebGl(page);
@@ -34,6 +40,7 @@ test.describe('ONTEK - experiencia móvil tipo app', () => {
         await page.locator('[data-open-settings]').click();
         const settings = page.locator('[data-settings-dialog]');
         await expect(settings).toBeVisible();
+        await waitForSheetAnimation(settings);
         let box = await settings.boundingBox();
         expect(box.x).toBeGreaterThanOrEqual(-1);
         expect(box.x + box.width).toBeLessThanOrEqual(376);
@@ -48,6 +55,7 @@ test.describe('ONTEK - experiencia móvil tipo app', () => {
         await page.locator('[data-service-id="flyer"] [data-service-details]').click();
         const service = page.locator('#service-dialog');
         await expect(service).toBeVisible();
+        await waitForSheetAnimation(service);
         box = await service.boundingBox();
         expect(box.x).toBeGreaterThanOrEqual(-1);
         expect(box.x + box.width).toBeLessThanOrEqual(376);
@@ -63,6 +71,7 @@ test.describe('ONTEK - experiencia móvil tipo app', () => {
         await page.locator('[data-project-open]').first().click();
         const modal = page.locator('[data-project-modal]');
         await expect(modal).toBeVisible();
+        await waitForSheetAnimation(modal);
         box = await modal.boundingBox();
         expect(box.x).toBeGreaterThanOrEqual(-1);
         expect(box.x + box.width).toBeLessThanOrEqual(376);
