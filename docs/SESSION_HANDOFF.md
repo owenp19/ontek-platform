@@ -1,5 +1,11 @@
 # SESSION_HANDOFF.md
 
+## Última sesión (2026-12-23)
+- **Tipo:** publicación en GitHub, estabilización E2E y preparación de despliegue SSH en Hostinger.
+- **Hecho:** push a `origin/master` (`5d39940`, `3a2cdce`, `b16fbc9`) con todo el estado local confirmado por el propietario; correcciones de pruebas en `home.spec.cjs` (6 pestañas), `mobile-app.spec.cjs` (espera de animación de bottom sheets antes de medir `boundingBox`) y `servicios.spec.cjs` (timeout 120 s para axe). SSH verificado en dry-run sin subida.
+- **Validación:** `lint` OK, `build` OK, `deploy-check` OK; E2E por lotes 26/26 + 35/35 + 21/21 + 19/19 = **101/101**. Sin secretos en commits; `.deploy.local.ps1` ignorado. Despliegue SSH `DEPLOY_OK` con respaldo previo; verificación en `https://ethical-violet-gnat-35.hostingersite.com`: 7 páginas 200, 0 errores de consola, 0 fallos HTTP.
+- **Pendiente/riesgos:** `/api/ai/chat.php` responde 503 porque el despliegue publica solo `dist/` (backend PHP no incluido, comportamiento previo). Credencial FTP expuesta en el chat: rotar; no guardar ni usar.
+
 ## Última sesión (2026-12-21/23)
 - **Tipo:** limpieza profunda y segura (código muerto y estilos huérfanos).
 - **Hecho:** eliminados únicamente estilos CSS sin ninguna referencia en HTML/JS activo en `servicios.css` (bloques `service-feature-alt/grid/lead`, `service-art-lg`, `.svg-*`, 7 `@keyframes` y reglas `@media`/`reduced-motion` asociadas), `cards.css` (`.service-icon`), `contacto.css` (`.field-legend`) y `themes.css` (3 selectores huérfanos). 5.602 bytes recuperados. Sin archivos, carpetas ni dependencias retiradas; `playwright-smoke.spec.cjs` conservado por la regla «ante duda, conservar».
