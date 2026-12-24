@@ -1,5 +1,11 @@
 # SESSION_HANDOFF.md
 
+## Última sesión (2026-12-24, cierre D-037)
+- **Tipo:** cierre de validación E2E, publicación en GitHub y despliegue SSH del catálogo renovado.
+- **Hecho:** commit `28efb2a` en `origin/master`; `DEPLOY_OK` por SSH de `dist/` con respaldo remoto `backups/ontek/ontek-public_html-20261224-063951.tar.gz`.
+- **Validación:** `lint` OK, `build` OK, E2E 101/101 en lotes (`--workers=1`; 3 timeouts por carga pasaron aislados: themes emerald/Nosotros, portafolio filtros, page-transition); HTTPS 7/7 páginas 200, 0 errores de consola/HTTP, 11 tarjetas de servicio, 0 servicios retirados y los 8 precios/paquetes vigentes en `/pages/servicios/`. `/api/ai/chat.php` 503 esperado (solo `dist/`).
+- **Pendiente/riesgos:** rotar contraseña FTP expuesta en chat anterior (no almacenada ni usada); backend PHP de ONTEK AI requiere despliegue aparte.
+
 ## Última sesión (2026-12-23, catálogo y paquetes)
 - **Tipo:** actualización comercial del catálogo, precios y paquetes en Servicios, con sincronización de ONTEK AI, i18n y pruebas.
 - **Hecho:** 11 servicios vigentes tras retirar los 11 indicados (sin tocar la identidad visual del sitio); precios PDF actualizados; paquetes START/GROWTH/BUSINESS reconstruidos con servicios vigentes y tabla comparativa acorde.

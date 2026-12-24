@@ -1,5 +1,11 @@
 # CHANGELOG.md — ONTEK
 
+## 2026-12-24
+- Cierre de D-037: catálogo vigente de 11 servicios, nuevos precios PDF y paquetes START/GROWTH/BUSINESS sincronizados en web, ONTEK AI, i18n, documentación y pruebas.
+- Validación: `pnpm run lint` OK, `pnpm run build` OK y Playwright **101/101** en lotes con `--workers=1` (3 timeouts por carga del entorno pasaron aislados: `themes` emerald/Nosotros, `portafolio` filtros y `page-transition` navegación).
+- Publicación: commit `28efb2a` en `origin/master`; despliegue SSH `DEPLOY_OK` de `dist/` con respaldo remoto `backups/ontek/ontek-public_html-20261224-063951.tar.gz`.
+- Verificación HTTPS: 7/7 páginas 200, 0 errores de consola/HTTP, 11 tarjetas de servicio, 0 servicios retirados y los 8 precios/paquetes vigentes presentes. `/api/ai/chat.php` → 503 esperado (solo `dist/` publicado).
+
 ## 2026-12-20
 - Contraste y consistencia visual global en los tres temas: nuevos tokens semánticos en `src/styles/themes.css` (`--theme-surface-gradient`, `--theme-card-gradient`, `--theme-text-gradient`, `--theme-studio-grid`, `--theme-decor-glow-opacity`, `--theme-dark-glow-a/b`) y reglas de títulos/textos blancos en superficies oscuras (paquetes, proceso, tarjetas oscuras, CTA, hero).
 - Contacto: `.contact-studio` adapta su superficie al tema (blanco en Original y Emerald, oscuro en Black) con títulos, párrafos, tarjetas, iconos, formulario y nota de respuesta tokenizados; el hero no se modificó. `.contact-process` usa títulos y descripciones blancos, índice en acento y fondos de icono de alto contraste.
