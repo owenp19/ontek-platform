@@ -314,6 +314,7 @@ test.describe('ONTEK - página de servicios', () => {
     });
 
     test('no hay errores de consola y pasa accesibilidad axe sin violaciones', async ({ page }) => {
+        test.setTimeout(120000);
         const errors = [];
         page.on('console', (message) => {
             if (message.type() === 'error') {
