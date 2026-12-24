@@ -1,6 +1,6 @@
 # SERVICES_PRICING.md — Catálogo y precios de servicios ONTEK
 
-> Fuente canónica de la oferta comercial vigente (2026-12-15). Los datos operativos viven en `src/data/services.js`; no duplicar precios en HTML, estilos ni base de conocimiento.
+> Fuente canónica de la oferta comercial vigente (2026-12-23). Los datos operativos viven en `src/data/services.js`; no duplicar precios en HTML, estilos ni base de conocimiento.
 > Moneda: pesos colombianos (COP). Los valores corresponden al alcance base de cada servicio. Las páginas, secciones, piezas o funcionalidades adicionales se cotizan por separado.
 
 ## Condiciones comerciales publicadas
@@ -21,31 +21,22 @@
 |---|---|---:|---|---|
 | `flyer` | Flyer digital | 90.000 | Precio base | Pago único |
 | `tarjeta` | Tarjeta de presentación | 80.000 | Precio base | Pago único |
-| `afiche` | Afiche digital | 100.000 | Precio base | Pago único |
-| `pendon` | Pendón o banner | 120.000 | Precio base | Pago único |
-| `logotipo` | Logotipo | 450.000 | Precio base | Pago único |
-| `identidad-basica` | Identidad visual básica | 790.000 | Desde | Pago único |
-| `identidad-completa` | Identidad corporativa completa | 1.500.000 | Desde | Pago único |
 
 ## Portafolios y PDF
 
 | ID | Servicio | Precio base (COP) | Tipo | Pago |
 |---|---|---:|---|---|
-| `brochure` | Brochure digital PDF | 260.000 | Desde | Pago único |
-| `portafolio-servicios` | Portafolio de servicios PDF | 420.000 | Desde | Pago único |
-| `catalogo-productos` | Catálogo de productos PDF | 590.000 | Desde | Pago único |
-| `portafolio-interactivo` | Portafolio PDF con enlaces interactivos | 550.000 | Desde | Pago único |
-| `menu-carta` | Menú o carta digital PDF | 280.000 | Desde | Pago único |
-| `pagina-adicional-pdf` | Página adicional estándar (adicional) | 40.000 | Desde | Pago único |
+| `brochure` | Brochure digital PDF | 185.000 | Precio base | Pago único |
+| `portafolio-servicios` | Portafolio de servicios PDF | 280.000 | Precio base | Pago único |
+| `portafolio-interactivo` | Portafolio PDF con enlaces interactivos | 300.000 | Precio base | Pago único |
+| `menu-carta` | Menú o carta digital PDF | 250.000 | Precio base | Pago único |
+| `pagina-adicional-pdf` | Página adicional estándar (adicional) | 30.000 | Precio base | Pago único |
 
 ## Diseño web
 
 | ID | Servicio | Precio base (COP) | Tipo | Pago |
 |---|---|---:|---|---|
 | `sitio-basico` | Sitio web básico informativo | 750.000 | Desde | Pago único |
-| `landing` | Landing page | 950.000 | Desde | Pago único |
-| `corporativo` | Sitio web corporativo informativo | 1.500.000 | Desde | Pago único |
-| `rediseno-web` | Rediseño de sitio web | 850.000 | Desde | Pago único |
 | `mantenimiento-web` | Mantenimiento web básico | 150.000 | Desde | Mensual |
 
 ### Sitio web básico informativo
@@ -59,8 +50,6 @@
 
 | ID | Servicio | Precio base (COP) | Tipo | Pago |
 |---|---|---:|---|---|
-| `automatizacion` | Automatización básica | 850.000 | Desde | Pago único |
-| `sistema-admin` | Sistema administrativo básico | 3.500.000 | Desde | Pago único |
 | `software-medida` | Software personalizado | 5.500.000 | Desde | Pago único |
 | `app-movil` | Aplicación móvil básica | 7.500.000 | Desde | Pago único |
 
@@ -68,15 +57,15 @@
 
 Estos servicios ya no se ofrecen ni se muestran en el catálogo, formularios o base de conocimiento (ONTEK AI responde con cortesía que no forman parte de la oferta actual):
 
-- Catálogo web interactivo.
-- Tiendas virtuales.
-- Comercio electrónico.
-- Plataformas web empresariales.
-- Desarrollo de chatbots con IA.
-- Diseño de piezas para redes sociales.
-- Paquetes de contenido para redes sociales.
+- Afiche digital y pendón o banner.
+- Logotipo, identidad visual básica e identidad corporativa completa.
+- Catálogo de productos PDF.
+- Landing page, sitio web corporativo informativo y rediseño de sitio web.
+- Automatización básica y sistema administrativo básico.
+- Catálogo web interactivo, tiendas virtuales y comercio electrónico.
+- Plataformas web empresariales, desarrollo de chatbots con IA, diseño de piezas para redes sociales y paquetes de contenido para redes sociales.
 
-Se conservan el asistente ONTEK AI (chatbot y robot) y los proyectos/demostraciones históricas del portafolio.
+Se conservan el asistente ONTEK AI (chatbot y robot), el diseño de la identidad visual del sitio y los proyectos/demostraciones históricas del portafolio.
 
 ## Implementación
 

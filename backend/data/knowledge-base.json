@@ -25,8 +25,12 @@
         "price": 90000,
         "price_type": "precio base",
         "payment_modality": "Pago único",
-        "summary": "Pieza publicitaria para promociones, eventos o campañas.",
-        "includes": ["Diseño personalizado de una pieza", "2 rondas de ajustes incluidas", "Archivos digitales finales"]
+        "summary": "Pieza publicitaria para promociones, eventos o campañas de tu negocio.",
+        "includes": [
+          "Diseño personalizado de una pieza",
+          "2 rondas de ajustes incluidas",
+          "Archivos digitales finales"
+        ]
       },
       {
         "id": "tarjeta",
@@ -36,117 +40,79 @@
         "price_type": "precio base",
         "payment_modality": "Pago único",
         "summary": "Diseño de tarjeta de presentación con la identidad de tu marca.",
-        "includes": ["Diseño de una tarjeta de presentación", "2 rondas de ajustes incluidas", "Archivos digitales finales"]
-      },
-      {
-        "id": "afiche",
-        "category": "Diseño gráfico",
-        "name": "Afiche digital",
-        "price": 100000,
-        "price_type": "precio base",
-        "payment_modality": "Pago único",
-        "summary": "Afiche para anunciar eventos, promociones o novedades.",
-        "includes": ["Diseño personalizado de un afiche", "2 rondas de ajustes incluidas", "Archivos digitales finales"]
-      },
-      {
-        "id": "pendon",
-        "category": "Diseño gráfico",
-        "name": "Pendón o banner",
-        "price": 120000,
-        "price_type": "precio base",
-        "payment_modality": "Pago único",
-        "summary": "Pieza de gran formato para vitrinas, eventos y puntos de venta.",
-        "includes": ["Diseño de un pendón o banner", "2 rondas de ajustes incluidas", "Archivo preparado para impresión"]
-      },
-      {
-        "id": "logotipo",
-        "category": "Diseño gráfico",
-        "name": "Logotipo",
-        "price": 450000,
-        "price_type": "precio base",
-        "payment_modality": "Pago único",
-        "summary": "Diseño de un logotipo original que identifique tu marca.",
-        "includes": ["Diseño de logotipo original", "Versiones para uso digital", "2 rondas de ajustes incluidas"]
-      },
-      {
-        "id": "identidad-basica",
-        "category": "Diseño gráfico",
-        "name": "Identidad visual básica",
-        "price": 790000,
-        "price_type": "desde",
-        "payment_modality": "Pago único",
-        "summary": "Base visual coherente para aplicar tu marca en piezas esenciales.",
-        "includes": ["Logotipo y definición visual básica", "Aplicación a piezas esenciales", "2 rondas de ajustes incluidas"]
-      },
-      {
-        "id": "identidad-completa",
-        "category": "Diseño gráfico",
-        "name": "Identidad corporativa completa",
-        "price": 1500000,
-        "price_type": "desde",
-        "payment_modality": "Pago único",
-        "summary": "Sistema visual completo para proyectar una marca consistente.",
-        "includes": ["Sistema visual completo", "Aplicaciones y lineamientos de marca", "2 rondas de ajustes incluidas"]
+        "includes": [
+          "Diseño de una tarjeta de presentación",
+          "2 rondas de ajustes incluidas",
+          "Archivos digitales finales"
+        ]
       },
       {
         "id": "brochure",
         "category": "Portafolios y PDF",
         "name": "Brochure digital PDF",
-        "price": 260000,
-        "price_type": "desde",
+        "price": 185000,
+        "price_type": "precio base",
         "payment_modality": "Pago único",
         "summary": "Documento breve para presentar tu empresa, servicios o propuesta de valor.",
-        "includes": ["Diseño de brochure en PDF", "Organización de contenido", "2 rondas de ajustes incluidas"]
+        "includes": [
+          "Diseño de brochure en PDF",
+          "Organización de contenido",
+          "2 rondas de ajustes incluidas"
+        ]
       },
       {
         "id": "portafolio-servicios",
         "category": "Portafolios y PDF",
         "name": "Portafolio de servicios PDF",
-        "price": 420000,
-        "price_type": "desde",
+        "price": 280000,
+        "price_type": "precio base",
         "payment_modality": "Pago único",
         "summary": "Documento comercial para presentar tu oferta de servicios con claridad.",
-        "includes": ["Diseño de portafolio de servicios", "Organización visual de la oferta", "2 rondas de ajustes incluidas"]
-      },
-      {
-        "id": "catalogo-productos",
-        "category": "Portafolios y PDF",
-        "name": "Catálogo de productos PDF",
-        "price": 590000,
-        "price_type": "desde",
-        "payment_modality": "Pago único",
-        "summary": "Catálogo digital para mostrar tus productos de forma ordenada.",
-        "includes": ["Diseño de catálogo de productos", "Organización visual del contenido", "2 rondas de ajustes incluidas"]
+        "includes": [
+          "Diseño de portafolio de servicios",
+          "Organización visual de la oferta",
+          "2 rondas de ajustes incluidas"
+        ]
       },
       {
         "id": "portafolio-interactivo",
         "category": "Portafolios y PDF",
         "name": "Portafolio PDF con enlaces interactivos",
-        "price": 550000,
-        "price_type": "desde",
+        "price": 300000,
+        "price_type": "precio base",
         "payment_modality": "Pago único",
         "summary": "Portafolio digital con enlaces navegables a tu web, redes o contacto.",
-        "includes": ["Diseño de portafolio en PDF", "Enlaces interactivos", "2 rondas de ajustes incluidas"]
+        "includes": [
+          "Diseño de portafolio en PDF",
+          "Enlaces interactivos",
+          "2 rondas de ajustes incluidas"
+        ]
       },
       {
         "id": "menu-carta",
         "category": "Portafolios y PDF",
         "name": "Menú o carta digital PDF",
-        "price": 280000,
-        "price_type": "desde",
+        "price": 250000,
+        "price_type": "precio base",
         "payment_modality": "Pago único",
         "summary": "Menú o carta digital para restaurantes, cafeterías y negocios de alimentos.",
-        "includes": ["Diseño de menú o carta en PDF", "Organización de productos y precios", "2 rondas de ajustes incluidas"]
+        "includes": [
+          "Diseño de menú o carta en PDF",
+          "Organización de productos y precios",
+          "2 rondas de ajustes incluidas"
+        ]
       },
       {
         "id": "pagina-adicional-pdf",
         "category": "Portafolios y PDF",
         "name": "Página adicional estándar",
-        "price": 40000,
-        "price_type": "desde",
+        "price": 30000,
+        "price_type": "precio base",
         "payment_modality": "Pago único",
         "summary": "Página extra para ampliar un documento PDF ya contratado.",
-        "includes": ["Diseño de una página adicional estándar"]
+        "includes": [
+          "Diseño de una página adicional estándar"
+        ]
       },
       {
         "id": "sitio-basico",
@@ -155,39 +121,20 @@
         "price": 750000,
         "price_type": "desde",
         "payment_modality": "Pago único",
-        "summary": "Presencia digital para presentar tu negocio, tus servicios y facilitar el contacto. Dirigido a emprendedores, profesionales y pequeños negocios.",
-        "includes": ["Presentación del negocio y sus servicios", "Galería de fotografías", "Formulario o enlace de contacto y WhatsApp", "Diseño responsive y SEO básico", "2 rondas de ajustes incluidas"],
-        "excludes": ["Comercio electrónico, carrito de compras y pasarelas de pago", "Reservas complejas", "Plataformas empresariales", "Dominio, hosting y licencias (se cotizan por separado)"]
-      },
-      {
-        "id": "landing",
-        "category": "Diseño web",
-        "name": "Landing page",
-        "price": 950000,
-        "price_type": "desde",
-        "payment_modality": "Pago único",
-        "summary": "Página enfocada en presentar una oferta y generar consultas.",
-        "includes": ["Diseño de landing page", "Estructura de contenido y llamados a la acción", "2 rondas de ajustes incluidas"]
-      },
-      {
-        "id": "corporativo",
-        "category": "Diseño web",
-        "name": "Sitio web corporativo informativo",
-        "price": 1500000,
-        "price_type": "desde",
-        "payment_modality": "Pago único",
-        "summary": "Sitio institucional para presentar tu empresa, servicios y datos de contacto.",
-        "includes": ["Diseño de sitio corporativo informativo", "Secciones institucionales", "SEO básico", "2 rondas de ajustes incluidas"]
-      },
-      {
-        "id": "rediseno-web",
-        "category": "Diseño web",
-        "name": "Rediseño de sitio web",
-        "price": 850000,
-        "price_type": "desde",
-        "payment_modality": "Pago único",
-        "summary": "Renovación visual y de experiencia de un sitio web existente.",
-        "includes": ["Rediseño visual del sitio existente", "Ajustes de navegación responsive", "2 rondas de ajustes incluidas"]
+        "summary": "Presencia digital para presentar tu negocio, tus servicios y facilitar el contacto.",
+        "includes": [
+          "Presentación del negocio y sus servicios",
+          "Galería de fotografías",
+          "Formulario o enlace de contacto y WhatsApp",
+          "Diseño responsive y SEO básico",
+          "2 rondas de ajustes incluidas"
+        ],
+        "excludes": [
+          "Comercio electrónico, carrito de compras y pasarelas de pago",
+          "Reservas complejas",
+          "Plataformas empresariales",
+          "Dominio, hosting y licencias (se cotizan por separado)"
+        ]
       },
       {
         "id": "mantenimiento-web",
@@ -197,27 +144,10 @@
         "price_type": "desde",
         "payment_modality": "Mensual",
         "summary": "Acompañamiento mensual para mantener tu sitio actualizado.",
-        "includes": ["Actualizaciones básicas de contenido", "Revisión periódica del sitio"]
-      },
-      {
-        "id": "automatizacion",
-        "category": "Desarrollo de software",
-        "name": "Automatización básica",
-        "price": 850000,
-        "price_type": "desde",
-        "payment_modality": "Pago único",
-        "summary": "Automatiza tareas repetitivas y organiza flujos internos.",
-        "includes": ["Análisis del flujo a automatizar", "Implementación de una automatización básica"]
-      },
-      {
-        "id": "sistema-admin",
-        "category": "Desarrollo de software",
-        "name": "Sistema administrativo básico",
-        "price": 3500000,
-        "price_type": "desde",
-        "payment_modality": "Pago único",
-        "summary": "Sistema para gestionar clientes, inventario, reservas o servicios.",
-        "includes": ["Análisis previo del alcance", "Sistema administrativo básico", "Capacitación de uso"]
+        "includes": [
+          "Actualizaciones básicas de contenido",
+          "Revisión periódica del sitio"
+        ]
       },
       {
         "id": "software-medida",
@@ -227,7 +157,11 @@
         "price_type": "desde",
         "payment_modality": "Pago único",
         "summary": "Desarrollo a medida para necesidades específicas de tu operación.",
-        "includes": ["Análisis previo del alcance", "Desarrollo de software a medida", "Acompañamiento de puesta en marcha"]
+        "includes": [
+          "Análisis previo del alcance",
+          "Desarrollo de software a medida",
+          "Acompañamiento de puesta en marcha"
+        ]
       },
       {
         "id": "app-movil",
@@ -237,7 +171,11 @@
         "price_type": "desde",
         "payment_modality": "Pago único",
         "summary": "Aplicación móvil para acercar tu servicio a tus clientes.",
-        "includes": ["Análisis previo del alcance", "Aplicación móvil básica", "Acompañamiento de puesta en marcha"]
+        "includes": [
+          "Análisis previo del alcance",
+          "Aplicación móvil básica",
+          "Acompañamiento de puesta en marcha"
+        ]
       }
     ],
     "packages": [
@@ -245,41 +183,76 @@
         "id": "start",
         "name": "ONTEK START",
         "subtitle": "Comienza a presentar tu negocio profesionalmente",
-        "price": 519000,
+        "price": 319000,
         "currency": "COP",
-        "individual_total": 590000,
-        "savings": 71000,
-        "discount_percent": 12,
-        "includes": ["Portafolio de servicios PDF", "1 flyer digital", "1 tarjeta de presentación", "Diseño personalizado", "2 rondas de ajustes", "Archivos digitales finales"],
+        "individual_total": 355000,
+        "savings": 36000,
+        "discount_percent": 10,
+        "includes": [
+          "1 Brochure digital PDF",
+          "1 Flyer digital",
+          "1 Tarjeta de presentación",
+          "Diseño personalizado",
+          "2 rondas de ajustes incluidas",
+          "Archivos digitales finales"
+        ],
         "ideal_for": "Emprendedores, profesionales independientes y pequeños negocios."
       },
       {
         "id": "growth",
         "name": "ONTEK GROWTH",
         "subtitle": "Construye una imagen comercial profesional",
-        "price": 990000,
+        "price": 559000,
         "currency": "COP",
-        "individual_total": 1160000,
-        "savings": 170000,
-        "discount_percent": 15,
+        "individual_total": 620000,
+        "savings": 61000,
+        "discount_percent": 10,
         "recommended": true,
-        "includes": ["Logotipo", "Portafolio de servicios PDF", "1 flyer digital", "1 pendón o banner", "1 tarjeta de presentación", "Coherencia visual", "2 rondas de ajustes", "Archivos digitales finales"],
+        "includes": [
+          "1 Portafolio PDF con enlaces interactivos",
+          "2 Flyer digital (x2)",
+          "1 Tarjeta de presentación",
+          "2 Página adicional estándar (x2)",
+          "Coherencia visual",
+          "2 rondas de ajustes incluidas",
+          "Archivos digitales finales"
+        ],
         "ideal_for": "Negocios en crecimiento que necesitan una imagen comercial consistente."
       },
       {
         "id": "business",
         "name": "ONTEK BUSINESS",
         "subtitle": "Impulsa la presencia digital de tu empresa",
-        "price": 1350000,
+        "price": 1179000,
         "currency": "COP",
-        "individual_total": 1550000,
-        "savings": 200000,
-        "discount_percent": 13,
-        "includes": ["Sitio web básico informativo", "Portafolio de servicios PDF", "2 flyers digitales", "1 pendón o banner", "1 tarjeta de presentación", "Diseño web responsive", "Enlace de contacto por WhatsApp", "SEO básico", "2 rondas de ajustes"],
+        "individual_total": 1310000,
+        "savings": 131000,
+        "discount_percent": 10,
+        "includes": [
+          "1 Sitio web básico informativo",
+          "1 Portafolio PDF con enlaces interactivos",
+          "2 Flyer digital (x2)",
+          "1 Tarjeta de presentación",
+          "Diseño web responsive",
+          "Enlace de contacto por WhatsApp",
+          "SEO básico",
+          "2 rondas de ajustes incluidas"
+        ],
         "ideal_for": "Hoteles, restaurantes, agencias, tiendas y prestadores de servicios."
       }
     ],
     "not_offered": [
+      "Afiche digital",
+      "Pendón o banner",
+      "Logotipo",
+      "Identidad visual básica",
+      "Identidad corporativa completa",
+      "Catálogo de productos PDF",
+      "Landing page",
+      "Sitio web corporativo informativo",
+      "Rediseño de sitio web",
+      "Automatización básica",
+      "Sistema administrativo básico",
       "Catálogo web interactivo",
       "Tiendas virtuales",
       "Comercio electrónico",
@@ -288,7 +261,7 @@
       "Diseño de piezas para redes sociales",
       "Paquetes de contenido para redes sociales"
     ],
-    "not_offered_response": "Si el visitante pregunta por catálogo web interactivo, tiendas virtuales, comercio electrónico, plataformas web empresariales, desarrollo de chatbots con IA, diseño de piezas para redes sociales o paquetes de contenido para redes sociales, responde con cortesía que esos servicios ya no forman parte de la oferta comercial actual de ONTEK y ofrécele los servicios y paquetes disponibles o el formulario de Contacto."
+    "not_offered_response": "Si el visitante pregunta por afiches, pendones o banners, logotipos, identidad visual o corporativa, catálogo de productos PDF, landing pages, sitios web corporativos informativos, rediseño de sitios web, automatización básica, sistema administrativo básico, catálogo web interactivo, tiendas virtuales, comercio electrónico, plataformas web empresariales, desarrollo de chatbots con IA, diseño de piezas para redes sociales o paquetes de contenido para redes sociales, responde con cortesía que esos servicios ya no forman parte de la oferta comercial actual de ONTEK y ofrécele los servicios y paquetes disponibles o el formulario de Contacto."
   },
   "commercial": {
     "conditions": [
@@ -346,15 +319,15 @@
     "faq": [
       {
         "question": "¿Qué servicios ofrece ONTEK?",
-        "answer": "ONTEK ofrece diseño gráfico (flyers, tarjetas, afiches, pendones, logotipo e identidad visual), portafolios y documentos PDF, diseño web informativo y desarrollo de software. También ofrece los paquetes ONTEK START, ONTEK GROWTH y ONTEK BUSINESS."
+        "answer": "ONTEK ofrece diseño gráfico (flyers digitales y tarjetas de presentación), portafolios y documentos PDF (brochure, portafolio de servicios, portafolio con enlaces interactivos, menú o carta digital y página adicional estándar), diseño web informativo y desarrollo de software. También ofrece los paquetes ONTEK START, ONTEK GROWTH y ONTEK BUSINESS."
       },
       {
         "question": "¿Cuánto cuestan los servicios?",
-        "answer": "Los precios de referencia en pesos colombianos están publicados en la página de Servicios: por ejemplo, flyer desde 90.000 COP, portafolio de servicios PDF desde 420.000 COP, sitio web básico informativo desde 750.000 COP y automatización básica desde 850.000 COP. Cada precio corresponde al alcance base y las ampliaciones se cotizan por separado."
+        "answer": "Los precios de referencia en pesos colombianos están publicados en la página de Servicios: por ejemplo, brochure digital PDF 185.000 COP, portafolio de servicios PDF 280.000 COP, portafolio PDF con enlaces interactivos 300.000 COP, menú o carta digital PDF 250.000 COP y sitio web básico informativo desde 750.000 COP. Cada precio corresponde al alcance base y las ampliaciones se cotizan por separado."
       },
       {
         "question": "¿Qué paquetes tienen y cuánto ahorro?",
-        "answer": "ONTEK START cuesta 519.000 COP (precio individual 590.000 COP; ahorras 71.000 COP). ONTEK GROWTH cuesta 990.000 COP (precio individual 1.160.000 COP; ahorras 170.000 COP). ONTEK BUSINESS cuesta 1.350.000 COP (precio individual 1.550.000 COP; ahorras 200.000 COP)."
+        "answer": "ONTEK START cuesta 319.000 COP (precio individual 355.000 COP; ahorras 36.000 COP). ONTEK GROWTH cuesta 559.000 COP (precio individual 620.000 COP; ahorras 61.000 COP). ONTEK BUSINESS cuesta 1.179.000 COP (precio individual 1.310.000 COP; ahorras 131.000 COP)."
       },
       {
         "question": "¿Cómo puedo solicitar una cotización?",
@@ -374,7 +347,7 @@
       },
       {
         "question": "¿Todavía ofrecen tiendas virtuales, comercio electrónico, chatbots con IA o piezas para redes sociales?",
-        "answer": "No. Catálogo web interactivo, tiendas virtuales, comercio electrónico, plataformas web empresariales, desarrollo de chatbots con IA, diseño de piezas para redes sociales y paquetes de contenido para redes sociales ya no forman parte de la oferta comercial actual de ONTEK. Podemos orientarte con los servicios y paquetes disponibles."
+        "answer": "No. Afiche digital, pendón o banner, logotipo, identidad visual o corporativa, catálogo de productos PDF, landing page, sitio web corporativo informativo, rediseño de sitio web, automatización básica, sistema administrativo básico, catálogo web interactivo, tiendas virtuales, comercio electrónico, plataformas web empresariales, desarrollo de chatbots con IA, diseño de piezas para redes sociales y paquetes de contenido para redes sociales ya no forman parte de la oferta comercial actual de ONTEK. Podemos orientarte con los servicios y paquetes disponibles."
       },
       {
         "question": "¿Trabajan con empresas y emprendimientos?",

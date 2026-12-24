@@ -76,7 +76,7 @@ test.describe('ONTEK - página de servicios', () => {
         await expect(page.locator('#comparacion h2')).toBeVisible();
         await expect(page.locator('#condiciones h2')).toBeVisible();
 
-        await expect(page.locator('.catalog-card')).toHaveCount(22);
+        await expect(page.locator('.catalog-card')).toHaveCount(11);
         await expect(page.locator('.catalog-filter')).toHaveCount(5);
         await expect(page.locator('.package-card')).toHaveCount(3);
         await expect(page.locator('#conditions-list li')).toHaveCount(8);
@@ -111,14 +111,24 @@ test.describe('ONTEK - página de servicios', () => {
         const sitio = page.locator('[data-service-id="sitio-basico"]');
         await expect(sitio).toContainText('750.000');
 
+        for (const [id, price] of [
+            ['brochure', '185.000'],
+            ['portafolio-servicios', '280.000'],
+            ['portafolio-interactivo', '300.000'],
+            ['menu-carta', '250.000'],
+            ['pagina-adicional-pdf', '30.000']
+        ]) {
+            await expect(page.locator(`[data-service-id="${id}"]`)).toContainText(price);
+        }
+
         await page.getByRole('button', { name: 'Diseño web', exact: true }).click();
-        await expect(page.locator('[data-service-card]:visible')).toHaveCount(5);
-        await expect(page.locator('[data-category="software"]')).toHaveCount(4);
+        await expect(page.locator('[data-service-card]:visible')).toHaveCount(2);
+        await expect(page.locator('[data-category="software"]')).toHaveCount(2);
         await expect(page.locator('[data-category="software"]').first()).toBeHidden();
-        await expect(page.locator('#services-count')).toContainText('5 servicios');
+        await expect(page.locator('#services-count')).toContainText('2 servicios');
 
         await page.getByRole('button', { name: 'Todos', exact: true }).click();
-        await expect(page.locator('[data-service-card]:visible')).toHaveCount(22);
+        await expect(page.locator('[data-service-card]:visible')).toHaveCount(11);
 
         await sitio.getByRole('button', { name: 'Ver detalles' }).click();
 
@@ -145,18 +155,21 @@ test.describe('ONTEK - página de servicios', () => {
 
         const start = page.locator('[data-package-card="start"]');
         await expect(start).toContainText('ONTEK START');
-        await expect(start).toContainText('590.000');
-        await expect(start).toContainText('519.000');
-        await expect(start).toContainText('71.000');
-        await expect(start).toContainText('(12%)');
+        await expect(start).toContainText('355.000');
+        await expect(start).toContainText('319.000');
+        await expect(start).toContainText('36.000');
+        await expect(start).toContainText('(10%)');
+        await expect(start).toContainText('Brochure digital PDF');
 
         const growth = page.locator('[data-package-card="growth"]');
         await expect(growth).toContainText('ONTEK GROWTH');
         await expect(growth).toContainText('Recomendado');
-        await expect(growth).toContainText('1.160.000');
-        await expect(growth).toContainText('990.000');
-        await expect(growth).toContainText('170.000');
-        await expect(growth).toContainText('(15%)');
+        await expect(growth).toContainText('620.000');
+        await expect(growth).toContainText('559.000');
+        await expect(growth).toContainText('61.000');
+        await expect(growth).toContainText('(10%)');
+        await expect(growth).toContainText('Portafolio PDF con enlaces interactivos');
+        await expect(growth).toContainText('Página adicional estándar');
         await expect(growth.getByRole('link', { name: 'Elegir paquete' })).toHaveAttribute(
             'href',
             '/pages/contacto/?paquete=growth#formulario-contacto'
@@ -167,17 +180,29 @@ test.describe('ONTEK - página de servicios', () => {
         );
 
         const business = page.locator('[data-package-card="business"]');
-        await expect(business).toContainText('1.550.000');
-        await expect(business).toContainText('1.350.000');
-        await expect(business).toContainText('200.000');
-        await expect(business).toContainText('(13%)');
+        await expect(business).toContainText('1.310.000');
+        await expect(business).toContainText('1.179.000');
+        await expect(business).toContainText('131.000');
+        await expect(business).toContainText('(10%)');
         await expect(business).toContainText('Sitio web básico informativo');
         await expect(business).toContainText('Flyer digital');
         await expect(business).toContainText('×2');
-        await expect(page.locator('.compare-table')).toContainText('2 flyers');
+        await expect(page.locator('.compare-table')).toContainText('Brochure digital PDF');
+        await expect(page.locator('.compare-table')).toContainText('Portafolio PDF con enlaces interactivos');
+        await expect(page.locator('.compare-table')).toContainText('2 páginas');
 
         const bodyText = (await page.locator('main').innerText()).toLowerCase();
         for (const removed of [
+            'afiche digital',
+            'pendón o banner',
+            'logotipo',
+            'identidad corporativa completa',
+            'catálogo de productos pdf',
+            'landing page',
+            'sitio web corporativo informativo',
+            'rediseño de sitio web',
+            'automatización básica',
+            'sistema administrativo básico',
             'tienda virtual',
             'tiendas virtuales',
             'comercio electrónico',

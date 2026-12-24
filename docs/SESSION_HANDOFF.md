@@ -1,5 +1,11 @@
 # SESSION_HANDOFF.md
 
+## Última sesión (2026-12-23, catálogo y paquetes)
+- **Tipo:** actualización comercial del catálogo, precios y paquetes en Servicios, con sincronización de ONTEK AI, i18n y pruebas.
+- **Hecho:** 11 servicios vigentes tras retirar los 11 indicados (sin tocar la identidad visual del sitio); precios PDF actualizados; paquetes START/GROWTH/BUSINESS reconstruidos con servicios vigentes y tabla comparativa acorde.
+- **Validación:** `lint` OK, `build` OK, cobertura i18n en=icr (803 claves) OK; E2E en curso (15/15 servicios+contacto OK).
+- **Pendiente:** completar E2E, commit/push a GitHub y despliegue SSH con respaldo remoto (autorizado por el propietario).
+
 ## Última sesión (2026-12-23)
 - **Tipo:** publicación en GitHub, estabilización E2E y preparación de despliegue SSH en Hostinger.
 - **Hecho:** push a `origin/master` (`5d39940`, `3a2cdce`, `b16fbc9`) con todo el estado local confirmado por el propietario; correcciones de pruebas en `home.spec.cjs` (6 pestañas), `mobile-app.spec.cjs` (espera de animación de bottom sheets antes de medir `boundingBox`) y `servicios.spec.cjs` (timeout 120 s para axe). SSH verificado en dry-run sin subida.

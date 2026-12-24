@@ -1,24 +1,24 @@
 # SERVICE_PACKAGES.md — Paquetes comerciales ONTEK
 
-> Fuente canónica de los paquetes vigentes (2026-12-15). Definidos en `src/data/services.js` (`PACKAGES`); los totales individuales, ahorros y descuentos se calculan automáticamente a partir de los servicios referenciados por ID y cantidad.
+> Fuente canónica de los paquetes vigentes (2026-12-23). Definidos en `src/data/services.js` (`PACKAGES`); los totales individuales, ahorros y descuentos se calculan automáticamente a partir de los servicios referenciados por ID y cantidad.
 
 ## Resumen
 
 | Paquete | Precio individual | Precio paquete | Ahorro | Descuento | Etiqueta |
 |---|---:|---:|---:|---:|---|
-| ONTEK START | 590.000 COP | 519.000 COP | 71.000 COP | 12% | — |
-| ONTEK GROWTH | 1.160.000 COP | 990.000 COP | 170.000 COP | 15% | Recomendado |
-| ONTEK BUSINESS | 1.550.000 COP | 1.350.000 COP | 200.000 COP | 13% | — |
+| ONTEK START | 355.000 COP | 319.000 COP | 36.000 COP | 10% | — |
+| ONTEK GROWTH | 620.000 COP | 559.000 COP | 61.000 COP | 10% | Recomendado |
+| ONTEK BUSINESS | 1.310.000 COP | 1.179.000 COP | 131.000 COP | 10% | — |
 
 La etiqueta «Recomendado» de ONTEK GROWTH es una recomendación comercial, no una afirmación de ventas ni de popularidad.
 
 ## ONTEK START
 
 - **Subtítulo:** Comienza a presentar tu negocio profesionalmente.
-- **Descripción:** portafolio profesional y piezas gráficas listas para compartir con tus primeros clientes.
+- **Descripción:** brochure digital PDF, flyer y tarjeta de presentación listos para compartir con tus primeros clientes.
 - **Público:** emprendedores, profesionales independientes y pequeños negocios.
 - **Servicios incluidos (referencias):**
-  - `portafolio-servicios` ×1 — Portafolio de servicios PDF (420.000 COP).
+  - `brochure` ×1 — Brochure digital PDF (185.000 COP).
   - `flyer` ×1 — Flyer digital (90.000 COP).
   - `tarjeta` ×1 — Tarjeta de presentación (80.000 COP).
 - **Incluye además:** diseño personalizado, 2 rondas de ajustes y archivos digitales finales.
@@ -26,26 +26,24 @@ La etiqueta «Recomendado» de ONTEK GROWTH es una recomendación comercial, no 
 ## ONTEK GROWTH — Recomendado
 
 - **Subtítulo:** Construye una imagen comercial profesional.
-- **Descripción:** logotipo, portafolio y piezas gráficas con coherencia visual para proyectar una marca sólida.
+- **Descripción:** portafolio PDF con enlaces interactivos, piezas gráficas y páginas adicionales para ampliar tu documento.
 - **Público:** negocios en crecimiento que necesitan una imagen comercial consistente.
 - **Servicios incluidos (referencias):**
-  - `logotipo` ×1 — Logotipo (450.000 COP).
-  - `portafolio-servicios` ×1 — Portafolio de servicios PDF (420.000 COP).
-  - `flyer` ×1 — Flyer digital (90.000 COP).
-  - `pendon` ×1 — Pendón o banner (120.000 COP).
+  - `portafolio-interactivo` ×1 — Portafolio PDF con enlaces interactivos (300.000 COP).
+  - `flyer` ×2 — Flyer digital (180.000 COP).
   - `tarjeta` ×1 — Tarjeta de presentación (80.000 COP).
+  - `pagina-adicional-pdf` ×2 — Página adicional estándar (60.000 COP).
 - **Incluye además:** coherencia visual, 2 rondas de ajustes y archivos digitales finales.
 
 ## ONTEK BUSINESS
 
 - **Subtítulo:** Impulsa la presencia digital de tu empresa.
-- **Descripción:** sitio web informativo, portafolio y material gráfico para presentar tu empresa y facilitar el contacto.
+- **Descripción:** sitio web informativo, portafolio PDF interactivo y material gráfico para presentar tu empresa y facilitar el contacto.
 - **Público:** hoteles, restaurantes, agencias, tiendas y prestadores de servicios.
 - **Servicios incluidos (referencias):**
   - `sitio-basico` ×1 — Sitio web básico informativo (750.000 COP).
-  - `portafolio-servicios` ×1 — Portafolio de servicios PDF (420.000 COP).
+  - `portafolio-interactivo` ×1 — Portafolio PDF con enlaces interactivos (300.000 COP).
   - `flyer` ×2 — Flyer digital (180.000 COP).
-  - `pendon` ×1 — Pendón o banner (120.000 COP).
   - `tarjeta` ×1 — Tarjeta de presentación (80.000 COP).
 - **Incluye además:** diseño web responsive, enlace de contacto por WhatsApp, SEO básico y 2 rondas de ajustes.
 

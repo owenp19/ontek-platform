@@ -87,8 +87,8 @@ test.describe('ONTEK - página de contacto', () => {
     await page.goto('/pages/contacto/?paquete=growth&personalizar=1#formulario-contacto');
     await expect(page.locator('#contact-service')).toHaveValue('paquete-growth');
     await expect(panel).toContainText('ONTEK GROWTH');
-    await expect(panel).toContainText('990.000');
-    await expect(panel).toContainText('170.000');
+    await expect(panel).toContainText('559.000');
+    await expect(panel).toContainText('61.000');
     await expect(panel).toContainText(/Personalización solicitada/i);
     await expect(page.locator('#contact-message')).toHaveValue(/personalizarlo/i);
 

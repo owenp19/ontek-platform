@@ -159,7 +159,7 @@ test.describe('ONTEK - internacionalización (kriol, es-CO, en)', () => {
         await expect(flyer.locator('.catalog-card-title')).toHaveText('Flyer digital');
         await expect(flyer.locator('[data-service-details]')).toHaveText('Ver detalles');
         await expect(page.locator('#services-count')).toHaveText(
-            'Mostrando todos los servicios (22 servicios)'
+            'Mostrando todos los servicios (11 servicios)'
         );
 
         const dialog = await openSettings(page);
@@ -172,7 +172,7 @@ test.describe('ONTEK - internacionalización (kriol, es-CO, en)', () => {
         await expect(flyer.locator('[data-service-details]')).toHaveText(icr['Ver detalles']);
         await expect(flyer.locator('a.btn-primary')).toHaveText(icr['Solicitar cotización']);
         await expect(page.locator('#services-count')).toHaveText(
-            `${icr['Mostrando todos los servicios']} (22 ${icr['servicios']})`
+            `${icr['Mostrando todos los servicios']} (11 ${icr['servicios']})`
         );
         await expect(priceValue).toHaveText(priceBefore);
         await expect(priceCurrency).toHaveText('COP');
@@ -187,7 +187,7 @@ test.describe('ONTEK - internacionalización (kriol, es-CO, en)', () => {
         await expect(flyer.locator('[data-service-details]')).toHaveText(en['Ver detalles']);
         await expect(flyer.locator('a.btn-primary')).toHaveText(en['Solicitar cotización']);
         await expect(page.locator('#services-count')).toHaveText(
-            `${en['Mostrando todos los servicios']} (22 ${en['servicios']})`
+            `${en['Mostrando todos los servicios']} (11 ${en['servicios']})`
         );
         await expect(priceValue).toHaveText(priceBefore);
         await expect(priceCurrency).toHaveText('COP');
@@ -209,7 +209,7 @@ test.describe('ONTEK - internacionalización (kriol, es-CO, en)', () => {
         await expect(page.locator('html')).toHaveAttribute('lang', 'es-CO');
         await expect(flyer.locator('.catalog-card-title')).toHaveText('Flyer digital');
         await expect(page.locator('#services-count')).toHaveText(
-            'Mostrando todos los servicios (22 servicios)'
+            'Mostrando todos los servicios (11 servicios)'
         );
         await expect(priceValue).toHaveText(priceBefore);
         await expect(priceCurrency).toHaveText('COP');
