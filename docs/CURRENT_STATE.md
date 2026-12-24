@@ -3,7 +3,7 @@
 ## Estado confirmado (2026-12-24)
 - **D-037 publicada:** catálogo de 11 servicios, precios PDF 185.000/280.000/300.000/250.000/30.000 COP y paquetes START 319.000, GROWTH 559.000 (Recomendado) y BUSINESS 1.179.000 (10% de descuento en los tres), sincronizados en `src/data/services.js`, `backend/data/knowledge-base.json`, `pages/servicios/index.html`, `index.html`, i18n, docs y pruebas.
 - **Validación:** `lint` OK, `build` OK, E2E **101/101** en lotes (`--workers=1`; 3 timeouts transitorios por carga verificados aislados). Sin secretos en el diff.
-- **Publicación:** GitHub `28efb2a` en `origin/master`; SSH `DEPLOY_OK` con backup `backups/ontek/ontek-public_html-20261224-063951.tar.gz`; HTTPS 7/7 páginas 200, 0 errores de consola/HTTP, 11 tarjetas y 0 servicios retirados en producción. `/api/ai/chat.php` 503 esperado por despliegue solo de `dist/`.
+- **Publicación:** GitHub `28efb2a` y `4a98598` en `origin/master`; SSH `DEPLOY_OK` (sin cambiar credenciales, configuración local SSH existente) con backups `backups/ontek/ontek-public_html-20261224-063951.tar.gz` y `...-065124.tar.gz`; HTTPS 7/7 páginas 200, 0 errores de consola/HTTP, 11 tarjetas y 0 servicios retirados en producción. `/api/ai/chat.php` 503 esperado por despliegue solo de `dist/`. El propietario decidió conservar las credenciales actuales sin rotarlas.
 - **Pendiente general:** rotar la contraseña FTP expuesta en un chat anterior (no guardada ni usada); desplegar backend PHP por separado para habilitar ONTEK AI en producción.
 
 ## Estado confirmado (2026-12-19)
